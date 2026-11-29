@@ -52,10 +52,12 @@ export const NETWORKS = Object.freeze({
         // Our contract since 29 Nov 2026 (deploy/mainnet.json), and the site's mainnet recording
         // and snapshot: the guided run of that day, read back 13 of 13.
         ledger: 'ledger 9',
-        // midnightexplorer.com put a bot checkpoint in front of every path on 29 Nov 2026, so
-        // its mainnet paths could not be checked against our transactions. Pages print the
-        // indexer query until they are; then set the URL here and every page links.
-        explorer: null,
+        // Checked by hand on 29 Nov 2026: /transactions/<our deploy tx> showed SUCCESS, block
+        // 3,665,917 and a DEPLOY of contract 4055bcab…, and /contracts/4055bcab… showed its
+        // calls with the latest in block 3,666,346, the last of our run. The site answers
+        // scripts with a bot checkpoint, so check:pages cannot follow these links; a person in a
+        // browser can.
+        explorer: 'https://midnightexplorer.com',
         indexer: Object.freeze({ url: 'https://midnight-mainnet.blockfrost.io/api/v0', header: 'project_id: YOUR_PROJECT_ID' })
     })
 });

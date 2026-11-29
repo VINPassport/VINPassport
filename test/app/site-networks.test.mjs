@@ -116,9 +116,11 @@ test('a Preview run renders its hashes without explorer links, and says Preview'
     assert.match(html, /· Preview<\/span>/);
 });
 
-test('a mainnet run renders its hashes without explorer links until the explorer is checked, and says mainnet', async () => {
+test('a mainnet run links every hash and block to the mainnet explorer, and says mainnet', async () => {
     const html = await render('mainnet');
-    assert.doesNotMatch(html, /midnightexplorer/);
+    const links = html.match(/https:\/\/midnightexplorer\.com\/(transactions|blocks)\/[0-9a-f]+/g) ?? [];
+    assert.equal(links.length, 4, 'step tx and block, receipt tx and block');
+    assert.doesNotMatch(html, /preprod\.midnightexplorer/, 'a mainnet run never links the preprod explorer');
     assert.match(html, /public Midnight mainnet chain/);
 });
 

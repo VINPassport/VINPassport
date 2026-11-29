@@ -15,7 +15,7 @@
       ],
       "txHash": "3b7f328adf565c73c2dc104a2ad8b6d8142fd9ba9dc96d83ab2b4e8f3140f010",
       "blockHeight": 3665963,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/3b7f328adf565c73c2dc104a2ad8b6d8142fd9ba9dc96d83ab2b4e8f3140f010"
     },
     {
       "stage": 2,
@@ -25,7 +25,7 @@
       ],
       "txHash": "9767a3e3187b0a03f907bb293b394ce391d7a32b55ea687cd6d238ad70fdf3e0",
       "blockHeight": 3665989,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/9767a3e3187b0a03f907bb293b394ce391d7a32b55ea687cd6d238ad70fdf3e0"
     },
     {
       "stage": 3,
@@ -35,7 +35,7 @@
       ],
       "txHash": "18d0c766d38fcbf7637f500b396b786d6d44e1e108337142b85fd637f9273ea3",
       "blockHeight": 3666008,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/18d0c766d38fcbf7637f500b396b786d6d44e1e108337142b85fd637f9273ea3"
     },
     {
       "stage": 4,
@@ -45,7 +45,7 @@
       ],
       "txHash": "af6ac041a824857d982581a42fa116f7ddbdb1e3a44228a57e81d1f61d71813b",
       "blockHeight": 3666031,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/af6ac041a824857d982581a42fa116f7ddbdb1e3a44228a57e81d1f61d71813b"
     },
     {
       "stage": 5,
@@ -55,7 +55,7 @@
       ],
       "txHash": "dc078995e757164705deee65ef2210db948e4c4b8747b1846fa2700acb59633e",
       "blockHeight": 3666052,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/dc078995e757164705deee65ef2210db948e4c4b8747b1846fa2700acb59633e"
     },
     {
       "stage": 6,
@@ -65,7 +65,7 @@
       ],
       "txHash": "64c55dea4820159e9a754ab41c4e173d0ee39f1eafc3ac9c790bde73c1a29571",
       "blockHeight": 3666073,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/64c55dea4820159e9a754ab41c4e173d0ee39f1eafc3ac9c790bde73c1a29571"
     },
     {
       "stage": 7,
@@ -75,7 +75,7 @@
       ],
       "txHash": "f1f193c2f86824ab1262614073a402690a2b479804356b7934300dccb695af07",
       "blockHeight": 3666098,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/f1f193c2f86824ab1262614073a402690a2b479804356b7934300dccb695af07"
     },
     {
       "stage": 8,
@@ -85,7 +85,7 @@
       ],
       "txHash": "34d6d3c0439801bc01c783a044641b4a592f1fb811d3104b3230eafe79337a2a",
       "blockHeight": 3666122,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/34d6d3c0439801bc01c783a044641b4a592f1fb811d3104b3230eafe79337a2a"
     },
     {
       "stage": 9,
@@ -95,7 +95,7 @@
       ],
       "txHash": "c493e3dafdc7b25a93620d765a3133b49c3bee0fccc64feed72966a06b2e792f",
       "blockHeight": 3666144,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/c493e3dafdc7b25a93620d765a3133b49c3bee0fccc64feed72966a06b2e792f"
     },
     {
       "stage": 10,
@@ -105,7 +105,7 @@
       ],
       "txHash": "16fdd63781dcffbe2df685ad88217e282064947aa075e07a35f5a9c1a1571d47",
       "blockHeight": 3666171,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/16fdd63781dcffbe2df685ad88217e282064947aa075e07a35f5a9c1a1571d47"
     },
     {
       "stage": 11,
@@ -115,7 +115,7 @@
       ],
       "txHash": "2c083baaeda08242ca60af7e05653c4abaf888ef62f6a6b56de271563ee91928",
       "blockHeight": 3666200,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/2c083baaeda08242ca60af7e05653c4abaf888ef62f6a6b56de271563ee91928"
     },
     {
       "stage": 12,
@@ -125,7 +125,7 @@
       ],
       "txHash": "752ddf4b198abe4159869f0cea311da2b1f75429dab38ba8b3cd5242d1d16ad5",
       "blockHeight": 3666220,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/752ddf4b198abe4159869f0cea311da2b1f75429dab38ba8b3cd5242d1d16ad5"
     },
     {
       "stage": 13,
@@ -135,7 +135,7 @@
       ],
       "txHash": "11228c04ca2c38276f3c0ba7ee9e04788a7288c628153fbe4bdff95f1acc9254",
       "blockHeight": 3666255,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/11228c04ca2c38276f3c0ba7ee9e04788a7288c628153fbe4bdff95f1acc9254"
     },
     {
       "stage": 14,
@@ -145,7 +145,7 @@
       ],
       "txHash": "761f0f4358938acced92c9330127c8bbdf5e523bb3b8f957fdc4bd5f320d198f",
       "blockHeight": 3666346,
-      "explorer": null
+      "explorer": "https://midnightexplorer.com/transactions/761f0f4358938acced92c9330127c8bbdf5e523bb3b8f957fdc4bd5f320d198f"
     }
   ],
   "claims": [
