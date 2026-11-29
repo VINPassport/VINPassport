@@ -1,7 +1,7 @@
 /**
- * The demo page ships recordings of real guided runs, one on Preview (ledger
- * 9) and one on preprod (ledger 8), so it has something to show while no
- * circuit server answers.
+ * The demo page ships recordings of real guided runs, on mainnet, preprod and
+ * Preview (all ledger 9), so it has something to show while no circuit server
+ * answers.
  *
  * The rule those files live under: they publish only what the chain already
  * publishes. Claims and their bounds are on the ledger and belong
@@ -22,7 +22,7 @@ import { dirname, join } from 'node:path';
 import { networkOf, explorerUrl } from '../../site/assets/networks.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-for (const network of ['preview', 'preprod']) {
+for (const network of ['mainnet', 'preprod', 'preview']) {
     const FILE = join(HERE, '..', '..', 'site', 'demo', `recorded-run.${network}.json`);
     const raw = readFileSync(FILE, 'utf8');
     const run = JSON.parse(raw);

@@ -4,11 +4,13 @@ How to move the contract to a new toolchain, a new ledger, or a new version of i
 from first check to published evidence. Every step below was done for real on Midnight Preview
 between 8 and 9 November 2026; the decision each step rests on is linked. The 27 November 2026 build
 was then deployed and handed over to our committee on preprod, the network that mirrors mainnet,
-with our own keys ([`deploy/preprod.json`](../deploy/preprod.json)).
+with our own keys ([`deploy/preprod.json`](../deploy/preprod.json)), and on 29 November 2026 on mainnet
+the same way, with keys made for mainnet alone ([`deploy/mainnet.json`](../deploy/mainnet.json), [D31](DECISIONS.md#settled)).
 
 Every step that writes to a chain needs the owner's approval, each time. Preview first, always,
 while Preview runs. After judging (15 December 2026) Preview is retired and this runbook targets
-preprod: read `--network preprod` wherever a command below says `preview`.
+preprod, then mainnet: read `--network preprod`, and once a change has passed there
+`--network mainnet`, wherever a command below says `preview`.
 
 ## 0. See what moved
 
@@ -115,9 +117,13 @@ way. A push to `main` that touches `site/` redeploys passport.vin.
 
 ## 7. Mainnet
 
-VINPassport has not deployed to mainnet. The same steps, once every gate is met: our own keys held
-outside synced folders; who holds the committee keys ([Q8](DECISIONS.md#open)); legal advice before
-real VINs, so demo vehicles only until counsel has advised; the site reading a real chain; and a
-mainnet fee source ([Q7](DECISIONS.md#open): a NIGHTGATE grant if its operator enables mainnet,
-else our own NIGHT). Mainnet's block limits and prices are read live by the same tools, never
-assumed from Preview's.
+VINPassport is live on mainnet since 29 November 2026 ([D31](DECISIONS.md#settled),
+[`deploy/mainnet.json`](../deploy/mainnet.json)). The same steps apply, with what mainnet adds: every
+key made for mainnet alone and read from outside any synced folder (the scripts refuse a synced
+path, so mainnet runs from a clone whose neighbouring `_local-tracking` is not synced); the committee
+keys on separate stores, and next with separate holders ([Q8](DECISIONS.md#open)); demo vehicles
+only until counsel has advised; the fee paid by ODATANO's NIGHTGATE mainnet grant, with
+`VINPASSPORT_SELF_PAY_FALLBACK=off`; and every procedure rehearsed on preprod first, from a clean
+clone. Before anyone checks a real car, the site has to read the live chain and match a typed VIN
+against its keyed vehicle key. Mainnet's block limits and prices are read live by the same tools,
+never assumed from preprod's.

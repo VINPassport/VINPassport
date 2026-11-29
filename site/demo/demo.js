@@ -185,18 +185,19 @@ goBtn.addEventListener('click', async () => {
 
 /**
  * No server answering does not have to mean nothing to show. Guided runs
- * really happened: on preprod against the current contract (27 Nov 2026) and on
- * Preview against the 9 November build, both on ledger 9;
+ * really happened: on mainnet against the live contract (29 Nov 2026), on preprod
+ * against the same build (27 Nov 2026) and on Preview against the 9 November build,
+ * all on ledger 9;
  * render one from its public half, labelled as a recording so nobody mistakes
  * it for a live one. Everything in the file is already on the chain, which is
  * also the point: it is all a stranger can see.
  *
- * The preprod one is the default; `?recorded=preview` shows the Preview one. Each recording names its network,
+ * The mainnet one is the default; `?recorded=preprod` and `?recorded=preview` show the others. Each recording names its network,
  * and the page takes its links and its indexer query from that.
  */
-const RECORDINGS = { preview: 'recorded-run.preview.json', preprod: 'recorded-run.preprod.json' };
+const RECORDINGS = { mainnet: 'recorded-run.mainnet.json', preprod: 'recorded-run.preprod.json', preview: 'recorded-run.preview.json' };
 const askedRecording = new URLSearchParams(location.search).get('recorded');
-const recordingName = askedRecording in RECORDINGS ? askedRecording : 'preprod';
+const recordingName = askedRecording in RECORDINGS ? askedRecording : 'mainnet';
 
 /** The refused step's own label, falling back to its identifier. */
 function refusedLabel(run) {
@@ -239,9 +240,10 @@ async function showRecordedRun() {
         return `<li>${refused ? MARK.refused : MARK.ok}<div><b>${esc(c.label)}</b><span class="small">${esc(c.outcome)}</span></div></li>`;
     }).join('');
 
-    const otherName = Object.keys(RECORDINGS).find((n) => n !== recordingName);
-    const other = networkOf(otherName);
-    const otherLink = `<a class="link" href="?recorded=${esc(otherName)}">the ${esc(other.ledger)} run on ${esc(other.name)}</a>`;
+    const otherLink = Object.keys(RECORDINGS).filter((n) => n !== recordingName).map((n) => {
+        const other = networkOf(n);
+        return `<a class="link" href="?recorded=${esc(n)}">the ${esc(other.ledger)} run on ${esc(other.name)}</a>`;
+    }).join(' and ');
 
     runHost.innerHTML = `
     <section class="ev-panel">

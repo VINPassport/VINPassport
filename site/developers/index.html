@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F5F0E6">
 <title>Open-source vehicle passport contract · VINPassport</title>
-<meta name="description" content="Apache-2.0 contract on Midnight: 26 circuits, 184 contract tests, every guard mutation-checked. Live on Midnight's preprod test network.">
+<meta name="description" content="Apache-2.0 contract on Midnight: 26 circuits, 184 contract tests, every guard mutation-checked. Live on Midnight mainnet since 29 November 2026.">
 <link rel="canonical" href="https://passport.vin/developers/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VINPassport">
@@ -73,27 +73,37 @@
   <div class="wrap sec stack-lg">
     <div class="stack" style="flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;">
       <div class="stack" style="gap: 8px;"><div class="vp-label">The contract at a glance</div><h2 id="glance-title" class="h2">Numbers from the test suite, not the brochure</h2></div>
-      <div class="chips"><span class="chip">Compact 0.36.0</span><span class="chip">Ledger 9</span><span class="chip">Apache-2.0</span><span class="chip">Live on Preview and preprod</span></div>
+      <div class="chips"><span class="chip">Compact 0.36.0</span><span class="chip">Ledger 9</span><span class="chip">Apache-2.0</span><span class="chip">Live on Midnight mainnet</span></div>
     </div>
     <div class="grid-4">
       <div class="card"><div class="stat">26</div><h3 class="h3" style="font-size: 17px;">Circuits</h3><p class="small">20 provable, each with its own prover and verifier key, plus 6 pure helpers.</p></div>
       <div class="card"><div class="stat">184</div><h3 class="h3" style="font-size: 17px;">Contract tests passing</h3><p class="small">Every guard mutation-checked: 53 of 53.</p></div>
       <div class="card"><div class="stat">32</div><h3 class="h3" style="font-size: 17px;">Provable field slots</h3><p class="small">26 in use, 6 reserved. Depth 5, width permanent. <a class="link" href="https://github.com/VINPassport/VINPassport/blob/main/docs/FIELDS.md" target="_blank" rel="noopener">The field list<span class="vp-sr"> (opens in a new tab)</span></a></p></div>
-      <div class="card"><div class="stat">20</div><h3 class="h3" style="font-size: 17px;">Verifier keys on chain</h3><p class="small">On our preprod contract, each pinned by hash in its deploy record.</p></div>
+      <div class="card"><div class="stat">20</div><h3 class="h3" style="font-size: 17px;">Verifier keys on chain</h3><p class="small">On our mainnet contract, each pinned by hash in its deploy record.</p></div>
     </div>
   </div>
 </section>
 
 <section id="try" aria-labelledby="try-title">
   <div class="wrap sec stack-lg">
-    <div class="stack" style="max-width: 780px;"><div class="vp-label">Try it live</div><h2 id="try-title" class="h2">See it work against the live contract.</h2><p class="lead">Every page below works on Midnight's test networks or on circuits running in your browser.</p></div>
+    <div class="stack" style="max-width: 780px;"><div class="vp-label">Try it live</div><h2 id="try-title" class="h2">See it work against the live contract.</h2><p class="lead">Every page below shows a real run on Midnight mainnet, or runs the contract's own circuits in your browser.</p></div>
     <div class="grid-4">
-      <div class="card"><h3 class="h3">Live chain demo</h3><p class="copy">Watch a real run on our preprod contract: a passport registered, its history recorded, claims proven and one refused, in blocks you can look up yourself. This site has no server, so the run is a recording; clone the repository to start one.</p><a class="link" href="../demo/">Open the demo →</a></div>
+      <div class="card"><h3 class="h3">Live chain demo</h3><p class="copy">Watch a real run on our mainnet contract: a passport registered, its history recorded, claims proven and one refused, in blocks you can look up yourself. This site has no server, so the run is a recording; clone the repository to start one.</p><a class="link" href="../demo/">Open the demo →</a></div>
       <div class="card"><h3 class="h3">Check a disclosure</h3><p class="copy">One vehicle, three audiences. A buyer, a dealer and an authority each receive a different bundle, and this page checks every value in it against the ledger, in your browser.</p><a class="link" href="../disclose/">Check a disclosure →</a></div>
       <div class="card"><h3 class="h3">Intake console</h3><p class="copy">Register a vehicle passport and watch the real circuits accept and refuse, in your browser. Values never leave your machine, and nothing here writes to a chain.</p><a class="link" href="../intake/">Open the console →</a></div>
     </div>
     <div class="card" style="gap: 12px;">
-      <div class="vp-label">The contract on Midnight preprod</div>
+      <div class="vp-label">The contract on Midnight mainnet</div>
+      <p class="vp-addr">4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789</p>
+      <ul class="ticks">
+        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--verified);"><path d="M3.5 8.5l3 3 6-7"></path></svg><span>Deployed 29 November 2026 in two steps, blocks 3665917 and 3665924, every fee paid by a NIGHTGATE sponsor.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--verified);"><path d="M3.5 8.5l3 3 6-7"></path></svg><span>A full guided run of 14 transactions on a demo vehicle, blocks 3665963 to 3666346, read back from the indexer: 13 checks of 13.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--verified);"><path d="M3.5 8.5l3 3 6-7"></path></svg><span>Registrars and keys made for mainnet alone, and maintenance handed to our 2-of-3 committee. All 20 of its verifier keys match this source.</span></li>
+      </ul>
+      <p class="small"><a class="link" href="https://github.com/VINPassport/VINPassport/blob/main/deploy/mainnet.json" target="_blank" rel="noopener">The deploy record<span class="vp-sr"> (opens in a new tab)</span></a> · <a class="link" href="https://github.com/VINPassport/VINPassport#evaluating-this-repository" target="_blank" rel="noopener">Check it yourself: a free Blockfrost project id reads it<span class="vp-sr"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="card" style="gap: 12px;">
+      <div class="vp-label">The same build on Midnight preprod</div>
       <p class="vp-addr">ae25d20140b308a1dc2afdabab4295858c398f9cc6fd36a47df9f2d04cf260cc</p>
       <ul class="ticks">
         <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--verified);"><path d="M3.5 8.5l3 3 6-7"></path></svg><span>Deployed 27 November 2026 in two steps, blocks 3602844 and 3602851, every fee paid by a NIGHTGATE sponsor.</span></li>
@@ -144,7 +154,7 @@ cd VINPassport</pre>
     <div class="grid">
       <div class="card"><h3 class="h3">Proof explorer</h3><p class="copy">Inspect the proofs behind a passport's answers, field by field.</p><a class="link" href="../proofs/">Open the explorer →</a></div>
       <div class="card"><h3 class="h3">Architecture</h3><p class="copy">The design notes, including what is planned for phase 2, such as sensor-signed readings.</p><a class="link" href="https://github.com/VINPassport/VINPassport/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Read the architecture notes →<span class="vp-sr"> (opens in a new tab)</span></a></div>
-      <div class="card"><h3 class="h3">Built on Midnight</h3><p class="copy">A data-protection blockchain for proving facts without revealing them. VINPassport's mainnet launch is coming.</p><a class="link" href="../how-it-works/">How privacy works →</a></div>
+      <div class="card"><h3 class="h3">Built on Midnight</h3><p class="copy">A data-protection blockchain for proving facts without revealing them. VINPassport is live on Midnight mainnet.</p><a class="link" href="../how-it-works/">How privacy works →</a></div>
     </div>
   </div>
 </section>

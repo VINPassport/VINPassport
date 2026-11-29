@@ -1,0 +1,47 @@
+{
+  "source": "the Midnight mainnet indexer (through api.mainnet.odatano.dev), decoded with the contract's own ledger() reader",
+  "note": "Public chain state only: commitments, claims and grants. Regenerate it with node scripts/export-preprod-bundles.mjs --network mainnet and compare.",
+  "network": "mainnet",
+  "contractAddress": "4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789",
+  "readAtBlock": 3666346,
+  "latestTransaction": "761f0f4358938acced92c9330127c8bbdf5e523bb3b8f957fdc4bd5f320d198f",
+  "fieldCommitment": {
+    "cf2d2fe2ed65049cc482986d0defccede70d31f4ea2dbcd5fa7ae341c5e89156": "e149379b05e959e875e0374388d2288c350978df875deff2eaf4f4419b1ed7d1",
+    "3f76fc01b717762a8b857f62350e143c0f1c73df744c9d12d1f708b111e19835": "b062e19724355517ef52e4811b0c2cc4ff3ad92eb6c44188f4a7e6c47b04cbae",
+    "4101ce13a4efe6720ebba5dda7239f5a3d049c01b5c19853519465780c450b32": "e2f6e63825230eaaa0960f33b3da2ce80f5c162f4555e383cfd22885c07783ea",
+    "5c457906c27a651b7c1f264f0c3a6cdad20bd8e9feabf28caa16149844dc1f44": "043fc41efabce20c5fd20b6f07561a5647ee6b1cee7bf2a578de46fa35f4a31a",
+    "83b327b5410520e768f6c841ec417bf0e219af9c41ca528d6b43077557c0e013": "8d5b9cf590cad6432293b151eb8b7eae3424ec074c05402ea499f4421a76de8c"
+  },
+  "claims": [
+    {
+      "key": "74c4fd622acd64a810bf6c9c6ef66d1c19f35d9eef6fa6d15de5603f35cf1387",
+      "slot": "cf2d2fe2ed65049cc482986d0defccede70d31f4ea2dbcd5fa7ae341c5e89156",
+      "vinHash": "2a329ee5bcb4f39ef149f97d75934b91873c1d69710adb180802c86f4203023f",
+      "fieldKey": "2dd69ded11554ddb3306be039e80f3f82824b0d4af96b9bc287055558ea92fe7",
+      "commitment": "e149379b05e959e875e0374388d2288c350978df875deff2eaf4f4419b1ed7d1",
+      "bound": "150000",
+      "atMost": true
+    },
+    {
+      "key": "2a995b6d919ac0f6a925f62d671edb84ecf6b9b3b6ff1b07386dd7531ec1125b",
+      "slot": "5c457906c27a651b7c1f264f0c3a6cdad20bd8e9feabf28caa16149844dc1f44",
+      "vinHash": "2a329ee5bcb4f39ef149f97d75934b91873c1d69710adb180802c86f4203023f",
+      "fieldKey": "aeb322aa379bd01ecb61ca57719f40e3c4a0368533dd62b1c7b5d2d995da98eb",
+      "commitment": "043fc41efabce20c5fd20b6f07561a5647ee6b1cee7bf2a578de46fa35f4a31a",
+      "bound": "0",
+      "atMost": true
+    },
+    {
+      "key": "8d22613131393ecc948c8eaecf5beaf896e5ef7fa524f4b241e8a6f577f0d24d",
+      "slot": "83b327b5410520e768f6c841ec417bf0e219af9c41ca528d6b43077557c0e013",
+      "vinHash": "2a329ee5bcb4f39ef149f97d75934b91873c1d69710adb180802c86f4203023f",
+      "fieldKey": "48bdd789ee03fb0debd23d7e156228d3233f0110d48ed2d7dda663fb22521aff",
+      "commitment": "8d5b9cf590cad6432293b151eb8b7eae3424ec074c05402ea499f4421a76de8c",
+      "bound": "4",
+      "atMost": false
+    }
+  ],
+  "grants": {
+    "05f6abffc21815a38d10b4ea8141d670dcd80daee28e1d6d8e846d8118c1a997": 0
+  }
+}

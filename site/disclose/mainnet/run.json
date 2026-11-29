@@ -1,0 +1,13 @@
+{
+  "note": "The guided run these bundles come from. Every transaction is on the public mainnet chain.",
+  "contractAddress": "4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789",
+  "firstBlock": 3665963,
+  "lastBlock": 3666346,
+  "date": "2026-11-29",
+  "transactions": 14,
+  "grant": {
+    "block": 3666122,
+    "txHash": "34d6d3c0439801bc01c783a044641b4a592f1fb811d3104b3230eafe79337a2a",
+    "explorer": null
+  }
+}

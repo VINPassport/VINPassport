@@ -6,8 +6,9 @@
 > `scripts/lib/runner9.mjs`: one call per transaction, built, proven and signed in this process,
 > then handed through `@odatano/nightgate-tx` to a NIGHTGATE sponsor that pays the fee, with our own
 > wallet as fallback ([D37](DECISIONS.md#settled)). Start it with `npm run app:chain` or
-> `node scripts/run.mjs --network preprod`. The current build is live on preprod as our contract
-> `ae25d201…` (`deploy/preprod.json`). Our Preview contract runs the 9 November build, which this
+> `node scripts/run.mjs --network preprod`. The current build is live on mainnet as our contract
+> `4055bcab…` (`deploy/mainnet.json`, [D31](DECISIONS.md#settled)) and on preprod as `ae25d201…`
+> (`deploy/preprod.json`); the app server's chain demo targets preprod. Our Preview contract runs the 9 November build, which this
 > tree refuses; to drive it, check out the tag `preview-2026-11-09`.
 
 Wave 1 status: **shipped, public and live.** Engine, API and the visitor-facing

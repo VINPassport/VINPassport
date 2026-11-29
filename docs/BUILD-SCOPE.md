@@ -253,10 +253,10 @@ same module for the same reason.
 | Fees | a NIGHTGATE sponsor under our grant; our own wallet's DUST as fallback | [D37](DECISIONS.md#settled), [D24](DECISIONS.md#settled) |
 | Submission | the NIGHTGATE server for a sponsored call; Wallet SDK facade 5.0.1 for a self-paid one | A self-paid call goes straight to the public node |
 | Contract tests | **vitest**, 184 | Midnight's own convention; see D17 |
-| App unit tests | `node --test`, 452 | Platform runner, no `tsx` needed without TypeScript |
+| App unit tests | `node --test`, 463 | Platform runner, no `tsx` needed without TypeScript |
 | SDK guard | `node test/sdk-assumptions.mjs`, 24 | Pins our assumptions about `dpp-sdk` |
 | All UI | Plain HTML / CSS / JS | See below |
-| Network | Preprod: our contract `ae25d201…`, the current build, deployed 27 Nov 2026. Preview: `22723f4a…`, the 9 November build | No mainnet deployment |
+| Network | Mainnet: our contract `4055bcab…`, the current build, deployed 29 Nov 2026 ([D31](DECISIONS.md#settled)). Preprod: `ae25d201…`, the same build, 27 Nov 2026. Preview: `22723f4a…`, the 9 November build | Demo vehicles only until counsel has advised on real VINs |
 
 **Planned for Phase 1, not installed:** `@sap/cds` ^10 and the `@odatano/nightgate` CAP plugin
 (0.32.0 pinned), a SQLite→Postgres database, Playwright for E2E, and the `attestation-vault-32`

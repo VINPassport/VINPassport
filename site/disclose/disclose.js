@@ -41,7 +41,7 @@ const ORDER = Object.keys(TIERS);
 
 /**
  * The ledgers a reader can check against: the local demo record, and one
- * guided run on each chain (Preview on ledger 9, preprod on ledger 8). Each
+ * guided run on each chain (Preview, preprod and mainnet, all on ledger 9). Each
  * run wrote five readings, all trade fields, and granted only the trade view,
  * so neither has an authority bundle, and the buyer's file carries claims and
  * no value. A chain entry's wording comes from its network (networks.mjs).
@@ -69,8 +69,9 @@ const LEDGERS = {
         intro: (tier) => TIERS[tier].intro,
         edit: (tier) => TIERS[tier].edit
     },
-    preview: chainLedger('preview'),
-    preprod: chainLedger('preprod')
+    mainnet: chainLedger('mainnet'),
+    preprod: chainLedger('preprod'),
+    preview: chainLedger('preview')
 };
 let ledgerName = 'demo';
 const loaded = {};

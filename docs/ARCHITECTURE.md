@@ -15,9 +15,10 @@ may claim.
 > paid by a NIGHTGATE fee sponsor when one is configured; otherwise, and for any call the sponsor
 > did not take, the fee is balanced from **our own DUST** ([D24](DECISIONS.md#settled)) and submitted
 > straight to the node. ODATANO's hosted NIGHTGATE sponsored the Wave 1 deployment, and since D37
-> it is back in the path as the fee sponsor. The current build is live on Midnight preprod as our
-> contract `ae25d201…`, deployed on 27 November 2026 with our own keys, every fee paid by a
-> NIGHTGATE sponsor ([`deploy/preprod.json`](../deploy/preprod.json)). Our Preview contract
+> it is back in the path as the fee sponsor. The current build is live on Midnight mainnet as our
+> contract `4055bcab…`, deployed on 29 November 2026 with keys made for mainnet alone, and on
+> preprod as `ae25d201…` (27 November), every fee paid by a NIGHTGATE sponsor
+> ([`deploy/mainnet.json`](../deploy/mainnet.json), [D31](DECISIONS.md#settled)). Our Preview contract
 > `22723f4a…` still runs the 9 November build. Either way no witness ever leaves the process. There is no CAP
 > application. The `@odatano/nightgate` *plugin* below is not built, in Wave 1 or Wave 2.
 > The target architecture is unchanged; this note exists so nobody reads the diagram as a
@@ -249,7 +250,7 @@ detectable. That is a real claim; the stronger one would be false.
 | Constraint | Consequence |
 |---|---|
 | **In-circuit signature verification is possible on ledger 9, and costly.** Measured on 8 November 2026, an ECDSA (secp256k1) check made a registration about seven times slower to prove (k = 16 against k = 13, 166.7 s against 23.8 s). | Deferred by [D30](DECISIONS.md#settled): registrar authentication stays knowledge of a secret, and nothing in the design depends on a signature verified in-circuit. It is revisited when a manufacturer requires HSM-held keys or proving gets cheaper. [R5](DECISIONS.md#reversed) removed the hardware work, so there is no sensor signature spec to write. |
-| **NIGHTGATE submits on mainnet only when its operator turns it on** (`NIGHTGATE_ALLOW_MAINNET_SUBMISSION`), and sponsors only for a grant that names the contract. | Preview and preprod run on a sponsor today. A mainnet sponsor needs that operator's grant; without one the own wallet pays ([D37](DECISIONS.md#settled)). |
+| **NIGHTGATE submits on mainnet only when its operator turns it on** (`NIGHTGATE_ALLOW_MAINNET_SUBMISSION`), and sponsors only for a grant that names the contract. | Preview, preprod and mainnet all run on a sponsor today: ODATANO turned mainnet submission on and granted our contract ([D31](DECISIONS.md#settled)). On mainnet the own wallet of [D37](DECISIONS.md#settled) is off, so a refusal stops the run. |
 | **32 provable slots** via `attestation-vault-32` (NIGHTGATE 0.19.0). Width is effectively permanent: cross-root proofs relate same-width documents only. | 26 in use, 6 reserved. See [FIELDS.md](FIELDS.md). The width choice is one-way. **Updated 18 Oct: the reserve is not enough.** Appendix 1 to Annex V needs about 18 further values for a conventional M1 and nearer 40 for a plug-in hybrid, against 6 free slots, so the EVP cannot sit beside the circularity panel. The answer is **section roots**, several same-width trees under one top root, which is also what the vault maintainer recommends for width beyond 32. One section each for the EVP, the circularity panel and history. |
 | **Proving time is the real throughput ceiling**, not wallets and not treasury. Measured 16 Oct: `initialiseField` 37.4 s, `registerPassport` 17.5 s. | A 68-field vehicle is **42.7 minutes of proving**, and batching cannot reduce it because batching removes block confirmations, not proofs. With one dust spend in flight per wallet that is **16 to 34 vehicles a day per pipeline**. Size-to-time is linear in prover key: about **11.2 s fixed plus 2.83 s per MB**, refitted 18 Oct after a logarithmic fit mispredicted an external 76 MB circuit by 8.6x. |
 | **Sponsor throughput scales with wallet count**, not balance: one dust spend in flight per wallet. | Treasury is a pool. See [BUILD-SCOPE.md](BUILD-SCOPE.md). |

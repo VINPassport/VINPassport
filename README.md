@@ -17,7 +17,23 @@
 
 ---
 
-### Live on Midnight preprod (ledger 9)
+### Live on Midnight mainnet (ledger 9)
+
+| | |
+|---|---|
+| **Contract address** | `4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789` |
+| **Deployed** | 29 November 2026, by VINPassport with keys made for mainnet alone and held outside any synced folder, in two steps ([D34](docs/DECISIONS.md#settled)): 11 circuits in block **3665917**, then the other 9 inserted by our custody key in block **3665924** |
+| **Deploy transaction** | `3a451b0398e0d0520c0dd135c7d7cc5a8933e547e68e7ddfdf3f106a39e73fd3` |
+| **Exercised on chain** | full passport run on a demo vehicle, 14 transactions in blocks 3665963 to 3666346, one claim refused in-circuit and not submitted; read back **13 of 13** against its receipt, including its events |
+| **Fees** | every one paid by ODATANO's NIGHTGATE sponsor on mainnet ([D37](docs/DECISIONS.md#settled)): the deploy, the insert, the handover and the 14 calls |
+| **Registrars** | our four, A to D, made for mainnet and named in the record |
+| **Maintenance authority** | our 2-of-3 committee (two Schnorr keys, one ECDSA), handed over from the custody key (counter 2, [D28](docs/DECISIONS.md#settled)) |
+| **Rehearsed first** | the whole procedure ran on preprod on 28 November 2026, from a clean clone with throwaway keys: deploy, handover, the full run, readback |
+| **Demo vehicles only** | real VINs wait for legal advice: a keyed vehicle identifier on a public chain is still personal data under EU guidance |
+| **This repository** | The build at that address (`buildId` `f4b451e98c848285`, compactc 0.36.0), the same as on preprod; the deploy checked every inserted key on chain against it, and the insert's signed proposal is at [`deploy/maintenance/mainnet/4055bcab68f44f60/`](deploy/maintenance/mainnet/4055bcab68f44f60/) |
+| **Check it yourself** | [`deploy/mainnet.json`](deploy/mainnet.json); the query under [Evaluating this repository](#evaluating-this-repository) reads it with a free Blockfrost project id for mainnet |
+
+### The same build on Midnight preprod (27 November 2026)
 
 | | |
 |---|---|
@@ -86,7 +102,7 @@ after a first one on 24 Nov. Their records are archived at
 > preprod on 9 November (block 3348434). This tree builds the contract with Compact 0.36.0,
 > Midnight.js 5 and Wallet SDK 2, and reproduces every hash and commitment of the ledger 8 build,
 > so receipts and bundles carry over. It was rehearsed end to end on Preview first, then deployed
-> on preprod with our own keys on 27 November: deploy, the full guided run, readback, sample
+> on preprod with our own keys on 27 November and on mainnet on 29 November: deploy, the full guided run, readback, sample
 > bundles, and the handover of the maintenance authority to a 2-of-3 committee ([D27](docs/DECISIONS.md#settled), [D28](docs/DECISIONS.md#settled)).
 > The ledger 8 contract above is still served by the indexer; its build is at the tag
 > `ledger8-preprod`.
@@ -94,10 +110,11 @@ after a first one on 24 Nov. Their records are archived at
 > **Status: pre-alpha, under active development.** The Compact contract is written, compiles and is
 > covered by tests, and the three application surfaces (verification, intake console, proof
 > explorer) run against the compiled circuits with one command (`npm run app`). The contract is
-> **deployed on Midnight preprod** (27 Nov 2026, block 3602844,
-> [`deploy/preprod.json`](deploy/preprod.json)) and has been **exercised end to end on chain**:
+> **deployed on Midnight mainnet** (29 Nov 2026, block 3665917,
+> [`deploy/mainnet.json`](deploy/mainnet.json)), after the same build on preprod (27 Nov 2026), and has
+> been **exercised end to end on chain** on both:
 > registration, five field initialisations, a disclosure grant, a delegated update and four
-> proven claims, in 14 transactions across blocks 3602910 to 3603212, with a fifth claim
+> proven claims, in 14 transactions across blocks 3665963 to 3666346 on mainnet (3602910 to 3603212 on preprod), with a fifth claim
 > refused in-circuit because the rule held. The run
 > **authorises a dealership to write that one vehicle, has the dealership write it, then takes
 > the authorisation back**, so a delegation's whole life cycle is on the public chain rather than
@@ -221,16 +238,16 @@ npm install
 npm test
 ```
 
-Expected: **184 contract tests, 452 app tests and 24 SDK assertions, all passing**, in about fifteen
+Expected: **184 contract tests, 463 app tests and 24 SDK assertions, all passing**, in about fifteen
 seconds. On a fresh clone one app test skips itself and says why: the script it checks is a local
-spike, gitignored, so the clone reports 451 passed and 1 skipped, as CI does.
+spike, gitignored, so the clone reports 462 passed and 1 skipped, as CI does.
 
 ```
  Test Files  2 passed (2)
       Tests  184 passed (184)
 
-ℹ tests 452
-ℹ pass 451
+ℹ tests 463
+ℹ pass 462
 ℹ skipped 1
 
 ================ 24 passed, 0 failed ================
@@ -241,7 +258,7 @@ spike, gitignored, so the clone reports 451 passed and 1 skipped, as CI does.
 | `npm test` | Everything below, in one run |
 | `npm run test:contract` | The 184 contract tests, against the compiled circuits, including a cross-contract call tree run in memory |
 | `npm run test:watch` | The same, re-running on change |
-| `npm run test:app` | 452 tests on the application paths: verdicts, the deploy's registrar list and witness set, the runner's per-call wiring, the committee handover and committee proposals, registrar governance bookkeeping against the compiled contract, DUST coin selection, hash parity with the ledger 8 build, the chain-sees panel, the QR encoder and where a scanned code may lead, via `node --test`. **Most import and run product code; a minority assert on what is written in the repository** (that each page carries the shared header and footer, that every page names its content with one `<main>` and offers a way past the header, that every pairing of a text colour and a background clears the contrast floor, that a moved address keeps its query, that a link to a verdict previews as a check and never as a verdict). Both kinds have caught real regressions, but they are not the same kind of evidence and the split is stated rather than averaged |
+| `npm run test:app` | 463 tests on the application paths: verdicts, the deploy's registrar list and witness set, the runner's per-call wiring, the committee handover and committee proposals, registrar governance bookkeeping against the compiled contract, DUST coin selection, hash parity with the ledger 8 build, the chain-sees panel, the QR encoder and where a scanned code may lead, via `node --test`. **Most import and run product code; a minority assert on what is written in the repository** (that each page carries the shared header and footer, that every page names its content with one `<main>` and offers a way past the header, that every pairing of a text colour and a background clears the contrast floor, that a moved address keeps its query, that a link to a verdict previews as a check and never as a verdict). Both kinds have caught real regressions, but they are not the same kind of evidence and the split is stated rather than averaged |
 | `npm run test:sdk` | 24 assertions pinning our assumptions about `@odatano/dpp-sdk` |
 | `npm run app` | All three surfaces + the circuits, one dependency-free server |
 | `npm run serve:site` | The site statically, as GitHub Pages serves it: no circuits, demo state only |
@@ -288,7 +305,7 @@ npm run app        # -> http://localhost:8790
 | **Intake console** | `/intake/` | A registrar: fill in the fields, submit, watch the circuits accept and refuse |
 | **Proof explorer** | `/proofs/` | An auditor: every claim on the ledger, marked current or superseded |
 | **Check a disclosure** | `/disclose/` | A buyer, a dealer and an authority each get a different bundle; every value in it is checked against the ledger in the browser |
-| **Live chain demo** | `/demo/` | Anyone: one click writes a real passport to the deployed contract. With no server answering, it shows a recorded guided run instead: our preprod contract's (27 Nov 2026) by default, the Preview one (the 9 November build) at `?recorded=preview` |
+| **Live chain demo** | `/demo/` | Anyone: one click writes a real passport to the deployed contract. With no server answering, it shows a recorded guided run instead: our mainnet contract's (29 Nov 2026) by default, the preprod one at `?recorded=preprod` and the Preview one (the 9 November build) at `?recorded=preview` |
 
 `/verify/`, `/guide/`, `/regulation/` and `/console/` are kept as redirects to `/v/`, `/how-it-works/`, `/compliance/` and `/intake/`. They carry the query and the section across, because those addresses were shared and every QR code made before November 2026 encodes `/verify/?v=<key>`. `/wallet/` forwards to `/developers/`: the wallet page is retired ([D36](docs/DECISIONS.md#settled)).
 
@@ -390,12 +407,22 @@ cat contracts/vinpassport/src/managed/vinpassport/compiler/contract-info.json
 > `test/fixtures/golden-vectors.json`; `test/app/golden-vectors.test.mjs` checks the new build
 > against them, so a compiler change that moved any of those values would fail the suite.
 
-**2. The deploys are real.** On ledger 9 the contract is live on **Midnight preprod**; address,
+**2. The deploys are real.** On ledger 9 the contract is live on **Midnight mainnet**; address,
 transaction hash, the build's integrity-manifest hash and every verifier-key hash are committed at
-[`deploy/preprod.json`](deploy/preprod.json). Preprod's indexer is served by Blockfrost, so reading
-it needs a free project id: with one set, `node scripts/chain-readback.mjs` reads the contract back,
-and `node scripts/maintenance.mjs status --network preprod` reads its maintenance authority and
-compares both with the record.
+[`deploy/mainnet.json`](deploy/mainnet.json). Mainnet's indexer is served by Blockfrost, so reading
+it needs a free project id for mainnet:
+
+```bash
+curl -s -X POST https://midnight-mainnet.blockfrost.io/api/v0 -H 'Content-Type: application/json' -H "project_id: $BLOCKFROST_MIDNIGHT_MAINNET" -d '{"query":"{ contractAction(address: \"4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789\", offset: { transactionOffset: { hash: \"3a451b0398e0d0520c0dd135c7d7cc5a8933e547e68e7ddfdf3f106a39e73fd3\" } }) { __typename transaction { hash block { height } } } }"}'
+```
+
+> Returns a `ContractDeploy` with that transaction hash in block 3665917, which is what it returned
+> when this query was run on 29 November 2026. With the id set, `node scripts/chain-readback.mjs --network mainnet`
+> reads the contract back, and `node scripts/maintenance.mjs status --network mainnet` reads its
+> maintenance authority and compares both with the record.
+
+The same build runs on **Midnight preprod**, committed at [`deploy/preprod.json`](deploy/preprod.json);
+the preprod query further down checks it the same way.
 
 Our earlier contract on **Midnight Preview**, the 9 November build, is committed at
 [`deploy/preview.json`](deploy/preview.json). Preview's indexer is open, so this needs no key:
@@ -419,7 +446,7 @@ dust this project's own wallet generates.
 
 > **Whether a build matches that address is checked, not asserted.**
 > Each deploy record carries a `buildId`: a sha256 over the compiled `contract/index.js` and
-> every circuit `.bzkir`. It is `f4b451e98c848285` for the preprod contract (this tree),
+> every circuit `.bzkir`. It is `f4b451e98c848285` for the mainnet and preprod contracts (this tree),
 > `f9859ecfb77e6e74` for the Preview contract (the tag `preview-2026-11-09`), and
 > `a32cf3b309d8a4ac`, the build at the tag `ledger8-preprod`, for the ledger 8 one.
 > The tooling compares its own build against it before anything submits. A circuit's verifier key is fixed at deployment, so a working tree
@@ -447,7 +474,7 @@ curl -s -X POST https://midnight-preprod.blockfrost.io/api/v0   -H 'Content-Type
 >
 > Midnight retired its own preprod indexer on 2026-10-09 and the Midnight indexer is now
 > served by Blockfrost, so the query needs a free Blockfrost project id for Midnight
-> Preprod in `BLOCKFROST_MIDNIGHT_PREPROD`. A project id is scoped to one network. The
+> Preprod in `BLOCKFROST_MIDNIGHT_PREPROD` (for mainnet, `BLOCKFROST_MIDNIGHT_MAINNET`). A project id is scoped to one network. The
 > old host answers HTTP 410 and names the
 > [migration guide](https://docs.midnight.network/guides/networks-and-environments).
 
@@ -707,7 +734,7 @@ repository begins with no contract at all.
 |---|---|
 | **The contract** - five exported circuits at Wave 1's close, field-generic, with each field's integrity rule fixed on the ledger at creation so a caller cannot pick a flattering one | [`vinpassport.compact`](contracts/vinpassport/src/vinpassport.compact), [D18](docs/DECISIONS.md#settled) |
 | **Deployed to Midnight preprod**, 28 August, built and signed locally | [`deploy/preprod-superseded-1791890717873.json`](deploy/preprod-superseded-1791890717873.json) |
-| **660 tests today** - 184 contract, 452 application, 24 SDK assumption assertions; all fifty-three guards mutation-checked | [`test/`](test/), and [Evaluating this repository](#evaluating-this-repository) |
+| **671 tests today** - 184 contract, 463 application, 24 SDK assumption assertions; all fifty-three guards mutation-checked | [`test/`](test/), and [Evaluating this repository](#evaluating-this-repository) |
 | **Three surfaces** - verification, intake console, proof explorer - all running the compiled circuits, not a mock | [passport.vin](https://passport.vin/) |
 | **On-chain runs from the browser, self-funded**, after a hosted sponsor turned out to be a single point of failure in a demo a judge runs unattended | [D24](docs/DECISIONS.md#settled) |
 | **The regulatory basis read from the Official Journal** rather than secondary analysis - which caught two wrong article citations that had survived months of work | [REGULATION.md](docs/REGULATION.md) |
@@ -769,12 +796,13 @@ line of comparison rather than two days of reading tag names.
 | SDK assumption guard | **Done.** 24 assertions against `@odatano/dpp-sdk` 0.2.0 |
 | Proving cost, the three circuits a verifier waits on | **Re-measured 14 Oct 2026 against the build deployed that day**, wasm in-process, no proof server, 32 cores, n=3 each. Build, prove and sign: `registerPassport` **17.5s** (5,229 B), `proveFieldAtMost` **27.6s** (5,567 B), `proveFieldAtLeast` **27.0s** (5,568 B). Within noise of the 13 October build (16.6s, 29.4s, 27.1s), so **the writer circuits and the two ledger collections they added cost these three nothing measurable**, which is the question re-measuring was there to answer. Registration is 3.7x Wave 1's 4.77s, the cost of the registrar identity derived in-circuit and the field commitments bound to the content root. **`initialiseField` was measured for the first time on 16 Oct and is the most expensive circuit here: 37.4s median (min 35.8 / max 53.2, n=5, 5,516 B).** It had never been timed because the three above are the ones a verifier's experience depends on, and it is the one an issuer runs most: a vehicle carrying the full 68-field registry is one registration and 68 of these, about **42.6 minutes of proving**. Batching does not reduce that, because batching removes block confirmations and not proofs. That number, rather than any wallet count, is the real ceiling on how many vehicles a day one writer can issue, and it is why [FIELDS.md](docs/FIELDS.md)'s whole-registry rule has never once been satisfied by a real vehicle. **These are the times to ISSUE a claim, paid once by whoever writes it.** A verifier reads the verdict off the ledger and waits on a query, never on a proof, which is why a proven claim is recorded rather than re-proven on demand ([D19](docs/DECISIONS.md#settled)). DUST cost per anchor and per proof was **measured on 14 Oct 2026** against the deployed contract with real proofs, and is published in [BUILD-SCOPE](docs/BUILD-SCOPE.md); latency is not cost |
 | Provable-field registry, 32 slots | **Settled** ([FIELDS.md](docs/FIELDS.md)). 26 in use, reserve 17 to 21, and 31. Slots 0 to 16 are wired end to end and provable; the rest are salted into the content root but carry no rule yet |
-| Deployment to Midnight preprod | **Done. Our own contract is live (27 Nov 2026), block 3602844**, exercised by a full run in blocks 3602910 to 3603212 and read back 13 of 13, every fee paid by a NIGHTGATE sponsor. ODATANO deployed the same build there on 24 and 25 Nov. Before it, the ledger 8 contract with disclosure grants (1 Nov 2026, block 3228852) was exercised in blocks 3229920 to 3230032 and read back from the public indexer by [`scripts/chain-readback.mjs`](scripts/chain-readback.mjs); its fee came out of our own dust ([D24](docs/DECISIONS.md#settled)). The Wave 2 contract of 16 Oct 2026 is archived as superseded. Address and the indexer-resolvable tx hash committed at [`deploy/preprod.json`](deploy/preprod.json), with a `buildId` fingerprinting the artefacts that address holds, so a working tree ahead of the chain is caught before a fee is spent. Earlier addresses kept alongside it as `preprod-superseded-*.json` |
+| Deployment to Midnight mainnet | **Done, 29 Nov 2026. Live at block 3665917**, with keys made for mainnet alone, exercised by a full run on a demo vehicle in blocks 3665963 to 3666346 and read back 13 of 13, every fee paid by ODATANO's NIGHTGATE sponsor; maintenance held by our 2-of-3 committee. The procedure was rehearsed on preprod the day before from a clean clone. Record at [`deploy/mainnet.json`](deploy/mainnet.json). Demo vehicles only until counsel has advised on real VINs |
+| Deployment to Midnight preprod | **Done. The same build (27 Nov 2026), block 3602844**, exercised by a full run in blocks 3602910 to 3603212 and read back 13 of 13, every fee paid by a NIGHTGATE sponsor. ODATANO deployed the same build there on 24 and 25 Nov. Before it, the ledger 8 contract with disclosure grants (1 Nov 2026, block 3228852) was exercised in blocks 3229920 to 3230032 and read back from the public indexer by [`scripts/chain-readback.mjs`](scripts/chain-readback.mjs); its fee came out of our own dust ([D24](docs/DECISIONS.md#settled)). The Wave 2 contract of 16 Oct 2026 is archived as superseded. Address and the indexer-resolvable tx hash committed at [`deploy/preprod.json`](deploy/preprod.json), with a `buildId` fingerprinting the artefacts that address holds, so a working tree ahead of the chain is caught before a fee is spent. Earlier addresses kept alongside it as `preprod-superseded-*.json` |
 | Ledger 9 port | **Done and rehearsed on Preview, 8 Nov 2026** ([D27](docs/DECISIONS.md#settled)). Compact 0.36.0, Midnight.js 5, Wallet SDK 2; the new build reproduces every hash and commitment of the ledger 8 build (golden vectors, 13 of 13). Deployed at block 17102, a full guided run of 14 single-call transactions in blocks 17890 to 18038, read back 9 of 9 against its receipt, sample bundles in [`site/disclose/preview/`](site/disclose/preview/). Proving in this process with `@midnightntwrk/zkir-v3`, no proof server; in a probe, `registerPassport` proved in 14.8 s and `proveFieldAtMost` in 30.9 s, and a full call from proving to its block took 48 to 101 s |
 | DUST fees on ledger 9 | **Measured on Preview, 8 Nov 2026**, as paid on chain. Deploy **13.63 DUST** (it carries all ten verifier keys). `registerPassport` **0.590**; every other call **0.307 to 0.311**, except one `initialiseField` at 0.083; the whole 14-call run **4.38 DUST**. **With events, 9 Nov 2026:** deploy **20.70 DUST** in two steps ([D34](docs/DECISIONS.md#settled)); in a run where the fee price held steady, `registerPassport` **0.603** and every other call **0.319 to 0.321**, about 2 to 4% more, which a price move alone could also explain; in the complete run the price moved, 0.33 to 0.94 a call, **6.13 DUST** for 14. A fee is cost times the price of the moment, so per-call cost is read across runs with care. The wallet's estimate before submitting is conservative: 0.73 for `registerPassport`, including the fee payment, against 0.59 paid. with 5,000 tNIGHT registered, the wallet projects about 61 DUST of generation an hour |
-| Maintenance authority | **A 2-of-3 committee on Preview** ([D28](docs/DECISIONS.md#settled)): handed over from the deploy key by a `ReplaceAuthority` update, two Schnorr keys and one ECDSA key, read back from the indexer; done for both Preview contracts, the current one in block 29549. **Exercised** on the previous contract: a proposal signed by two members (one Schnorr, one ECDSA) inserted six verifier keys into the live contract, counter 1 to 2, block 19822, 5.49 DUST, and a call to one of the new circuits was accepted. Who holds the mainnet keys is open ([Q8](docs/DECISIONS.md#open)) |
+| Maintenance authority | **A 2-of-3 committee on mainnet, preprod and Preview** ([D28](docs/DECISIONS.md#settled)): handed over from the deploy key by a `ReplaceAuthority` update, two Schnorr keys and one ECDSA key, read back from the indexer; done for both Preview contracts, the current one in block 29549. **Exercised** on the previous contract: a proposal signed by two members (one Schnorr, one ECDSA) inserted six verifier keys into the live contract, counter 1 to 2, block 19822, 5.49 DUST, and a call to one of the new circuits was accepted. On mainnet the three keys sit on three separate stores, to be moved to separate holders ([Q8](docs/DECISIONS.md#open)) |
 | Frontend: verification, intake console, proof explorer | **Done.** Three surfaces against the compiled circuits (`npm run app`), live for anyone at [passport.vin](https://passport.vin/) |
-| Live chain runs from the browser | **Built, not currently hosted.** `/demo/` and the intake console write real transactions to the deployed contract, their fees paid by a NIGHTGATE sponsor with our own wallet standing by ([D37](docs/DECISIONS.md#settled)), capped per UTC day; on this tree the preprod contract, under `npm run app:chain`. Hashes link to the network's explorer where one follows the chain (the [preprod explorer](https://preprod.midnightexplorer.com) does; Preview has none yet, so the keyless indexer query stands in). The host that served them was cancelled on 10 Oct 2026, so the hosted page says no run can start and shows the recorded Preview run of 8 Nov 2026 instead, with the ledger 8 preprod run of 1 Nov one click away |
+| Live chain runs from the browser | **Built, not currently hosted.** `/demo/` and the intake console write real transactions to the deployed contract, their fees paid by a NIGHTGATE sponsor with our own wallet standing by ([D37](docs/DECISIONS.md#settled)), capped per UTC day; on this tree the preprod contract, under `npm run app:chain`. Hashes link to the network's explorer where one follows the chain (the [preprod explorer](https://preprod.midnightexplorer.com) does; Preview has none yet, so the keyless indexer query stands in). The host that served them was cancelled on 10 Oct 2026, so the hosted page says no run can start and shows the recorded mainnet run of 29 Nov 2026 instead, with the preprod and Preview runs one click away |
 | A visitor's own wallet | **Retired, 10 Nov 2026** ([D36](docs/DECISIONS.md#settled)). Built on 9 Nov and removed the next day, because VINPassport asks no one for a wallet. `/wallet/` forwards to Developers; what it found is kept at [R8](docs/DECISIONS.md#reversed) |
 | CAP service layer | **Not in this submission, and not in Wave 2.** See [D20](docs/DECISIONS.md#settled) |
 | Tiered disclosure | **Done, Wave 3.** Not by redaction in a service, which was reversed before it was built ([R7](docs/DECISIONS.md#reversed)), but as bundles the holder hands over and the reader checks against the ledger ([D26](docs/DECISIONS.md#settled)). **Try it: [passport.vin/disclose](https://passport.vin/disclose/)**, one demo vehicle and three audiences checked in the browser against the demo ledger, and a buyer's and a dealer's bundle from our preprod run of 27 Nov 2026 checked against contract state read from the public indexer |
@@ -807,7 +835,7 @@ scripts/
 test/
   passport-simulator.mjs             harness: compiled circuits + a local ledger
   passport.test.mjs, listing.test.mjs 184 contract tests
-  app/                               452 tests on the paths around the circuits
+  app/                               463 tests on the paths around the circuits
   fixtures/golden-vectors.json       what the ledger 8 build computed, checked against this one
   sdk-assumptions.mjs                24 assertions pinning @odatano/dpp-sdk behaviour
 ```
@@ -848,7 +876,7 @@ or its disclosure grants. Phase 1 needed grants, and they were built into our ow
 (`grantDisclosure`, [D26](docs/DECISIONS.md#settled)) rather than taken from NIGHTGATE. See
 [D20](docs/DECISIONS.md#settled).
 
-Thanks to **[ODATANO](https://github.com/ODATANO)** for the SDK, for the deployment grant, for
+Thanks to **[ODATANO](https://github.com/ODATANO)** for the SDK, for the deployment grants on preprod and mainnet, for
 review, and for the [reference integration](https://github.com/maxalexweber1/VINPassport-NIGHTGATE-DEMO)
 that implements this panel end-to-end on Midnight preprod.
 

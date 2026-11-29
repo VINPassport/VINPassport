@@ -1,0 +1,184 @@
+{
+  "note": "A recording of the guided run of 29 November 2026, kept so the page can still show a real run while no circuit server is answering. Every field below is already public on the Midnight mainnet chain: the claims and their bounds are on the ledger, and no field reading appears here, because none was published.",
+  "network": "mainnet",
+  "contractAddress": "4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789",
+  "vinHash": "2a329ee5bcb4f39ef149f97d75934b91873c1d69710adb180802c86f4203023f",
+  "registrarId": "c03a49f94baac5af6ac00c2fcd469bf024c47dbe1e9ece4ee630e1336d395f6a",
+  "contentRoot": "ba215b3ada5b93c395199b652468ac9f6c0813439cf21bef32b3ac8668fc1101",
+  "finishedAt": "2026-11-29T14:26:19.274Z",
+  "stages": [
+    {
+      "stage": 1,
+      "label": "registerPassport",
+      "calls": [
+        "registerPassport"
+      ],
+      "txHash": "3b7f328adf565c73c2dc104a2ad8b6d8142fd9ba9dc96d83ab2b4e8f3140f010",
+      "blockHeight": 3665963,
+      "explorer": null
+    },
+    {
+      "stage": 2,
+      "label": "initialiseField odometerKm",
+      "calls": [
+        "initialiseField odometerKm"
+      ],
+      "txHash": "9767a3e3187b0a03f907bb293b394ce391d7a32b55ea687cd6d238ad70fdf3e0",
+      "blockHeight": 3665989,
+      "explorer": null
+    },
+    {
+      "stage": 3,
+      "label": "initialiseField accidentCount",
+      "calls": [
+        "initialiseField accidentCount"
+      ],
+      "txHash": "18d0c766d38fcbf7637f500b396b786d6d44e1e108337142b85fd637f9273ea3",
+      "blockHeight": 3666008,
+      "explorer": null
+    },
+    {
+      "stage": 4,
+      "label": "initialiseField ownerCount",
+      "calls": [
+        "initialiseField ownerCount"
+      ],
+      "txHash": "af6ac041a824857d982581a42fa116f7ddbdb1e3a44228a57e81d1f61d71813b",
+      "blockHeight": 3666031,
+      "explorer": null
+    },
+    {
+      "stage": 5,
+      "label": "initialiseField serviceCount",
+      "calls": [
+        "initialiseField serviceCount"
+      ],
+      "txHash": "dc078995e757164705deee65ef2210db948e4c4b8747b1846fa2700acb59633e",
+      "blockHeight": 3666052,
+      "explorer": null
+    },
+    {
+      "stage": 6,
+      "label": "initialiseField lastServiceOdometerKm",
+      "calls": [
+        "initialiseField lastServiceOdometerKm"
+      ],
+      "txHash": "64c55dea4820159e9a754ab41c4e173d0ee39f1eafc3ac9c790bde73c1a29571",
+      "blockHeight": 3666073,
+      "explorer": null
+    },
+    {
+      "stage": 7,
+      "label": "authoriseWriter dealership",
+      "calls": [
+        "authoriseWriter dealership"
+      ],
+      "txHash": "f1f193c2f86824ab1262614073a402690a2b479804356b7934300dccb695af07",
+      "blockHeight": 3666098,
+      "explorer": null
+    },
+    {
+      "stage": 8,
+      "label": "grantDisclosure dealership: trade",
+      "calls": [
+        "grantDisclosure dealership: trade"
+      ],
+      "txHash": "34d6d3c0439801bc01c783a044641b4a592f1fb811d3104b3230eafe79337a2a",
+      "blockHeight": 3666122,
+      "explorer": null
+    },
+    {
+      "stage": 9,
+      "label": "update 1: odometerKm, new value committed (by dealership)",
+      "calls": [
+        "update 1: odometerKm, new value committed (by dealership)"
+      ],
+      "txHash": "c493e3dafdc7b25a93620d765a3133b49c3bee0fccc64feed72966a06b2e792f",
+      "blockHeight": 3666144,
+      "explorer": null
+    },
+    {
+      "stage": 10,
+      "label": "withdrawWriter dealership",
+      "calls": [
+        "withdrawWriter dealership"
+      ],
+      "txHash": "16fdd63781dcffbe2df685ad88217e282064947aa075e07a35f5a9c1a1571d47",
+      "blockHeight": 3666171,
+      "explorer": null
+    },
+    {
+      "stage": 11,
+      "label": "prove mileageUnder 150000",
+      "calls": [
+        "prove mileageUnder 150000"
+      ],
+      "txHash": "2c083baaeda08242ca60af7e05653c4abaf888ef62f6a6b56de271563ee91928",
+      "blockHeight": 3666200,
+      "explorer": null
+    },
+    {
+      "stage": 12,
+      "label": "prove noAccidents",
+      "calls": [
+        "prove noAccidents"
+      ],
+      "txHash": "752ddf4b198abe4159869f0cea311da2b1f75429dab38ba8b3cd5242d1d16ad5",
+      "blockHeight": 3666220,
+      "explorer": null
+    },
+    {
+      "stage": 13,
+      "label": "prove fourServices",
+      "calls": [
+        "prove fourServices"
+      ],
+      "txHash": "11228c04ca2c38276f3c0ba7ee9e04788a7288c628153fbe4bdff95f1acc9254",
+      "blockHeight": 3666255,
+      "explorer": null
+    },
+    {
+      "stage": 14,
+      "label": "prove servicedWithin15000km",
+      "calls": [
+        "prove servicedWithin15000km"
+      ],
+      "txHash": "761f0f4358938acced92c9330127c8bbdf5e523bb3b8f957fdc4bd5f320d198f",
+      "blockHeight": 3666346,
+      "explorer": null
+    }
+  ],
+  "claims": [
+    {
+      "claim": "mileageUnder",
+      "label": "Mileage under 150000 km",
+      "outcome": "proven on-chain"
+    },
+    {
+      "claim": "noAccidents",
+      "label": "No reported accidents",
+      "outcome": "proven on-chain"
+    },
+    {
+      "claim": "oneKeeper",
+      "label": "One keeper from new",
+      "outcome": "refused in-circuit - nothing written"
+    },
+    {
+      "claim": "fourServices",
+      "label": "At least four services recorded",
+      "outcome": "proven on-chain"
+    },
+    {
+      "claim": "servicedWithin15000km",
+      "label": "Serviced within the last 15,000 km",
+      "outcome": "proven on-chain"
+    }
+  ],
+  "refused": [
+    {
+      "step": "prove oneKeeper",
+      "reason": "value above the claimed bound"
+    }
+  ]
+}

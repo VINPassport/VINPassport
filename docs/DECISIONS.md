@@ -806,6 +806,40 @@ when proving gets cheaper (a native proof server instead of wasm). The measureme
 path works: a `@noble/curves` signature over the circuit's own SHA-256 digest of the action verifies
 in-circuit. No regulatory basis is claimed either way; this is a cost decision.
 
+### D31: Mainnet: a NIGHTGATE grant pays, keys made for it alone, demo vehicles only · 2026-11-29
+
+The build of [D37](#settled) and [D38](#settled) is deployed on Midnight mainnet at
+`4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789` (block 3665917), its maintenance
+handed to the 2-of-3 committee of [D28](#settled), exercised with a full guided run and read back
+13 of 13 ([`deploy/mainnet.json`](../deploy/mainnet.json)). The number was held for [Q7](#open) since
+8 November; this answers it, and answers [Q8](#open) for now.
+
+**Fees.** ODATANO turned mainnet submission on for its NIGHTGATE server and issued a mainnet grant
+with `allowDeploy` and `allowMaintenance`. Every fee of the deploy, the insert, the handover and the
+run was sponsored. The own wallet of [D37](#settled) is off on mainnet
+(`VINPASSPORT_SELF_PAY_FALLBACK=off`): a sponsor refusal stops the run instead of reaching for NIGHT
+the project does not hold there.
+
+**Keys.** Every mainnet key was made for mainnet alone, never copied from Preview or preprod, and
+the scripts refuse to read one from a synced folder: the custody key, the registrar secrets, the VIN
+key and the three committee keys, each written to its own store. The custody key lost its power at
+the handover. For now one person holds all three committee keys; moving the second and third to
+separate holders is what remains of [Q8](#open).
+
+**Rehearsed first.** The procedure ran on preprod the day before, from a clean clone outside any
+synced folder with throwaway keys: deploy, handover, the full run, readback. On mainnet it then ran
+step for step the same.
+
+**Demo vehicles only.** Every vehicle on mainnet carries a generated demo VIN. Real VINs wait for
+legal advice: a vehicle identifier is personal data where it can be linked to a person (EDPB
+Guidelines 01/2020 on connected vehicles), and a keyed hash of one on a public chain does not stop
+being one.
+
+**Basis.** Euro 7 ([Regulation (EU) 2024/1257](https://eur-lex.europa.eu/eli/reg/2024/1257/oj))
+requires the Environmental Vehicle Passport with every new M1 and N1 type from 29 November 2026
+(Art. 7(4)) and a passport designed to resist tampering (Art. 4(7)(j)); a passport a manufacturer
+issues has to live on a production network, not a test one.
+
 ### D32: Registrars change their own set, two approvals per change · 2026-11-08 · **AMENDED** 2026-11-24 by [D38](#settled)
 
 The registrar set used to be fixed at deployment, so adding or removing one meant a new contract,
@@ -1165,8 +1199,8 @@ to be cached before a 45 MB key is offered.
 | Q4 | Is SAP CAP acceptable as a permanent dependency? | Everything downstream | Us, inherited from D1, worth being deliberate about |
 | Q5 | Proving cost at width 32 versus 16 | Whether D15 holds under real cost | Phase 0 measurement |
 | Q6 | Fiat provider: merchant of record or direct? | Billing build | Deferred to Phase 1, turns on EU VAT |
-| Q7 | Mainnet DUST source. Preview and preprod are paid by a NIGHTGATE sponsor ([D37](#settled)), with `@odatano/nightgate-tx` 0.26.0 on ledger 9. For mainnet (D31 when settled): a NIGHTGATE grant if its operator enables mainnet submission, else our own NIGHT | The mainnet deploy | Us, with ODATANO |
-| Q8 | Who holds the three mainnet committee keys of [D28](#settled), on which devices, and with what recovery path | The mainnet deploy | Us |
+| Q7 | **Answered 2026-11-29 by [D31](#settled).** Mainnet DUST source: ODATANO's NIGHTGATE grant on mainnet pays every fee, as on Preview and preprod ([D37](#settled)) | Nothing now | Us, with ODATANO |
+| Q8 | Who holds the three mainnet committee keys of [D28](#settled), on which devices, and with what recovery path. Since the deploy ([D31](#settled)) one person holds all three, each on its own store; the second and third move to separate holders next | Spreading the committee | Us |
 | Q9 | How a removed or ceased registrar's vehicles pass to a successor ([D32](#settled)): approved by the registrars, by the vehicle's keeper, or both; 2026/1738 Art. 13(6)(b)(iii) leaves it to an implementing act not yet adopted. The mechanism exists: a majority of the registrars approves the hand-over ([D38](#settled) 3); who must agree is the open part | A registrar leaving with vehicles registered | Us, with counsel |
 
 ### Resolved

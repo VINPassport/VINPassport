@@ -44,6 +44,19 @@ export const NETWORKS = Object.freeze({
         // Blockfrost since 2026-10-09: a free project id goes in this header.
         // The placeholder is printed, never a real id.
         indexer: Object.freeze({ url: 'https://midnight-preprod.blockfrost.io/api/v0', header: 'project_id: YOUR_PROJECT_ID' })
+    }),
+    mainnet: Object.freeze({
+        id: 'mainnet',
+        label: 'mainnet',
+        name: 'Midnight mainnet',
+        // Our contract since 29 Nov 2026 (deploy/mainnet.json), and the site's mainnet recording
+        // and snapshot: the guided run of that day, read back 13 of 13.
+        ledger: 'ledger 9',
+        // midnightexplorer.com put a bot checkpoint in front of every path on 29 Nov 2026, so
+        // its mainnet paths could not be checked against our transactions. Pages print the
+        // indexer query until they are; then set the URL here and every page links.
+        explorer: null,
+        indexer: Object.freeze({ url: 'https://midnight-mainnet.blockfrost.io/api/v0', header: 'project_id: YOUR_PROJECT_ID' })
     })
 });
 

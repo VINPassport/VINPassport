@@ -202,7 +202,7 @@ test('the files say they come from the local demo, not preprod', () => {
 });
 
 // -- the chain ledgers: one guided run per chain, checked against chain state read from the indexer
-const CHAINS = ['preview', 'preprod'];
+const CHAINS = ['mainnet', 'preprod', 'preview'];
 for (const network of CHAINS) {
     const chainLedger = json('disclose', network, 'ledger.json');
     const chainRun = json('disclose', network, 'run.json');
@@ -269,7 +269,7 @@ test('REPOSITORY ASSERTION: the bundles it loads are the committed files', () =>
     assert.doesNotMatch(js, /askedLedger in LEDGERS/);
     assert.match(js, /ledger: '\.\.\/verify\/demo-data\.json',\s+base: 'bundles\/'/);
     assert.match(js, /ledger: `\$\{network\}\/ledger\.json`,\s+run: `\$\{network\}\/run\.json`,\s+base: `bundles\/\$\{network\}\/`/);
-    assert.match(js, /preview: chainLedger\('preview'\),\s+preprod: chainLedger\('preprod'\)/);
+    assert.match(js, /mainnet: chainLedger\('mainnet'\),\s+preprod: chainLedger\('preprod'\),\s+preview: chainLedger\('preview'\)/);
     assert.match(js, /getJson\(`\$\{L\.base\}\$\{t\}\.json`\)/);
     for (const tier of Object.keys(bundles)) assert.match(html, new RegExp(`href="bundles/${tier}\\.json"`));
     for (const network of CHAINS) {

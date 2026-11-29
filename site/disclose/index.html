@@ -127,7 +127,7 @@
       <h1 id="ds-h1" class="h1">One vehicle, three audiences</h1>
       <p class="lead">A buyer, a dealer and an authority are entitled to see different things about the same car. The holder of the passport hands each of them a <b>bundle</b>: a file that opens some of the vehicle's committed values and nothing that opens the rest. This page checks every value in each bundle against the commitment the ledger holds for it, <b>in your browser</b>, with the same code the command line and the tests run. No server decides what you see.</p>
     </div>
-    <div class="ev-banner"><span class="ev-tag">Ledger</span><p><strong>Which ledger this checks against.</strong> Three, and you choose below. The demo record is a 2019 Golf with 68 fields, the compiled contract run locally. The Preview chain is a real guided run of 9 November 2026 on ledger 9, on the contract with events and registrar governance, and the preprod chain our guided run of 27 November 2026 on the current contract, each checked against contract state read from that chain's public indexer.</p></div>
+    <div class="ev-banner"><span class="ev-tag">Ledger</span><p><strong>Which ledger this checks against.</strong> Four, and you choose below. The demo record is a 2019 Golf with 68 fields, the compiled contract run locally. The mainnet chain is our guided run of 29 November 2026 on the live contract, the preprod chain our run of 27 November 2026 on the same build, and the Preview chain a run of 9 November 2026 on the earlier build, each checked against contract state read from that chain.</p></div>
   </div>
 </section>
 
@@ -136,8 +136,9 @@
     <div class="ev-sec__head"><div class="vp-label">01 · Choose who is asking</div><h2 id="tiers-title" class="h2">What each one receives, checked</h2></div>
     <div class="ds-ledger" role="group" aria-label="Ledger">
       <button type="button" data-ledger="demo" aria-pressed="true">Demo record</button>
-      <button type="button" data-ledger="preview" aria-pressed="false">Preview chain</button>
+      <button type="button" data-ledger="mainnet" aria-pressed="false">Mainnet chain</button>
       <button type="button" data-ledger="preprod" aria-pressed="false">Preprod chain</button>
+      <button type="button" data-ledger="preview" aria-pressed="false">Preview chain</button>
     </div>
     <p class="ds-prov" id="ledger-note" aria-live="polite">The demo record: the compiled contract run locally by <code>scripts/export-demo-state.mjs</code>, the same record the <a class="link" href="../v/">verdict page</a> reads for the 2019 Golf. Its three bundles were written in the same run, because the salts that open these commitments exist nowhere else.</p>
     <div class="ds-tabs" role="tablist" aria-label="Audience">
@@ -147,7 +148,7 @@
     </div>
     <div class="ds-panel" id="tier-panel" role="tabpanel" aria-labelledby="tab-public" tabindex="0">
       <p id="tier-loading" class="ds-plain">Loading the bundles and the demo ledger.</p>
-      <noscript><p class="ds-plain">Checking a bundle needs JavaScript: it runs the contract's own hashing in your browser. The files are still here to check another way: <a href="bundles/public.json">public</a>, <a href="bundles/trade.json">trade</a>, <a href="bundles/authority.json">authority</a>, against <a href="../verify/demo-data.json">the demo ledger</a>; from Preview, <a href="bundles/preview/public.json">public</a> and <a href="bundles/preview/trade.json">trade</a>, against <a href="preview/ledger.json">the Preview snapshot</a>; and from preprod, <a href="bundles/preprod/public.json">public</a> and <a href="bundles/preprod/trade.json">trade</a>, against <a href="preprod/ledger.json">the preprod snapshot</a>.</p></noscript>
+      <noscript><p class="ds-plain">Checking a bundle needs JavaScript: it runs the contract's own hashing in your browser. The files are still here to check another way: <a href="bundles/public.json">public</a>, <a href="bundles/trade.json">trade</a>, <a href="bundles/authority.json">authority</a>, against <a href="../verify/demo-data.json">the demo ledger</a>; from Preview, <a href="bundles/preview/public.json">public</a> and <a href="bundles/preview/trade.json">trade</a>, against <a href="preview/ledger.json">the Preview snapshot</a>; from preprod, <a href="bundles/preprod/public.json">public</a> and <a href="bundles/preprod/trade.json">trade</a>, against <a href="preprod/ledger.json">the preprod snapshot</a>; and from mainnet, <a href="bundles/mainnet/public.json">public</a> and <a href="bundles/mainnet/trade.json">trade</a>, against <a href="mainnet/ledger.json">the mainnet snapshot</a>.</p></noscript>
     </div>
   </div>
 </section>
@@ -167,7 +168,7 @@
   <div class="wrap ev-sec">
     <div class="ev-sec__head"><div class="vp-label">03 · What this does not do</div><h2 id="limits" class="h2">Stated, so nobody has to find it</h2></div>
     <ul class="ds-limits">
-      <li><b>A bundle cannot be recalled.</b> Once handed over, the values in it are known to whoever holds it. What the ledger records is who was granted which view, by the vehicle's registrar (<code>grantDisclosure</code>, shown here on the demo record, on Preview in the run of 9 November 2026 and on preprod in the run of 27 November 2026). That makes a disclosure auditable, never reversible.</li>
+      <li><b>A bundle cannot be recalled.</b> Once handed over, the values in it are known to whoever holds it. What the ledger records is who was granted which view, by the vehicle's registrar (<code>grantDisclosure</code>, shown here on the demo record, on Preview in the run of 9 November 2026, on preprod in the run of 27 November 2026 and on mainnet in the run of 29 November 2026). That makes a disclosure auditable, never reversible.</li>
       <li><b>Which audience sees which field is our design for now.</b> The access conditions for a circularity passport are left to an implementing act under Reg (EU) 2026/1738 Art. 13(6)(d), due by 14 August 2030 and not yet adopted. The tiers will be revisited when it is.</li>
       <li><b>Presence is not private.</b> Anyone can tell which fields this vehicle has on the ledger, because each field's slot follows from public anchors. That is how this page lists what a bundle leaves closed. The values stay hidden.</li>
       <li><b>The registrar decides who is given a tier today.</b> The keeper's consent is not modelled in the contract yet.</li>
@@ -184,6 +185,8 @@
     <code class="ev-code ev-code--line">node scripts/disclose.mjs --verify site/disclose/bundles/preview/trade.json --against site/disclose/preview/ledger.json</code>
     <p class="ev-copy">The preprod files check the same way. Reading their snapshot again needs only a free Blockfrost project id: run <code>node scripts/export-preprod-bundles.mjs</code> and compare.</p>
     <code class="ev-code ev-code--line">node scripts/disclose.mjs --verify site/disclose/bundles/preprod/trade.json --against site/disclose/preprod/ledger.json</code>
+    <p class="ev-copy">The mainnet files too. Reading their snapshot again needs a free Blockfrost project id for mainnet: run <code>node scripts/export-preprod-bundles.mjs --network mainnet</code> and compare.</p>
+    <code class="ev-code ev-code--line">node scripts/disclose.mjs --verify site/disclose/bundles/mainnet/trade.json --against site/disclose/mainnet/ledger.json</code>
     <p class="ev-note">The policy is <code>scripts/lib/tiers.mjs</code>, one tier for each of the 68 fields, and the reasoning is decision D26 in <a class="link" href="https://github.com/VINPassport/VINPassport/blob/main/docs/DECISIONS.md">docs/DECISIONS.md</a>.</p>
   </div>
 </section>

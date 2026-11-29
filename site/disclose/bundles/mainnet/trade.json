@@ -1,0 +1,56 @@
+{
+  "kind": "vinpassport-disclosure/v2",
+  "policy": "vinpassport-tiers/v1",
+  "tier": "trade",
+  "audience": "the dealership the run granted the trade view",
+  "audienceId": "95fc92f10b558b3df27f8e62d03511223cba91a2a4a787d4c1a04ea37436acfd",
+  "note": "A trade disclosure. It opens only the fields listed here and carries no seed, so it cannot open any other field of this vehicle. Each claim listed was proven on the public ledger and reveals a bound, never a value.",
+  "network": "mainnet",
+  "contractAddress": "4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789",
+  "vinHashScheme": "vinkey-voprf-ristretto255-sha512-v1",
+  "vinHash": "2a329ee5bcb4f39ef149f97d75934b91873c1d69710adb180802c86f4203023f",
+  "contentRoot": "ba215b3ada5b93c395199b652468ac9f6c0813439cf21bef32b3ac8668fc1101",
+  "fields": [
+    {
+      "fieldName": "odometerKm",
+      "fieldKey": "2dd69ded11554ddb3306be039e80f3f82824b0d4af96b9bc287055558ea92fe7",
+      "slot": "cf2d2fe2ed65049cc482986d0defccede70d31f4ea2dbcd5fa7ae341c5e89156",
+      "writeIndex": 1,
+      "value": "52430",
+      "salt": "b8beda3fe2fe386fe7f76a8c5c2b8593b11bbf7690ad5cbb17c21deb281912d3"
+    },
+    {
+      "fieldName": "accidentCount",
+      "fieldKey": "aeb322aa379bd01ecb61ca57719f40e3c4a0368533dd62b1c7b5d2d995da98eb",
+      "slot": "5c457906c27a651b7c1f264f0c3a6cdad20bd8e9feabf28caa16149844dc1f44",
+      "writeIndex": 0,
+      "value": "0",
+      "salt": "dbd468020a2b684430cd25e03c96140bac7599fa50af8f417f687051a0be6a42"
+    },
+    {
+      "fieldName": "ownerCount",
+      "fieldKey": "7567eb36429241cb257b43d05709400ac5e7400e088048071b387d7d0548b25c",
+      "slot": "4101ce13a4efe6720ebba5dda7239f5a3d049c01b5c19853519465780c450b32",
+      "writeIndex": 0,
+      "value": "2",
+      "salt": "8cefa8e35e479eb27c217412254e35f2c73fbf9ccb1feeeea1731a89d28f1930"
+    },
+    {
+      "fieldName": "serviceCount",
+      "fieldKey": "48bdd789ee03fb0debd23d7e156228d3233f0110d48ed2d7dda663fb22521aff",
+      "slot": "83b327b5410520e768f6c841ec417bf0e219af9c41ca528d6b43077557c0e013",
+      "writeIndex": 0,
+      "value": "6",
+      "salt": "52bd574cad635a0de7447d862c5bb10a672a686b00166b55ebae0be0256869d9"
+    },
+    {
+      "fieldName": "lastServiceOdometerKm",
+      "fieldKey": "b6239d97e7a609a21328561a13192631ead5b420e16044e3e498a6c20b77f824",
+      "slot": "3f76fc01b717762a8b857f62350e143c0f1c73df744c9d12d1f708b111e19835",
+      "writeIndex": 0,
+      "value": "42506",
+      "salt": "bb36c4e3014b982b42d390e5c261904026d0356d5ddcdc198dc9f1864bbe5136"
+    }
+  ],
+  "claims": []
+}

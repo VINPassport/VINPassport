@@ -115,33 +115,41 @@ tiered disclosure**, as settled in [D26](DECISIONS.md#settled): the one promise 
    the guided preprod run grants the dealership the trade view), then one redeploy and a fresh run,
    so the sample bundles on the site come from real chain data. Redeployed 1 November; the current
    build, where revoking is also open to any current registrar once the vehicle's registrar was
-   removed ([D38](DECISIONS.md#settled)), is live on preprod as our contract `ae25d201…` since
-   27 November 2026
+   removed ([D38](DECISIONS.md#settled)), is live on mainnet as our contract `4055bcab…` since
+   29 November 2026, after preprod (`ae25d201…`, 27 November)
 
 Also shipped in Wave 3:
 
 - [x] Fees paid by a NIGHTGATE sponsor under our grant, our own wallet as fallback, for calls,
-      deploy steps and committee updates ([D37](DECISIONS.md#settled)). **Live on preprod**
+      deploy steps and committee updates ([D37](DECISIONS.md#settled)). **Live on mainnet**
 - [x] Rights after a registrar leaves, field rules fixed by the vehicle's registrar, passport
-      changes and majority governance ([D38](DECISIONS.md#settled)). **Live on preprod**
+      changes and majority governance ([D38](DECISIONS.md#settled)). **Live on mainnet**
 - [x] Our own preprod deployment, 27 November 2026: `ae25d201…`, deployed with our own keys in two
       steps, handed to our 2-of-3 committee, every fee paid by a NIGHTGATE sponsor. All 20 on-chain
       verifier keys match this build, and it was exercised with a full guided run
       ([`deploy/preprod.json`](../deploy/preprod.json))
+- [x] **Mainnet, 29 November 2026** ([D31](DECISIONS.md#settled)): `4055bcab…`, deployed with keys
+      made for mainnet alone and held outside any synced folder, handed to our 2-of-3 committee,
+      exercised with a full guided run on a demo vehicle and read back 13 of 13, every fee paid by
+      ODATANO's NIGHTGATE sponsor. The procedure was rehearsed on preprod the day before from a clean
+      clone with throwaway keys ([`deploy/mainnet.json`](../deploy/mainnet.json))
 
-### After judging (from 15 Dec 2026): preprod only
+### After judging (from 15 Dec 2026): pilots, on mainnet
 
-From then on the work targets preprod only; Preview is retired once the next build is live there.
+From then on new builds are tried on preprod first and then go to mainnet; Preview is retired once
+the next build is live on preprod.
 
 - [ ] The next build carries contract changes agreed with ODATANO: refuse a root a vehicle has used
       before (a predecessor map keyed by hash(VIN, root), which also lets a reader walk the root
       history); two event kinds, a re-root and a registrar-only change; and an approval event under
       the VIN
 - [ ] Deploy it on preprod with our own keys, then retire Preview
-- [ ] Mainnet stays gated on: our own keys held outside synced folders; the committee holders
-      ([Q8](DECISIONS.md#open)); legal advice before real VINs; the site reading a real chain; and a
-      mainnet fee source ([Q7](DECISIONS.md#open): a NIGHTGATE grant if its operator enables
-      mainnet, else our own NIGHT). VINPassport has not deployed to mainnet
+- [ ] First pilot partners, on test vehicles; real VINs only after legal advice
+- [ ] Before anyone checks a real car: the site reads the live chain and matches a typed VIN
+      against its keyed vehicle key, through a small service of ours
+- [ ] The committee's second and third keys move to separate holders ([Q8](DECISIONS.md#open))
+- [ ] An owner identity with consent, and a public directory naming who stands behind each
+      registrar and writer identity
 
 ### Standing check
 

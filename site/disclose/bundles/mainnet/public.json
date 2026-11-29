@@ -1,0 +1,18 @@
+{
+  "kind": "vinpassport-disclosure/v2",
+  "policy": "vinpassport-tiers/v1",
+  "tier": "public",
+  "audience": "a buyer",
+  "note": "A public disclosure. It opens only the fields listed here and carries no seed, so it cannot open any other field of this vehicle. Each claim listed was proven on the public ledger and reveals a bound, never a value.",
+  "network": "mainnet",
+  "contractAddress": "4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789",
+  "vinHashScheme": "vinkey-voprf-ristretto255-sha512-v1",
+  "vinHash": "2a329ee5bcb4f39ef149f97d75934b91873c1d69710adb180802c86f4203023f",
+  "contentRoot": "ba215b3ada5b93c395199b652468ac9f6c0813439cf21bef32b3ac8668fc1101",
+  "fields": [],
+  "claims": [
+    "74c4fd622acd64a810bf6c9c6ef66d1c19f35d9eef6fa6d15de5603f35cf1387",
+    "2a995b6d919ac0f6a925f62d671edb84ecf6b9b3b6ff1b07386dd7531ec1125b",
+    "8d22613131393ecc948c8eaecf5beaf896e5ef7fa524f4b241e8a6f577f0d24d"
+  ]
+}

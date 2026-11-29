@@ -1,16 +1,18 @@
 /**
- * The preprod half of /disclose/: a public snapshot of the deployed contract,
+ * A chain's half of /disclose/: a public snapshot of the deployed contract,
  * read from the indexer, and sample bundles from a guided run checked against it.
+ * Preprod by default; `--network mainnet` reads the mainnet contract instead.
  *
  *   node scripts/export-preprod-bundles.mjs                      the snapshot only
  *   node scripts/export-preprod-bundles.mjs --receipt <file>     and the bundles
+ *   node scripts/export-preprod-bundles.mjs --network mainnet --receipt <file>
  *
- * Writes:
- *   site/disclose/preprod/ledger.json        fieldCommitment, claims and grants, as
- *                                            the chain holds them, and the block read
- *   site/disclose/preprod/run.json           the run's blocks and its grant transaction
- *   site/disclose/bundles/preprod/public.json   the buyer's file: proven claims, no value
- *   site/disclose/bundles/preprod/trade.json    the dealer's file: the run's five readings
+ * Writes, for <network>:
+ *   site/disclose/<network>/ledger.json        fieldCommitment, claims and grants, as
+ *                                              the chain holds them, and the block read
+ *   site/disclose/<network>/run.json           the run's blocks and its grant transaction
+ *   site/disclose/bundles/<network>/public.json   the buyer's file: proven claims, no value
+ *   site/disclose/bundles/<network>/trade.json    the dealer's file: the run's five readings
  *
  * Without a receipt it needs only a Blockfrost project id, so anyone can
  * regenerate the snapshot and diff it against the committed copy. A proxy in
@@ -36,14 +38,19 @@ import { networkEndpoints, guardLogs, assertNoSecrets } from './lib/endpoints.mj
 import { buildBundle, verifyBundle } from './lib/disclosure.mjs';
 import { readRegistrarSlots } from './lib/registrar-slots.mjs';
 import { indexerConfig } from './lib/sponsor9.mjs';
+import { registrarFile } from './lib/local-credentials.mjs';
+import { networkOf, explorerUrl } from '../site/assets/networks.mjs';
 
 guardLogs();
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, 'site', 'disclose', 'preprod');
-const BUNDLES = join(ROOT, 'site', 'disclose', 'bundles', 'preprod');
-const EXPLORER = 'https://preprod.midnightexplorer.com/transactions/';
 const arg = (name) => { const i = process.argv.indexOf(name); return i === -1 ? null : process.argv[i + 1]; };
+// The same export for any network with a deploy record (mainnet since 29 Nov 2026); preprod by default.
+const NETWORK = arg('--network') ?? 'preprod';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, 'site', 'disclose', NETWORK);
+const BUNDLES = join(ROOT, 'site', 'disclose', 'bundles', NETWORK);
+// A transaction link only where site/assets/networks.mjs names an explorer whose paths were checked.
+const explorerFor = (hash) => explorerUrl(networkOf(NETWORK), 'transactions', hash);
 const hex = (u) => Buffer.from(u).toString('hex');
 const write = (path, obj) => {
     const text = JSON.stringify(obj, null, 2) + '\n';
@@ -52,12 +59,12 @@ const write = (path, obj) => {
     writeFileSync(path, text);
 };
 
-const { contractAddress } = JSON.parse(readFileSync(join(ROOT, 'deploy', 'preprod.json'), 'utf8'));
+const { contractAddress } = JSON.parse(readFileSync(join(ROOT, 'deploy', `${NETWORK}.json`), 'utf8'));
 
 // -- the chain, as anyone can read it
-const INDEXER = indexerConfig('preprod');
+const INDEXER = indexerConfig(NETWORK);
 const INDEXER_TOKEN = INDEXER?.token ?? null;
-const res = await fetch(INDEXER?.url ?? networkEndpoints('preprod').indexerHttpUrl, {
+const res = await fetch(INDEXER?.url ?? networkEndpoints(NETWORK).indexerHttpUrl, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(INDEXER ? { authorization: `Bearer ${INDEXER.token}` } : {}) },
     body: JSON.stringify({ query: `{ contractAction(address: "${contractAddress}") { state transaction { hash block { height } } } }` })
@@ -68,10 +75,10 @@ if (!action?.state) throw new Error(`the indexer returned no state for ${contrac
 const L = ledger(ContractState.deserialize(Buffer.from(action.state, 'hex')).data);
 
 const snapshot = {
-    source: `the Midnight preprod indexer (Blockfrost${INDEXER ? `, through ${new URL(INDEXER.url).host}` : ''}), decoded with the contract's own ledger() reader`,
+    source: `the Midnight ${NETWORK} indexer (${INDEXER ? `through ${new URL(INDEXER.url).host}` : 'Blockfrost'}), decoded with the contract's own ledger() reader`,
     note: 'Public chain state only: commitments, claims and grants. Regenerate it with '
-        + 'node scripts/export-preprod-bundles.mjs and compare.',
-    network: 'preprod',
+        + `node scripts/export-preprod-bundles.mjs${NETWORK === 'preprod' ? '' : ` --network ${NETWORK}`} and compare.`,
+    network: NETWORK,
     contractAddress,
     readAtBlock: action.transaction.block.height,
     latestTransaction: action.transaction.hash,
@@ -85,7 +92,7 @@ const snapshot = {
 mkdirSync(OUT, { recursive: true });
 write(join(OUT, 'ledger.json'), snapshot);
 console.log(`ledger snapshot: block ${snapshot.readAtBlock}, ${Object.keys(snapshot.fieldCommitment).length} commitments, `
-    + `${snapshot.claims.length} claims, ${Object.keys(snapshot.grants).length} grants -> site/disclose/preprod/`);
+    + `${snapshot.claims.length} claims, ${Object.keys(snapshot.grants).length} grants -> site/disclose/${NETWORK}/`);
 
 const RECEIPT = arg('--receipt');
 if (!RECEIPT) process.exit(0);
@@ -93,7 +100,8 @@ if (!RECEIPT) process.exit(0);
 // -- the bundles, from the run's receipt
 const receipt = JSON.parse(readFileSync(RECEIPT, 'utf8'));
 if (receipt.contractAddress !== contractAddress) throw new Error('the receipt is for another contract address');
-const dealer = readRegistrarSlots(join(ROOT, '..', '_local-tracking', 'REGISTRAR-SECRETS.env')).regs.find((r) => r.label === 'C');
+// registrarFile: VINPASSPORT_REGISTRAR_FILE when set (mainnet requires it), else the local default.
+const dealer = readRegistrarSlots(registrarFile(NETWORK)).regs.find((r) => r.label === 'C');
 const proven = snapshot.claims.filter((c) => c.vinHash === receipt.vinHash).map((c) => c.key);
 const audiences = {
     public: { audience: 'a buyer', claims: proven },
@@ -106,7 +114,7 @@ const grantAt = (key) => snapshot.grants[key] ?? null;
 mkdirSync(BUNDLES, { recursive: true });
 for (const [tier, options] of Object.entries(audiences)) {
     const bundle = buildBundle(receipt, tier, options);
-    const check = verifyBundle(bundle, { commitmentAt, claimAt, grantAt, expect: { network: 'preprod', contractAddress } });
+    const check = verifyBundle(bundle, { commitmentAt, claimAt, grantAt, expect: { network: NETWORK, contractAddress } });
     if (!check.ok || check.overDisclosed.length || (tier !== 'public' && !check.grant?.covers)) {
         throw new Error(`the ${tier} bundle does not check against the chain: ${JSON.stringify(check)}`);
     }
@@ -118,19 +126,19 @@ for (const [tier, options] of Object.entries(audiences)) {
     }
     write(join(BUNDLES, `${tier}.json`), bundle);
     console.log(`${tier} bundle: opens ${check.opened.length} fields, cites ${check.claims.length} claims`
-        + `${check.grant ? `, grant held: ${check.grant.held}` : ''} -> site/disclose/bundles/preprod/`);
+        + `${check.grant ? `, grant held: ${check.grant.held}` : ''} -> site/disclose/bundles/${NETWORK}/`);
 }
 
 // A sponsored call reports its block as a string, a self-paid one as a number.
 const blocks = receipt.onChain.map((s) => Number(s.block ?? s.blockHeight));
 const grant = receipt.onChain.find((s) => /grantDisclosure/.test(s.label));
 write(join(OUT, 'run.json'), {
-    note: 'The guided run these bundles come from. Every transaction is on the public preprod chain.',
+    note: `The guided run these bundles come from. Every transaction is on the public ${NETWORK} chain.`,
     contractAddress,
     firstBlock: Math.min(...blocks),
     lastBlock: Math.max(...blocks),
     date: String(receipt.finishedAt).slice(0, 10),
     transactions: receipt.onChain.length,
-    grant: grant ? { block: Number(grant.block ?? grant.blockHeight), txHash: grant.txHash, explorer: EXPLORER + grant.txHash } : null
+    grant: grant ? { block: Number(grant.block ?? grant.blockHeight), txHash: grant.txHash, explorer: explorerFor(grant.txHash) } : null
 });
 console.log(`run: blocks ${Math.min(...blocks)} to ${Math.max(...blocks)}, grant in block ${grant?.block ?? grant?.blockHeight}`);

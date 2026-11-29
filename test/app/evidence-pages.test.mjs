@@ -45,7 +45,7 @@ test('the ids the handoff list names are on each page', () => {
         for (const id of ids) assert.ok(html.includes(`id="${id}"`), `${name}: #${id} is missing`);
     }
     const disclose = read('disclose/index.html');
-    for (const l of ['demo', 'preview', 'preprod']) assert.match(disclose, new RegExp(`data-ledger="${l}"`));
+    for (const l of ['demo', 'mainnet', 'preprod', 'preview']) assert.match(disclose, new RegExp(`data-ledger="${l}"`));
     const intake = read('intake/index.html');
     for (const id of ['vin', 'reg', 'dl', 'cat', 'fuel', 'em', 'bp', 'bc', 'km', 'ac', 'kp', 'wo', 'sv', 'lsv', 'ri', 'rc']) {
         assert.ok(intake.includes(`id="${id}"`), `intake: form field #${id} is missing`);

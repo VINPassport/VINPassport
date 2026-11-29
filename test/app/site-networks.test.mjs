@@ -69,6 +69,7 @@ test('the indexer query carries a header only where the indexer needs one, and n
         assert.match(body.query, new RegExp(`contractAction\\(address: "${'ab'.repeat(32)}"\\)`));
     }
     assert.match(networkOf('preprod').indexer.header, /YOUR_PROJECT_ID/);
+    assert.match(networkOf('mainnet').indexer.header, /YOUR_PROJECT_ID/);
 });
 
 test('REPOSITORY ASSERTION: only networks.mjs names an explorer host in site code', () => {
@@ -113,6 +114,12 @@ test('a Preview run renders its hashes without explorer links, and says Preview'
     assert.doesNotMatch(html, /midnightexplorer/);
     assert.match(html, /public Midnight Preview chain/);
     assert.match(html, /· Preview<\/span>/);
+});
+
+test('a mainnet run renders its hashes without explorer links until the explorer is checked, and says mainnet', async () => {
+    const html = await render('mainnet');
+    assert.doesNotMatch(html, /midnightexplorer/);
+    assert.match(html, /public Midnight mainnet chain/);
 });
 
 test('a preprod run links every hash and block to the preprod explorer', async () => {

@@ -1,0 +1,184 @@
+{
+  "network": "mainnet",
+  "contract": "vinpassport",
+  "contractAddress": "4055bcab68f44f60635c78125262a7deb0bc5bc3a4d52182ff31f4d71bf21789",
+  "txHash": "3a451b0398e0d0520c0dd135c7d7cc5a8933e547e68e7ddfdf3f106a39e73fd3",
+  "txId": "00a65c3aeecfe47d8800388bfac86e4f26f20669d53254d2edc4780bf3ef516aa7",
+  "blockHeight": 3665917,
+  "deployedAt": "2026-11-29T13:42:48.000Z",
+  "fees": null,
+  "ledger": "v9",
+  "buildId": "f4b451e98c848285",
+  "build": {
+    "compiler": "0.36.0",
+    "language": "0.28.0",
+    "runtime": "0.21.0",
+    "manifestSha256": "89a6dbd801593e1a046798a2d35dd98bd9da81e846a7a17361921396c2467f65",
+    "verifierKeys": {
+      "registerPassport": "9feb1030e9416415bb21352d253d270b83d7bfd9a97f03c6d679d639b763cb13",
+      "authoriseWriter": "03e76c15468585e1716e4ee97da3c0008261a4d5898cbe131e5c3fcc6f03d84f",
+      "withdrawWriter": "1ddd06d9810de75ffcd0ce4ff22a6fbc31a221297baaf2a36ddf267c30bed048",
+      "grantDisclosure": "70afe45df34ccac44ba49e0f284c5fa3211e36edd30f157e33bf5c39296f91d1",
+      "revokeDisclosure": "048e9cb2cee764406bdb13a8c02ccadbfdaf3bd6571579395964ba69f6c34f36",
+      "initialiseField": "e0001178a155a18779ac02ac2f1a1c241df7f73a1cfa40a3bfe90c0a72985225",
+      "recordField": "389726093dcc8e9e73e441cda1c9cbf3c75e3940ab6e219565a26162b8291847",
+      "proveFieldAtMost": "70b0d33c219cf3a8ceca1cd2199afe19be66982b94a997a918c91b23a4ecef50",
+      "proveFieldAtLeast": "8a101bc3f354a46f8ff0321c6bf99b6d680028d270ddbc0e800794b42d91aa7d",
+      "proveFieldAtMostField": "82443be15f2fe5168fd04fbee1e8760350b0b2cfa82d7d41b0630fc7147c75a7",
+      "isRegistered": "7eec7a11c0ba74b04679ac2f7ab7fac5d2ec63e33e2fb4b3eb820e7f452a05dd",
+      "registrarOf": "28f3bd04e9d6f40df47637c649e34cce87ea52a04f109269aa6e5af4177f138d",
+      "commitmentOf": "48538886df83f9d65edbe70baa4147cf027a81c3f4e4bb72218fd9f8ae86ad83",
+      "holdsAtMost": "bd6bef6a1b52e74a4103c53484d7a7c285502ee95060f5b010c188ad93c2589e",
+      "holdsAtLeast": "1c3b4947896c3a6e5868390c0c9c9f93d592c3e04c0f991df2db8b903b29ffd7",
+      "holdsGrant": "badf9bda939625e7622927635521701f692722de6b524d3b8a2363db87fe5f3c",
+      "isRegistrar": "829057490f93e1695f963da55d9b68ee9ff8c9cc22f9b601c73574e90cdae4e2",
+      "approveRegistrarChange": "9eff7cf0fd44da9dff12e7794ef17973c6bd10b35d7094e8418db978d7e3dbb8",
+      "approvePassportChange": "80350c2cce52f4887e485bf384de2b8411f7c89c73c73bb9cb449d500824c392",
+      "withdrawApproval": "38e5170717b8be6d7e222be4519996cce2accf6583b5d95278081ce221f97c10"
+    }
+  },
+  "deployedInSteps": {
+    "why": "all 20 verifier keys in one deploy exceed the block's bytes-written budget once the fee is added (scripts/lib/deploy-fit.mjs)",
+    "deployed": [
+      "registerPassport",
+      "authoriseWriter",
+      "withdrawWriter",
+      "grantDisclosure",
+      "revokeDisclosure",
+      "initialiseField",
+      "recordField",
+      "proveFieldAtMost",
+      "proveFieldAtLeast",
+      "proveFieldAtMostField",
+      "approveRegistrarChange"
+    ],
+    "insertedAfter": [
+      "approvePassportChange",
+      "withdrawApproval",
+      "isRegistered",
+      "registrarOf",
+      "commitmentOf",
+      "holdsAtMost",
+      "holdsAtLeast",
+      "holdsGrant",
+      "isRegistrar"
+    ]
+  },
+  "registrars": [
+    {
+      "label": "A",
+      "id": "c03a49f94baac5af6ac00c2fcd469bf024c47dbe1e9ece4ee630e1336d395f6a"
+    },
+    {
+      "label": "B",
+      "id": "1c583330fd5bd0eb315ec957f8f3b1d5c2516754d674714fadbcdb6e02aa6e59"
+    },
+    {
+      "label": "C",
+      "id": "95fc92f10b558b3df27f8e62d03511223cba91a2a4a787d4c1a04ea37436acfd"
+    },
+    {
+      "label": "D",
+      "id": "fe653d04733728bf97089a2c16327c24acbac158dfdc3df4794cbcea92031d49"
+    }
+  ],
+  "authority": {
+    "holder": "committee",
+    "threshold": 2,
+    "counter": 2,
+    "committee": [
+      {
+        "tag": "schnorr",
+        "value": "ddef29b3425b1b48bdfa5f5fdc1b0785e34168279bbee7d1efa8836fb0eec761"
+      },
+      {
+        "tag": "schnorr",
+        "value": "b384abe8869739881c9b2b625c27b010d437d4f3add9b2f1163d7095c6efea62"
+      },
+      {
+        "tag": "ecdsa",
+        "value": "0324a55c3f3c1781d3f23e946764a2c9524ba17b9998bb0747f12bbaf16c36d49a"
+      }
+    ],
+    "members": [
+      "holder-1",
+      "holder-2",
+      "holder-3"
+    ],
+    "handoverTxId": "004440aeb048614aa8d2af934b2027cf30b81667713ebf9fe9707be734cee6a770",
+    "handedOverAt": "2026-11-29T13:45:44.590Z",
+    "note": "Committee per DECISIONS D28. The custody key no longer has any power over this contract."
+  },
+  "note": "Public record of the deployment. Address, hashes and verifying keys are public by definition. build.manifestSha256 pins the compiler integrity manifest; build.verifierKeys are the SHA-256 hashes of the verifier keys this address holds.",
+  "maintenance": [
+    {
+      "counter": 0,
+      "txId": "00919e9f32f47225845e8ce40893948faf9ffc87752e6c3c273bf7cd97d84e1897",
+      "txHash": "1f09e5fbb285123390714816255cd6d03ac275fae20309c7c6066fb7a65e0c87",
+      "blockHeight": 3665924,
+      "fees": null,
+      "at": "2026-11-29T13:44:08.797Z",
+      "newCounter": 1,
+      "fingerprint": "3a6f38c9b98612d84f01f74cd85596a878d556ad031c778df05a96583e83c571",
+      "signedBy": [
+        "custody"
+      ],
+      "updates": [
+        {
+          "op": "insertVerifierKey",
+          "circuit": "approvePassportChange",
+          "version": "v4",
+          "vkSha256": "80350c2cce52f4887e485bf384de2b8411f7c89c73c73bb9cb449d500824c392"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "withdrawApproval",
+          "version": "v4",
+          "vkSha256": "38e5170717b8be6d7e222be4519996cce2accf6583b5d95278081ce221f97c10"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "isRegistered",
+          "version": "v4",
+          "vkSha256": "7eec7a11c0ba74b04679ac2f7ab7fac5d2ec63e33e2fb4b3eb820e7f452a05dd"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "registrarOf",
+          "version": "v4",
+          "vkSha256": "28f3bd04e9d6f40df47637c649e34cce87ea52a04f109269aa6e5af4177f138d"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "commitmentOf",
+          "version": "v4",
+          "vkSha256": "48538886df83f9d65edbe70baa4147cf027a81c3f4e4bb72218fd9f8ae86ad83"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "holdsAtMost",
+          "version": "v4",
+          "vkSha256": "bd6bef6a1b52e74a4103c53484d7a7c285502ee95060f5b010c188ad93c2589e"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "holdsAtLeast",
+          "version": "v4",
+          "vkSha256": "1c3b4947896c3a6e5868390c0c9c9f93d592c3e04c0f991df2db8b903b29ffd7"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "holdsGrant",
+          "version": "v4",
+          "vkSha256": "badf9bda939625e7622927635521701f692722de6b524d3b8a2363db87fe5f3c"
+        },
+        {
+          "op": "insertVerifierKey",
+          "circuit": "isRegistrar",
+          "version": "v4",
+          "vkSha256": "829057490f93e1695f963da55d9b68ee9ff8c9cc22f9b601c73574e90cdae4e2"
+        }
+      ]
+    }
+  ]
+}

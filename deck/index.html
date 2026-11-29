@@ -232,8 +232,8 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
     <div class="box">
       <h3>On chain</h3>
       <ol>
-        <li><strong>Who may see what is on the ledger.</strong> New circuits <code>grantDisclosure</code> and <code>revokeDisclosure</code> record which identity was given which view. First on preprod from 1 Nov 2026 (block 3228852), where a dealership was granted the trade view in block 3229987. The same grant is in our current contract on preprod on 27 Nov (block 3603064), and on Preview on 9 Nov (block 29425). All read back from the indexer.</li>
-        <li><strong>Ledger 9.</strong> Ported to Compact 0.36.0, Midnight.js 5 and Wallet SDK 2, reproducing every hash and commitment of the old build (13 of 13 golden vectors). <strong>Live on Preview since 9 Nov 2026, block 28785.</strong></li>
+        <li><strong>Who may see what is on the ledger.</strong> New circuits <code>grantDisclosure</code> and <code>revokeDisclosure</code> record which identity was given which view. First on preprod from 1 Nov 2026 (block 3228852), where a dealership was granted the trade view in block 3229987. The same grant is on mainnet on 29 Nov (block 3666122), on preprod on 27 Nov (block 3603064) and on Preview on 9 Nov (block 29425). All read back from the indexer.</li>
+        <li><strong>Ledger 9.</strong> Ported to Compact 0.36.0, Midnight.js 5 and Wallet SDK 2, reproducing every hash and commitment of the old build (13 of 13 golden vectors). <strong>Live on mainnet since 29 Nov 2026, block 3665917.</strong></li>
         <li><strong>Events.</strong> Every write announces itself once, and the public indexer serves it.</li>
         <li><strong>Registrar governance.</strong> A majority of the current registrars adds or removes one, each approval in its own transaction: exercised on Preview in blocks 29162 and 29247.</li>
         <li><strong>Upgrades by committee.</strong> A 2-of-3 maintenance committee (Schnorr and ECDSA keys) added six read circuits to a live contract (block 19822) without changing any existing verifier key.</li>
@@ -264,7 +264,7 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
         <li>A commitment per (vehicle, field); values never reach the ledger</li>
         <li><strong>Claims ledger</strong>: every successful proof leaves a public, checkable record of the claim, never the value, bound to the record version it proved</li>
         <li>Every write emits one event; a change to the registrars or to a passport takes a majority of them</li>
-        <li>Live on Midnight preprod: <code>ae25d201…f260cc</code>, with 20 verifier keys on chain (<span class="url">deploy/preprod.json</span>); the 9 November build runs on Preview</li>
+        <li>Live on Midnight mainnet: <code>4055bcab…1bf21789</code>, with 20 verifier keys on chain (<span class="url">deploy/mainnet.json</span>); the same build runs on preprod</li>
       </ul>
     </div>
     <div class="box">
@@ -373,7 +373,7 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
     <div class="box">
       <h3>Try it, and what it answers</h3>
       <p><span class="url">passport.vin/disclose/</span> checks all three on demo data, and
-      bundles from the recorded Preview and preprod runs against contract state read from the
+      bundles from the recorded mainnet, preprod and Preview runs against contract state read from the
       public indexer.</p>
       <p><strong>What dealers gain</strong> (the Wave 2 reviewer's question): an honest dealer gets a
       clean-history proof it cannot fake today, the seller still chooses what to prove, and the
@@ -426,7 +426,7 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
       <h3>The numbers, copied from the output</h3>
       <div class="stats">
         <div><span class="big-num">184</span><span>contract tests, run against the compiled circuits</span></div>
-        <div><span class="big-num">452</span><span>app tests</span></div>
+        <div><span class="big-num">463</span><span>app tests</span></div>
         <div><span class="big-num">24</span><span>SDK assumption checks</span></div>
       </div>
       <ul>
@@ -475,7 +475,7 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
       <ul>
         <li><strong>Ours</strong>: the Compact contract (not a fork of <code>attestation-vault</code>), the 32-slot vehicle field panel, the 68-field tier map, every surface, the demo fleet, the tests</li>
         <li><code>@odatano/dpp-sdk</code>: key derivation, value scaling, Merkle construction, with 24 assertions guarding what we rely on</li>
-        <li>Hosted NIGHTGATE <strong>sponsored our first two deploys</strong> under a metered grant, on 28 Aug and 13 Oct. Later deploys, to 9 Nov, were <strong>self-funded</strong> from DUST our own wallet generates. Since 24 Nov a NIGHTGATE sponsor pays again, our wallet standing by: our own preprod deploy of 27 Nov cost us nothing</li>
+        <li>Hosted NIGHTGATE <strong>sponsored our first two deploys</strong> under a metered grant, on 28 Aug and 13 Oct. Later deploys, to 9 Nov, were <strong>self-funded</strong> from DUST our own wallet generates. Since 24 Nov a NIGHTGATE sponsor pays again, our wallet standing by: our preprod deploy of 27 Nov and mainnet deploy of 29 Nov cost us nothing</li>
         <li>On ledger 9, <code>nightgate-tx</code> 0.26.0 builds, proves and signs each call here and hands it to the sponsor; Midnight.js 5 and Wallet SDK 2 pay anything it does not take</li>
       </ul>
       <p>Not used: the CAP service, the OData layer, <code>attestation-vault</code>.</p>
@@ -526,13 +526,13 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
   <h2>Each wave states its delta in advance, and reports it after</h2>
   <table style="flex:1">
     <tr><th style="width:150px">Wave 3<br><span style="font-weight:400;opacity:.7">planned, shipped</span></th>
-        <td><strong>Tiered disclosure, the Wave 2 deferral</strong>: a tier on all 68 fields, bundles a buyer, a dealer and an authority each check against the ledger, live at passport.vin/disclose/; disclosure grants in the contract, granted on preprod on 27 Nov (block 3603064) and on Preview on 9 Nov (block 29425), both read back from the indexer</td></tr>
+        <td><strong>Tiered disclosure, the Wave 2 deferral</strong>: a tier on all 68 fields, bundles a buyer, a dealer and an authority each check against the ledger, live at passport.vin/disclose/; disclosure grants in the contract, granted on mainnet on 29 Nov (block 3666122), on preprod on 27 Nov (block 3603064) and on Preview on 9 Nov (block 29425), all read back from the indexer</td></tr>
     <tr><th>Wave 3<br><span style="font-weight:400;opacity:.7">beyond the plan</span></th>
-        <td><strong>Ledger 9</strong>, live on Preview since 9 Nov with events, two-registrar governance and upgrades by a 2-of-3 committee; CI that reproduces the verifier keys; a new site with typed passport codes, every date cited and lifestyle vehicles</td></tr>
+        <td><strong>Ledger 9 and mainnet</strong>, live on mainnet since 29 Nov with events, majority governance and upgrades by a 2-of-3 committee; CI that reproduces the verifier keys; a new site with typed passport codes, every date cited and lifestyle vehicles</td></tr>
     <tr><th>Wave 3<br><span style="font-weight:400;opacity:.7">not done</span></th>
         <td><strong>A real pilot conversation with a manufacturer</strong>: the outreach is written and passport.vin/manufacturers/ takes pilot requests, but no pilot partner has signed. <strong>Hosted live runs</strong>: the host was cancelled on 10 Oct, so the site shows recorded runs and every chain write runs from a clone</td></tr>
     <tr><th>Next</th>
-        <td><strong>A pilot</strong>, and a randomised dealer trial already designed: the badge shown on half the stock by coin flip. <strong>Mainnet</strong>: the contract already builds for ledger 9, which mainnet runs; who holds the mainnet maintenance keys is the open question. Deciding who must agree when a removed registrar's vehicles are handed on: the contract already does it by majority</td></tr>
+        <td><strong>First pilots</strong>: taking partners now, test vehicles first and real VINs after legal review, with a randomised dealer trial already designed: the badge shown on half the stock by coin flip. Then the site reading mainnet live. Deciding who must agree when a removed registrar's vehicles are handed on: the contract already does it by majority</td></tr>
     <tr><th>Horizon</th>
         <td><strong>Closing the trust gap</strong>: a proof inherits the trust of whoever wrote the value, so the open problem is provenance of the writer, not tamper resistance. Authoritative sources (registries, testers, insurers) writing under an accountable identity, and marking that lets a verifier tell an authoritative write from a self-declared one. That distinction becomes the product</td></tr>
   </table>
@@ -549,11 +549,11 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
   <span class="url" style="font-size:20px">passport.vin/disclose/</span>.</p>
   <div class="term" style="max-width:680px">
     <div>git clone https://github.com/VINPassport/VINPassport</div>
-    <div>npm install &amp;&amp; npm test&nbsp;&nbsp;<span class="dim"># 184 + 452 + 24, all green</span></div>
+    <div>npm install &amp;&amp; npm test&nbsp;&nbsp;<span class="dim"># 184 + 463 + 24, all green</span></div>
     <div>npm run app&nbsp;&nbsp;<span class="dim"># the whole product on localhost</span></div>
   </div>
   <p style="margin:6px 0 0">
-    <span class="url">deploy/preprod.json</span>: the live contract ·
+    <span class="url">deploy/mainnet.json</span>: the live contract ·
     <span class="url">docs/DEMO.md</span>: the walkthrough ·
     Apache-2.0, fully open source
   </p>

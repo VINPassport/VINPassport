@@ -68,7 +68,7 @@ equally the order to click through live for anyone evaluating the repository.
 
 ```bash
 npm install
-npm test              # 184 contract + 452 app + 24 SDK (660), all green
+npm test              # 184 contract + 463 app + 24 SDK (671), all green
 npm run demo:export   # regenerate site/verify/demo-data.json from the circuits,
                       # and the sample bundles in site/disclose/bundles/
 npm run serve:site    # the same pages as the live URL, locally

@@ -1,0 +1,31 @@
+{
+  "network": "mainnet",
+  "threshold": 2,
+  "members": [
+    {
+      "name": "holder-1",
+      "verifyingKey": {
+        "tag": "schnorr",
+        "value": "ddef29b3425b1b48bdfa5f5fdc1b0785e34168279bbee7d1efa8836fb0eec761"
+      },
+      "addedAt": "2026-11-29"
+    },
+    {
+      "name": "holder-2",
+      "verifyingKey": {
+        "tag": "schnorr",
+        "value": "b384abe8869739881c9b2b625c27b010d437d4f3add9b2f1163d7095c6efea62"
+      },
+      "addedAt": "2026-11-29"
+    },
+    {
+      "name": "holder-3",
+      "verifyingKey": {
+        "tag": "ecdsa",
+        "value": "0324a55c3f3c1781d3f23e946764a2c9524ba17b9998bb0747f12bbaf16c36d49a"
+      },
+      "addedAt": "2026-11-29"
+    }
+  ],
+  "note": "Public verifying keys of the maintenance committee (DECISIONS D28). Signing keys stay with each member."
+}
