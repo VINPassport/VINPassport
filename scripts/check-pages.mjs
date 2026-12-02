@@ -233,16 +233,29 @@ await send('Network.enable');
    version that had already been replaced. */
 await send('Network.setCacheDisabled', { cacheDisabled: true });
 
+/* Every page carries a Content-Security-Policy tag. Something it blocks does not always
+   throw (a refused fetch can be caught, a refused image just stays empty), so violations
+   are recorded where they happen, from before the page's first script runs. */
+await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `window.__cspBlocked = []; document.addEventListener('securitypolicyviolation', (e) => window.__cspBlocked.push(e.effectiveDirective + ' blocked ' + (e.blockedURI || 'inline') + (e.sourceFile ? ' (' + e.sourceFile.split('/').pop() + ':' + e.lineNumber + ')' : '')));`
+});
+const blockedOnPage = async () => {
+    const r = await send('Runtime.evaluate', { expression: 'JSON.stringify(window.__cspBlocked ?? [])', returnByValue: true });
+    return JSON.parse(r.result?.value ?? '[]');
+};
+
 let bad = 0;
 for (const page of pages) {
     thrown = []; missing = [];
     await send('Page.navigate', { url: base + page });
     await sleep(4500);
-    if (!thrown.length && !missing.length) { console.log(`  ok    ${page}`); continue; }
+    const blocked = await blockedOnPage();
+    if (!thrown.length && !missing.length && !blocked.length) { console.log(`  ok    ${page}`); continue; }
     bad++;
     console.error(`  FAIL  ${page}`);
     for (const t of [...new Set(thrown)]) console.error(`          threw: ${t}`);
     for (const m of [...new Set(missing)]) console.error(`          ${m}`);
+    for (const b of [...new Set(blocked)]) console.error(`          policy: ${b}`);
 }
 
 /* MOVED ADDRESSES, followed in the browser. A printed QR code says /verify/?v=<key>; if the
@@ -269,10 +282,10 @@ for (const { from, to } of MOVED) {
 }
 
 if (bad || movedBad) {
-    if (bad) console.error(`\ncheck:pages FAILED - ${bad} of ${pages.length} pages throw or cannot load an asset.`);
+    if (bad) console.error(`\ncheck:pages FAILED - ${bad} of ${pages.length} pages throw, cannot load an asset or hit the policy.`);
     if (bad) console.error('A page that throws still renders, so this will not be visible by looking at it.');
     if (movedBad) console.error(`\ncheck:pages FAILED - ${movedBad} moved address(es) lose the query or land on the wrong page.`);
     finish(1);
 }
-console.log(`\ncheck:pages: ${pages.length} pages, none throw, every asset resolves; ${MOVED.length} moved addresses keep their query`);
+console.log(`\ncheck:pages: ${pages.length} pages, none throw, every asset resolves, the policy blocks nothing; ${MOVED.length} moved addresses keep their query`);
 finish(0);

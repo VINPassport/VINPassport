@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; form-action 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F5F0E6">
@@ -13,14 +14,15 @@
 
      That tag was added and then removed the same day. Resolution is
      fail-closed, so pointing it at a host that does not answer looked free.
-     It is not: api.passport.vin resolves to the cancelled VPS, the
-     connection hangs rather than refusing, and the probe cost 6.8 SECONDS
-     measured on passport.vin - six seconds of "Checking for a circuit
-     server" before the console becomes usable, on the page a visitor is
-     most likely to try.
+     It is not: when the named host hung instead of refusing, the probe cost
+     6.8 SECONDS measured on passport.vin, six seconds of "Checking for a
+     circuit server" before the console became usable, on the page a
+     visitor is most likely to try.
      A host that is merely absent is cheap to probe. One that accepts
      packets and never answers is not. Put the tag back when something is
-     actually listening, and not before. -->
+     actually listening, and not before, and add that host to connect-src in
+     the page policy (pageCsp in scripts/lib/app-http.mjs), or the probe is
+     refused. -->
 <title>Live chain demo · VINPassport</title>
 <meta name="description" content="A real run on the deployed Midnight Preview contract: a passport registered, its history recorded and claims proven, in blocks you can look up yourself.">
 <link rel="canonical" href="https://passport.vin/demo/">

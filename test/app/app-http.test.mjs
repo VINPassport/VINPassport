@@ -23,7 +23,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-    typeOf, SECURITY_HEADERS, API_CSP, inlineScriptHashes, pageCsp, applySecurityHeaders, originAllowed, readJson,
+    typeOf, SECURITY_HEADERS, API_CSP, inlineScriptHashes, pageCsp, withCspMeta, applySecurityHeaders, originAllowed, readJson,
     trustedProxies, callerIp, ipBudget, statusOf, safeText, safeDeep, checkIntakeLimits, INTAKE_LIMITS, jobWindow, boundVehicles
 } from '../../scripts/lib/app-http.mjs';
 
@@ -166,10 +166,14 @@ test('a page policy allows exactly its own inline scripts, hashed as the browser
     assert.match(csp, /object-src 'none'/);
 });
 
-test('the pages in site/ need nothing the policy forbids', () => {
+test('the published pages need nothing the policy forbids, and each carries it as a tag', () => {
     const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
-    for (const file of walk(SITE).filter((f) => f.endsWith('.html'))) {
+    for (const file of [...walk(SITE), ...walk(join(ROOT, 'deck'))].filter((f) => f.endsWith('.html'))) {
         const html = readFileSync(file, 'utf8');
+        // GitHub Pages sends no headers, so the page carries the policy itself, directly under
+        // <meta charset> and current for its inline scripts (metaCsp in app-http.mjs).
+        assert.equal((html.match(/<meta http-equiv="Content-Security-Policy"/gi) ?? []).length, 1, `${file} must carry one policy tag`);
+        assert.equal(withCspMeta(html), html, `${file}: its policy tag is misplaced or stale; run node scripts/csp-meta.mjs`);
         assert.ok(!/\son[a-z]+\s*=\s*["']/i.test(html), `${file} has an inline event handler, which the policy blocks`);
         assert.ok(!/(href|src)\s*=\s*["']javascript:/i.test(html), `${file} has a javascript: URL`);
         for (const m of html.matchAll(/<script\s[^>]*src\s*=\s*["']([^"']+)/gi)) {

@@ -25,6 +25,10 @@
  *   - connect-src adds the two contact-form endpoints of site/assets/mail-form.mjs
  *     (Google Apps Script answers from script.googleusercontent.com).
  *   - img-src data: blob: for the QR codes and downloads the pages make.
+ *   - media-src adds GitHub for the explainer videos on /how-it-works/, served from a release
+ *     of this repository: github.com answers with a redirect to release-assets.githubusercontent.com
+ *     (read 2 Dec 2026), and objects.githubusercontent.com is the host it used before.
+ *     check:pages fails on any blocked resource, so a new host shows up there first.
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -53,6 +57,7 @@ export const SECURITY_HEADERS = Object.freeze({
 });
 
 const MAIL_ENDPOINTS = ['https://api.web3forms.com', 'https://script.google.com', 'https://script.googleusercontent.com'];
+const MEDIA_HOSTS = ['https://github.com', 'https://release-assets.githubusercontent.com', 'https://objects.githubusercontent.com'];
 
 /** For everything that is not a page: nothing may load, nothing may frame it. */
 export const API_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'";
@@ -79,7 +84,7 @@ export function pageCsp(html) {
         `script-src 'self' 'wasm-unsafe-eval'${inlineScriptHashes(html).map((h) => ` ${h}`).join('')}`,
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:",
-        "media-src 'self'",
+        `media-src 'self' ${MEDIA_HOSTS.join(' ')}`,
         "font-src 'self'",
         `connect-src 'self' ${MAIL_ENDPOINTS.join(' ')}`,
         `form-action 'self' ${MAIL_ENDPOINTS.join(' ')}`,
@@ -87,6 +92,29 @@ export function pageCsp(html) {
         "base-uri 'self'",
         "frame-ancestors 'none'"
     ].join('; ');
+}
+
+/**
+ * The same policy for a page served without our headers: GitHub Pages, which serves
+ * passport.vin, sets none, so each page carries it as a <meta http-equiv> tag. A browser
+ * ignores frame-ancestors in a meta tag, so it is left out there; every other directive is
+ * the page policy above, word for word. A policy in a meta tag covers only what comes after
+ * it, so the tag sits directly under <meta charset>, before any script, style or link.
+ */
+export function metaCsp(html) {
+    return pageCsp(html).split('; ').filter((d) => !d.startsWith('frame-ancestors')).join('; ');
+}
+
+const CSP_META = /^[ \t]*<meta http-equiv="Content-Security-Policy"[^>]*>\r?\n/gim;
+
+/** `html` with exactly one policy tag, current, directly under its <meta charset> line. */
+export function withCspMeta(html) {
+    const bare = String(html).replace(CSP_META, '');
+    const charset = /^([ \t]*)<meta charset="utf-8">(\r?\n)/im.exec(bare);
+    if (!charset) throw new Error('a page without <meta charset="utf-8"> on its own line');
+    const [line, indent, eol] = charset;
+    const at = charset.index + line.length;
+    return `${bare.slice(0, at)}${indent}<meta http-equiv="Content-Security-Policy" content="${metaCsp(bare)}">${eol}${bare.slice(at)}`;
 }
 
 /** Set the headers every response carries; `csp` defaults to the API policy. */
