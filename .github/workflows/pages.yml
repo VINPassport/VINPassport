@@ -31,8 +31,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
       # Compose the three surfaces the way the app server mounts them:
       # verification at the root, intake and proofs alongside. Statically the
       # console falls back to producing an intake file, and says so.
@@ -42,8 +42,11 @@ jobs:
           cp -r site/* _site/
           cp site/.nojekyll _site/
           cp -r deck _site/deck
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # Since v4 dotfiles are left out unless asked for; keep .nojekyll so the
+          # site is still served exactly as the repo holds it.
+          include-hidden-files: true
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -40,11 +40,11 @@ jobs:
       # sha256 of compactc_v0.36.0_x86_64-unknown-linux-musl.zip, recorded 9 Nov 2026.
       COMPACTC_SHA256: 7017b6121ebb9d53a562984bca616d143ef84fc7ee18b4da6c3a0a6615cb5e97
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Key generation reads Midnight's public parameters (about 120 MB),
       # downloaded on first use.
       - name: Cache the public parameters
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/midnight/zk-params
           key: zk-params-compactc-${{ env.COMPACTC_VERSION }}
