@@ -52,8 +52,8 @@ export function headlineOf(mode) {
 /** The Verified stamp is earned by all four answers, never by a passport merely existing. */
 export const earnsStamp = (four) => four.length === FOUR.length && four.every((a) => a.status === 'proven');
 
-/** Brands that have a sample white-label verdict. Volta is made up. */
-export const BRANDS = { volta: { name: 'Volta', band: 'VOLTA' } };
+/** Brands that have a sample white-label verdict. Strendt is made up. */
+export const BRANDS = { strendt: { name: 'Strendt', band: 'STRENDT' } };
 
 const ICON = {
     proven: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg>',

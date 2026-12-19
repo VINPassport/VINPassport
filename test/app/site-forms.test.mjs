@@ -148,9 +148,9 @@ test('every form links the privacy notice, and the notice describes the mail rou
 
 test('the letter never carries form plumbing, and long answers come last', () => {
     for (const p of PLUMBING) assert.ok(['access_key', 'subject', 'from_name', 'botcheck'].includes(p));
-    const letter = letterOf('Title', [['Company', 'Volta'], ['botcheck', 'on'], ['access_key', 'x'], ['email', 'a@b.example'], ['Message', 'Hello\nthere'], ['Empty', '  ']], ['Message']);
-    assert.equal(letter, 'Title\n\nCompany: Volta\nEmail: a@b.example\n\nMessage:\nHello\nthere');
-    assert.equal(subjectOf('VINPassport pilot request', ' Volta '), 'VINPassport pilot request: Volta');
+    const letter = letterOf('Title', [['Company', 'Strendt'], ['botcheck', 'on'], ['access_key', 'x'], ['email', 'a@b.example'], ['Message', 'Hello\nthere'], ['Empty', '  ']], ['Message']);
+    assert.equal(letter, 'Title\n\nCompany: Strendt\nEmail: a@b.example\n\nMessage:\nHello\nthere');
+    assert.equal(subjectOf('VINPassport pilot request', ' Strendt '), 'VINPassport pilot request: Strendt');
     assert.equal(subjectOf('VINPassport pilot request', ''), 'VINPassport pilot request');
     const href = mailtoOf('info@passport.vin', 'A & B', 'one\ntwo');
     assert.equal(href, 'mailto:info@passport.vin?subject=A%20%26%20B&body=one%0D%0Atwo', 'RFC 6068: CRLF line breaks, everything encoded');

@@ -54,7 +54,7 @@ const htmlFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e)
 
 test('a moved address forwards the path, the query and the section', () => {
     assert.equal(forward('verify/', `?v=${GOLF}`), `${ORIGIN}v/?v=${GOLF}`, 'a printed QR code opens its own passport');
-    assert.equal(forward('verify/', `?v=${GOLF}&brand=volta`, '#meanings'), `${ORIGIN}v/?v=${GOLF}&brand=volta#meanings`);
+    assert.equal(forward('verify/', `?v=${GOLF}&brand=strendt`, '#meanings'), `${ORIGIN}v/?v=${GOLF}&brand=strendt#meanings`);
     assert.equal(forward('verify/', '?src=demo'), `${ORIGIN}v/?src=demo`);
     assert.equal(forward('verify/'), `${ORIGIN}v/`);
     assert.equal(forward('guide/', '', '#create'), `${ORIGIN}how-it-works/#life-title`);

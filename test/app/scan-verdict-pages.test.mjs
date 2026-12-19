@@ -152,7 +152,7 @@ test('the shell ships no vehicle, so a failed script cannot show the wrong one',
 
 test('shared links and printed codes carry the key only, on the new address', () => {
     assert.equal(passportUrl(GOLF, 'https://passport.vin'), `https://passport.vin/v/?v=${GOLF}`);
-    assert.equal(shareUrl('https://passport.vin', GOLF, 'volta'), `https://passport.vin/v/?v=${GOLF}&brand=volta`);
+    assert.equal(shareUrl('https://passport.vin', GOLF, 'strendt'), `https://passport.vin/v/?v=${GOLF}&brand=strendt`);
     assert.match(mrzOf('2019 Golf, silver', passportCode(GOLF)), /^P<VINPASSPORT<<VP<74EE<0J74<<2019<GOLF<SILVER<*$/);
 });
 
