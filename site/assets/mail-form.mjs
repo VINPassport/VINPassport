@@ -1,5 +1,5 @@
 /**
- * The site's three forms (pilot request, contact, lifestyle enquiry): deliver
+ * The site's four forms (pilot request, contact, lifestyle and machinery enquiries): deliver
  * what was written, say what happened, and never pretend it went somewhere it
  * did not. Generalised from the first manufacturer form (manufacturers/apply.js).
  *

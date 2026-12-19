@@ -47,6 +47,7 @@ export const PAGES = [
     { file: 'compliance/index.html', depth: 1, current: 'compliance', design: 'vp' },
     { file: 'how-it-works/index.html', depth: 1, current: 'how', design: 'vp' },
     { file: 'lifestyle/index.html', depth: 1, current: 'lifestyle', design: 'vp' },
+    { file: 'industrial/index.html', depth: 1, current: 'industrial', design: 'vp' },
     { file: 'developers/index.html', depth: 1, current: 'developers', design: 'vp' },
     { file: 'about/index.html', depth: 1, current: 'about', design: 'vp' },
     { file: 'scan/index.html', depth: 1, current: 'scan', design: 'vp' },
@@ -75,6 +76,7 @@ export const VP_ITEMS = [
     { key: 'compliance', label: 'Compliance', href: 'compliance/' },
     { key: 'manufacturers', label: 'Manufacturers', href: 'manufacturers/' },
     { key: 'lifestyle', label: 'Lifestyle', href: 'lifestyle/' },
+    { key: 'industrial', label: 'Industrial', href: 'industrial/' },
     { key: 'developers', label: 'Developers', href: 'developers/' }
 ];
 
@@ -141,7 +143,7 @@ export function headerMarkup(page) {
 
 /** Footer columns. Anchors name the section on each page; until a page exists they land on its top. */
 const FOOTER = [
-    ['Product', [['How it works', 'how-it-works/'], ['Who sees what', 'how-it-works/#who-sees-what'], ['Trust and limits', 'how-it-works/#trust'], ['Scan a vehicle', 'scan/'], ['Boats, quads and motorhomes', 'lifestyle/']]],
+    ['Product', [['How it works', 'how-it-works/'], ['Who sees what', 'how-it-works/#who-sees-what'], ['Trust and limits', 'how-it-works/#trust'], ['Scan a vehicle', 'scan/'], ['Boats, quads and motorhomes', 'lifestyle/'], ['Tractors, diggers and forklifts', 'industrial/']]],
     ['Compliance', [['Euro 7 passport', 'compliance/#euro-7'], ['Circularity 2032', 'compliance/#circularity'], ['Standards', 'compliance/#standards']]],
     ['Manufacturers', [['Pilot programme', 'manufacturers/#pilot'], ['Security and data', 'manufacturers/#security'], ['Your brand on the verdict', 'manufacturers/#your-brand']]],
     ['Developers', [['Contract and docs', 'developers/'], ['GitHub', GITHUB], ['Try it live', 'developers/#try'], ['Pitch deck', 'deck/'], ['About and contact', 'about/']]]

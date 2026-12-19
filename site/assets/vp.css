@@ -202,10 +202,10 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
 .vp-when-after{display:none}
 .is-after>.vp-when-before{display:none}
 .is-after>.vp-when-after{display:inline}
-.vp-bar{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:32px}
+.vp-bar{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:24px}
 .vp-bar .vp-logo{margin-right:auto;min-height:44px}
 .vp-bar .vp-logo img{width:auto;height:45px}
-.vp-nav{display:flex;gap:28px}
+.vp-nav{display:flex;gap:16px}
 .vp-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;line-height:26px;padding:6px 0;border-bottom:2px solid transparent}
 .vp-nav a:hover{color:var(--passport-blue)}
 .vp-nav a[aria-current="page"]{border-bottom-color:var(--passport-blue)}

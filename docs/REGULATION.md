@@ -388,6 +388,37 @@ space: habitation checks, damp reports and conversion work are ours to record. O
 the base vehicle's EVP rather than repeating it, as the car panel links to a battery passport. Never
 imply that the 2032 circularity passport reaches motorhomes: Art. 2(5)(i) excludes it.
 
+### Working machinery, read 16 and 19 December 2026
+
+Read for the Industrial page, which covers farm, construction, forestry, lifting and warehouse
+machines. **None of these machines is required to carry a vehicle or product passport**, so, like
+the classes above, a passport for them is sold on what it does at resale, not on a duty.
+
+| Provision | What it says |
+|---|---|
+| Reg (EU) 2026/1738 **Art. 2(1)(a) to (e)** | The regulation applies to M1 and N1 vehicles; to M1 and N1 special purpose vehicles from 1 September 2029; to M2, M3, N2, N3 and O vehicles, and their special purpose vehicles, from 1 September 2031; and to L-category vehicles from 1 September 2031. No agricultural or forestry vehicle category and no machinery is listed (read 19 December from EUR-Lex, in a browser) |
+| Reg (EU) No 167/2013 **Art. 2(1)** | Type approval of agricultural and forestry vehicles covers *"(a) tractors (categories T and C); (b) trailers (category R); and (c) interchangeable towed equipment (category S)"*. Combines and earth-moving machines fall outside these categories (Art. 4, read 16 December); whether a given forestry machine is a tractor was not checked, so the page claims nothing about it (Art. 2(1) read 19 December, legislation.gov.uk text of the regulation) |
+| Implementing Reg (EU) 2015/504 **Annex IV, point 3** | A tractor's VIN complies with ISO 10261:2002 or ISO 3779:2009 |
+| Reg (EU) 2023/1230 **Art. 10(5)** | Machinery bears *"any batch or serial number or other element allowing identification"*; the regulation applies from 20 January 2027 (Art. 54). The 17-character product identification number of ISO 10261 is industry practice for earth-moving machines, not a legal duty |
+| ESPR working plan, COM(2025) 187 | The 2025 to 2030 plan lists steel, aluminium, textiles, furniture, tyres and other products; no machinery and no tractors |
+| Reg (EU) 2023/1542 **Art. 77(1)** | Industrial batteries over 2 kWh, like LMT and electric vehicle batteries, carry a battery passport from 18 February 2027. Our passport links to it, never copies it |
+| Lifting Operations and Lifting Equipment Regulations 1998 (Great Britain) **reg. 2(1)** | *"'lifting equipment' means work equipment for lifting or lowering loads"*, and *"'load' includes a person"*: telehandlers, cranes, work platforms and forklifts all qualify (read 19 December) |
+| LOLER **reg. 9(3)(a)** | Lifting equipment exposed to deterioration is thoroughly examined at least every 6 months if it lifts people, at least every 12 months otherwise, or under an examination scheme (current text read 19 December; later amendments touch other paragraphs) |
+| LOLER **reg. 9(4)** | No lifting equipment leaves an employer's undertaking, or is used after coming from another's, *"unless it is accompanied by physical evidence that the last thorough examination required to be carried out under this regulation has been carried out"* |
+
+Not law, but named on the page: the **CESAR scheme** (Construction and Agricultural Equipment
+Security and Registration), owned by the Construction Equipment Association and operated by
+Datatag, keeps a database available to every UK police force
+([thecea.org.uk/cesar-scheme](https://thecea.org.uk/cesar-scheme), read 19 December). No public
+machinery theft register was found in the EU, so the page shows a theft answer as not proven until
+a register writes to the passport.
+
+Not read, and so not claimed: the Machinery Regulation beyond Articles 10(5) and 54; ISO 10261
+itself (paywalled), which `/scan/` needs before it accepts a PIN; national inspection rules for
+lifting equipment in EU member states; and whether a machine's operating hours are data its user
+may request under the Data Act (Reg (EU) 2023/2854, Art. 4(1), recital 14), which is a question for
+counsel.
+
 ## Pending, not law: odometer recording in the 2025 roadworthiness package, read 1 November 2026
 
 Proposal [COM(2025) 180](https://data.consilium.europa.eu/doc/document/ST-8255-2025-INIT/en/pdf),
