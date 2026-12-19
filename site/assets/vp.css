@@ -34,7 +34,7 @@
 --paper:#f5f0e6;--paper-deep:#eae2d2;--paper-raised:#fbf8f2;--ink:#0f1c35;--ink-muted:#3b4661;--rule:#cbc3b1;--rule-strong:#8c8471;
 --blue-tint:#e6edf8;--passport-blue:#004bb0;--passport-blue-deep:#003a8a;--font-brand:"Montserrat","Avenir Next","Helvetica Neue",Arial,sans-serif;--on-action:#ffffff;--guilloche:#8fa3c7;--seal:#7a2333;
 --verified:#1d6b4b;--verified-tint:#dcebe2;--not-proven:#8a5a0b;--not-proven-tint:#f3e6cc;--superseded:#55607a;--superseded-tint:#e3e5ea;--refused:#a33a1f;--oem-sample:#0e4c5c;
---shadow-doc:0 1px 0 rgba(15,28,53,0.06), 0 14px 36px rgba(15,28,53,0.10);
+--shadow-doc:0 1px 0 rgba(15,28,53,0.06), 0 14px 36px rgba(15,28,53,0.10);--shadow-menu:0 18px 24px -18px rgba(15,28,53,0.35);
 --font-display:"Montserrat","Avenir Next","Helvetica Neue",Arial,sans-serif;--font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 --font-label:"Barlow Condensed","Arial Narrow",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;
@@ -48,6 +48,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
 img{height:auto}
+/* Running text never ends a paragraph on one short word, on narrow phones above all. Browsers
+   without text-wrap: pretty wrap as before. */
+p,li,dd,blockquote,figcaption,summary{text-wrap:pretty}
 a{color:var(--passport-blue)}
 a:hover{color:var(--passport-blue-deep)}
 :focus-visible{outline:2px solid var(--passport-blue);outline-offset:3px}
@@ -215,7 +218,7 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
 .vp-icon-btn--scan{color:var(--passport-blue)}
 .vp-burger__close{display:none}
 .vp-menu{display:none;flex-direction:column;border-top:1px solid var(--rule);padding:4px 16px 24px;background:var(--paper)}
-.vp-menu>a:not(.vp-btn){display:block;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600;font-size:18px;line-height:26px;color:var(--ink)}
+.vp-menu>a:not(.vp-btn){display:block;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600;font-size:18px;line-height:26px;color:var(--ink)}
 .vp-menu>a[aria-current="page"]{color:var(--passport-blue)}
 .vp-menu .vp-btn{justify-content:center;margin-top:8px}
 .vp-menu .vp-btn--primary{margin-top:20px}
@@ -227,7 +230,9 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
   .vp-menu{padding-left:24px;padding-right:24px}
   .vp-nav,.vp-actions{display:none}
   .vp-icon-btn{display:grid}
-  .vp-header.is-open .vp-menu{display:flex}
+  /* The open menu pushes the page down rather than covering it, so it is raised off the page with
+     a lighter paper and a shadow along its bottom edge: the page underneath reads as behind it. */
+  .vp-header.is-open .vp-menu{display:flex;position:relative;z-index:5;background:var(--paper-raised);box-shadow:var(--shadow-menu)}
   .vp-header.is-open .vp-burger__open{display:none}
   .vp-header.is-open .vp-burger__close{display:block}
 }
@@ -265,6 +270,8 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
 .vp-date{font-family:var(--font-mono);font-weight:500;font-size:15px;color:var(--seal)}
 .vp-tab{min-height:44px;padding:0 20px;border-radius:var(--radius-pill);font:600 15px/1 var(--font-sans);cursor:pointer;border:1px solid var(--rule-strong);background:var(--paper-raised);color:var(--ink)}
 .vp-tab[aria-selected="true"]{border-color:var(--passport-blue);background:var(--passport-blue);color:var(--on-action)}
+/* Below 360 px three tabs fit one row only with a little less padding. */
+@media (max-width:359px){.vp-tab{padding:0 14px}}
 .vp-readout{list-style:none;margin:0;padding:0}
 .vp-readout li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .vp-readout .vp-label{align-self:center}
@@ -291,8 +298,8 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
 .vp-pill{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;background:var(--blue-tint);color:var(--passport-blue);border-radius:var(--radius-pill);padding:6px 14px;font-family:var(--font-label);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .vp-idtag{align-self:flex-start;font-family:var(--font-mono);font-size:12px;line-height:18px;color:var(--passport-blue);background:var(--blue-tint);border-radius:var(--radius-sm);padding:3px 8px}
 .vp-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.vp-log li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.vp-log li span:last-child{font-family:var(--font-mono);font-weight:500}
+.vp-log li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.vp-log li span:last-child{font-family:var(--font-mono);font-weight:500;white-space:nowrap}
 .vp-fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .vp-fieldset legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
 /* SPEC section 10: touch targets 44 px (the mockup's chips were 40). */
@@ -507,7 +514,10 @@ a.vp-verdict:hover .vp-verdict__state{text-decoration:underline}
 .ev-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 16px}
 .ev-check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--rule-strong);border-radius:var(--radius-md);background:var(--paper-raised);cursor:pointer;min-height:44px;box-sizing:border-box}
 .ev-check:has(input:checked){border-color:var(--passport-blue);background:var(--blue-tint)}
-.ev-check:has(input:disabled){opacity:.6;cursor:not-allowed}
+/* A switched-off option dims its box and its title; the note under them says why it is off, so it
+   keeps full contrast. */
+.ev-check:has(input:disabled){cursor:not-allowed}
+.ev-check:has(input:disabled)>input,.ev-check:has(input:disabled) .ev-check__text b{opacity:.6}
 .ev-check>input[type="checkbox"]{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--passport-blue)}
 .ev-check__text{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14px;line-height:21px}
 .ev-check__text b{font-weight:600}

@@ -156,7 +156,7 @@ function render(tier) {
     const byField = new Map((r?.fields ?? []).map((x) => [x.fieldName, x]));
 
     const band = !r
-        ? `<div class="ds-band" data-state="pending" role="status"><b>Checking</b><span>Loading the contract runtime (about 1.5 MB, once) to check this bundle.</span></div>`
+        ? `<div class="ds-band" data-state="pending" role="status"><b>Checking</b><span>Loading the contract runtime (about 1.5&nbsp;MB, once) to check this bundle.</span></div>`
         : `<div class="ds-band" data-state="${r.ok ? 'ok' : 'fail'}" role="status">
             <b>${r.ok ? `${tick} Checked in your browser` : 'Does not check'}</b>
             <span>Opens <b>${r.opened.length}</b> of the ${onLedger.length} fields this vehicle has on the ledger
@@ -198,7 +198,7 @@ function render(tier) {
       </div>` : ''}
       <details class="ds-file">
         <summary>Show the file ${esc(t.who)} receives</summary>
-        <pre>${esc(JSON.stringify(bundle, null, 2))}</pre>
+        <pre tabindex="0" role="region" aria-label="The file ${esc(t.who)} receives">${esc(JSON.stringify(bundle, null, 2))}</pre>
       </details>
       <p class="ds-plain ds-gap-top"><a class="link ds-dl" href="${L.base}${tier}.json" download>Download ${tier}.json</a></p>`;
 

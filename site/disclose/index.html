@@ -91,7 +91,7 @@
 .ds-over{margin-top:16px}
 </style>
 <script type="module" src="../assets/chrome.mjs"></script>
-<script type="module" src="disclose.js?v=5"></script>
+<script type="module" src="disclose.js?v=6"></script>
 </head>
 <body>
 <header class="vp-header">
@@ -182,13 +182,13 @@
   <div class="wrap ev-sec">
     <div class="ev-sec__head"><div class="vp-label">04 · Check it yourself</div><h2 id="yourself" class="h2">The same answer from the command line</h2></div>
     <p class="ev-copy">Clone the <a class="link" href="https://github.com/VINPassport/VINPassport">repository</a>, install, and check any of the three files against the same ledger:</p>
-    <code class="ev-code ev-code--line">node scripts/disclose.mjs --verify site/disclose/bundles/trade.json --against site/verify/demo-data.json</code>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the sample file">node scripts/disclose.mjs --verify site/disclose/bundles/trade.json --against site/verify/demo-data.json</code>
     <p class="ev-copy">The chain files check the same way. The snapshot they check against is public chain state. For Preview, <code>node scripts/export-bundles.mjs --network preview</code> reads it again from the indexer, with no key, so you can compare:</p>
-    <code class="ev-code ev-code--line">node scripts/disclose.mjs --verify site/disclose/bundles/preview/trade.json --against site/disclose/preview/ledger.json</code>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the Preview file">node scripts/disclose.mjs --verify site/disclose/bundles/preview/trade.json --against site/disclose/preview/ledger.json</code>
     <p class="ev-copy">The preprod files check the same way. Reading their snapshot again needs only a free Blockfrost project id: run <code>node scripts/export-preprod-bundles.mjs</code> and compare.</p>
-    <code class="ev-code ev-code--line">node scripts/disclose.mjs --verify site/disclose/bundles/preprod/trade.json --against site/disclose/preprod/ledger.json</code>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the preprod file">node scripts/disclose.mjs --verify site/disclose/bundles/preprod/trade.json --against site/disclose/preprod/ledger.json</code>
     <p class="ev-copy">The mainnet files too. Reading their snapshot again needs a free Blockfrost project id for mainnet: run <code>node scripts/export-preprod-bundles.mjs --network mainnet</code> and compare.</p>
-    <code class="ev-code ev-code--line">node scripts/disclose.mjs --verify site/disclose/bundles/mainnet/trade.json --against site/disclose/mainnet/ledger.json</code>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the mainnet file">node scripts/disclose.mjs --verify site/disclose/bundles/mainnet/trade.json --against site/disclose/mainnet/ledger.json</code>
     <p class="ev-note">The policy is <code>scripts/lib/tiers.mjs</code>, one tier for each of the 68 fields, and the reasoning is decision D26 in <a class="link" href="https://github.com/VINPassport/VINPassport/blob/main/docs/DECISIONS.md">docs/DECISIONS.md</a>.</p>
   </div>
 </section>

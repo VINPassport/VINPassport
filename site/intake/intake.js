@@ -198,7 +198,7 @@ claimGrid.innerHTML = OFFERED.map((q) => {
     const box = `<input type="checkbox" data-claim="${q.id}" id="claim-${q.id}">`;
     return open
         ? `<div class="ev-check">${box}<span class="ev-check__text"><span class="ev-check__bound"><label for="claim-${q.id}"><b>Mileage under</b></label><input class="input" data-bound="${q.id}" value="500" inputmode="numeric" aria-label="Mileage ceiling in km">km</span><small>${claimSub(q)}</small></span></div>`
-        : `<label class="ev-check">${box}<span class="ev-check__text"><b>${q.label}</b><small>${claimSub(q)}</small></span></label>`;
+        : `<label class="ev-check">${box}<span class="ev-check__text"><b>${q.label.replace(/([0-9]) km\b/g, '$1&nbsp;km')}</b><small>${claimSub(q)}</small></span></label>`;
 }).join('');
 
 const claimBoxes = Object.fromEntries(

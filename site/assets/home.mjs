@@ -17,7 +17,7 @@ export const READERS = { buyer: 'A buyer', recycler: 'A recycler', authority: 'A
 export const ROWS = [
     ['Written off', { buyer: 'Never · verified', recycler: 'Category: none', authority: 'Never · issuer record' }],
     ['Accidents', { buyer: 'None reported · verified', authority: 'None reported · issuer record' }],
-    ['Mileage', { buyer: 'Under 150,000 km · verified', authority: '84,210 km · 12 Jan 2031' }],
+    ['Mileage', { buyer: 'Under 150,000\u00a0km · verified', authority: '84,210\u00a0km · 12 Jan 2031' }],
     ['Keepers', { buyer: 'One from new · verified', authority: '1 · registered owner on file' }],
     ['Parts replaced', { recycler: 'Battery module 3 · 2031', authority: 'Battery module 3 · 2031' }],
     ['Battery passport', { buyer: 'Linked', recycler: 'Linked, full access', authority: 'Linked, full access' }],
@@ -26,7 +26,7 @@ export const ROWS = [
 
 /** The rows one reader sees, as markup. A row without a value is shown as withheld, never dropped. */
 export function rowsFor(reader) {
-    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\u00a0/g, '&nbsp;');
     return ROWS.map(([label, v]) => `<li><span class="vp-label">${esc(label)}</span>${v[reader]
         ? `<span class="vp-readout__value">${esc(v[reader])}</span>`
         : '<span class="vp-readout__hidden">Not shown to this reader</span>'}</li>`).join('');

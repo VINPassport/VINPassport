@@ -27,7 +27,8 @@ const claimTitle = (meta, c) => {
     if (!meta) return `Unrecognised field key ${short(c.fieldKey)}, not canonical`;
     const label = meta.label ?? 'Field';
     const op = c.atMost ? '≤' : '≥';
-    const suffix = meta.kind === 'km' ? ' km' : '';
+    // A no-break space, so a narrow phone never leaves "km" alone on a line.
+    const suffix = meta.kind === 'km' ? '\u00a0km' : '';
     return `${label} ${op} ${fmt(c.bound)}${suffix}`;
 };
 

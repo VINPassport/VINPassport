@@ -132,7 +132,7 @@
     <div class="stack"><div class="vp-label">How a check works</div><h2 id="mech-title" class="h2">Commit, prove, refuse.</h2><p class="lead">The mechanics behind the plain answers on the buyer's screen.</p></div>
     <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px;">
       <li class="card"><div class="vp-label">Store</div><p style="margin: 0;">The ledger keeps <code class="vp-code">persistentCommit(value, salt)</code> for each field, never the value or the salt. Records are keyed by the hash of an identifier.</p></li>
-      <li class="card"><div class="vp-label">Prove</div><p style="margin: 0;">A check proves a value satisfies a bound, such as mileage under 150,000 km, without publishing the value. Transactions are built, proven and signed locally.</p></li>
+      <li class="card"><div class="vp-label">Prove</div><p style="margin: 0;">A check proves a value satisfies a bound, such as mileage under 150,000&nbsp;km, without publishing the value. Transactions are built, proven and signed locally.</p></li>
       <li class="card"><div class="vp-label">Refuse</div><p style="margin: 0;">Only the vehicle's registrar creates a field, and its rule is fixed then. Under <code class="vp-code">neverFalls</code>, a lower later reading fails in-circuit and writes nothing. Writes are bound to the vehicle's registrar or a writer it authorised, and changing who may register needs a majority of the current registrars.</p></li>
     </ol>
   </div>
@@ -142,7 +142,7 @@
   <div class="wrap sec split">
     <div class="stack"><div class="vp-label">Run it locally</div><h2 id="run-title" class="h2">Clone the repository</h2><p class="copy">The README covers compiling the contract and running the test suite.</p></div>
     <div class="stack" style="gap: 12px;">
-      <pre class="code" id="clone-cmd">git clone https://github.com/VINPassport/VINPassport.git
+      <pre class="code" id="clone-cmd" tabindex="0" role="region" aria-label="Clone command">git clone https://github.com/VINPassport/VINPassport.git
 cd VINPassport</pre>
       <div class="btns" style="align-items: center;"><button type="button" class="vp-btn vp-btn--secondary" data-copy-target="clone-cmd">Copy</button><span class="vp-form-status" data-copy-status aria-live="polite"></span></div>
       <a class="link" href="https://github.com/VINPassport/VINPassport" target="_blank" rel="noopener">Open the README on GitHub →<span class="vp-sr"> (opens in a new tab)</span></a>

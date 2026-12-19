@@ -21,6 +21,8 @@ import { networkOf, explorerUrl, indexerCurlLines } from '../assets/networks.mjs
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** A number keeps its unit on the same line ("150,000 km"), so a narrow phone never leaves "km" alone. */
+const keepUnits = (s) => String(s).replace(/([0-9]) (km|h|kWh|MB)(?![A-Za-z])/g, '$1\u00a0$2');
 
 /**
  * Point the page's fixed parts at one network: the eyebrow, the line about
@@ -226,7 +228,7 @@ async function showRecordedRun() {
       <div class="ev-step">
         <span class="ev-step__mark" data-status="done" aria-hidden="true">${esc(String(s.stage).padStart(2, '0'))}</span>
         <div class="ev-step__body">
-          <span class="ev-step__label">${esc(s.label)}</span>
+          <span class="ev-step__label">${esc(keepUnits(s.label))}</span>
           <div class="ev-step__detail">block ${esc(s.blockHeight)} &middot; tx ${s.explorer ? short(s.txHash) : esc(s.txHash)}${s.explorer ? ` &middot; <a href="${esc(s.explorer)}" target="_blank" rel="noopener noreferrer">open in the ${esc(net.label)} explorer</a>` : ''}</div>
         </div>
       </div>`).join('');
@@ -237,7 +239,7 @@ async function showRecordedRun() {
     };
     const claims = run.claims.map((c) => {
         const refused = /refused/i.test(c.outcome);
-        return `<li>${refused ? MARK.refused : MARK.ok}<div><b>${esc(c.label)}</b><span class="small">${esc(c.outcome)}</span></div></li>`;
+        return `<li>${refused ? MARK.refused : MARK.ok}<div><b>${esc(keepUnits(c.label))}</b><span class="small">${esc(keepUnits(c.outcome))}</span></div></li>`;
     }).join('');
 
     const otherLink = Object.keys(RECORDINGS).filter((n) => n !== recordingName).map((n) => {
