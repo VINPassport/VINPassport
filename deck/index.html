@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-VV0C4wkQD7kL7Z6yYCiMjMiur8jNBQGHDwWH3abpNKk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; form-action 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VINPassport Wave 3 Deck</title>
+<title>VINPassport deck</title>
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="description" content="VINPassport slide deck for Wave 3 of the Midnight Buildathon: a Digital Circularity Vehicle Passport on Midnight. Arrow keys to navigate; print to PDF.">
+<meta name="description" content="VINPassport slide deck: vehicle and battery passports on Midnight, each reader shown only what the law allows. Arrow keys to navigate; print to PDF.">
 <style>
 /* Self-contained slide deck. Arrow keys / click to advance; Ctrl+P prints one
-   slide per landscape page for the PDF the submission wants. It wears the
-   site's 2026 design: the same colour tokens as site/assets/vp.css, the same
+   slide per landscape page. It wears the site's design: the same colour tokens as site/assets/vp.css, the same
    four families, and the brand kit's logo. Fonts and logos are served from
    deck/fonts/ and deck/brand/ (SOURCES.md there), so the deck makes no
    request to anyone else, as the site's privacy notice says of every font. */
 @font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/montserrat-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -34,7 +33,6 @@
 :root {
   --bg: #f5f0e6; --card: #fbf8f2; --ink: #0f1c35; --ink-2: #4a5470;
   --muted: #55607a; --line: #cbc3b1; --brand: #004bb0; --brand-deep: #003a8a; --brand-soft: #e6edf8;
-  --accent: #8c96ff;
   --ok: #1d6b4b; --ok-bg: #dcebe2; --warn: #8a5a0b; --warn-bg: #f3e6cc;
   --bad: #a33a1f;
   --font-display: "Montserrat", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
@@ -132,6 +130,54 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
 .title-logo { width: 300px; height: auto; display: block; margin: 0 0 8px -14px; }
 .url { font-family: var(--font-mono); font-size: 15px; color: var(--brand); }
 
+/* The site's own components (site/assets/vp.css), at deck scale: the pill, the
+   passport data page with its verdict rows and machine-readable line, and the
+   wave lines behind the hero. Weights stay within the faces deck/fonts/ holds. */
+.pill { align-self: flex-start; display: inline-flex; background: var(--brand-soft); color: var(--brand);
+  border-radius: 999px; padding: 7px 16px; font-family: var(--font-label); font-weight: 600; font-size: 15px;
+  letter-spacing: .12em; text-transform: uppercase; }
+.label { font-family: var(--font-label); font-weight: 600; font-size: 13px; line-height: 16px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.datapage { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow-doc); padding: 24px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.datapage__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.datapage__head img { width: 52px; height: 52px; flex: none; }
+.datapage__title { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 27px; color: var(--ink); margin: 3px 0 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.fields .v { font-family: var(--font-mono); font-size: 15px; line-height: 20px; color: var(--ink); margin-top: 3px; }
+.verdicts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.verdict { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 8px; }
+.verdict .q { font-weight: 600; font-size: 15px; line-height: 20px; color: var(--ink); }
+.verdict .s { font-family: var(--font-label); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.verdict .i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; box-sizing: border-box; }
+.verdict .i svg { width: 15px; height: 15px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.verdict.ok { background: var(--ok-bg); } .verdict.ok .s { color: var(--ok); }
+.verdict.ok .i { background: var(--ok); } .verdict.ok .i svg { stroke: var(--card); }
+.verdict.np { background: var(--warn-bg); } .verdict.np .s { color: var(--warn); }
+.verdict.np .i { border: 2px solid var(--warn); } .verdict.np .i svg { stroke: var(--warn); }
+.mrz { font-family: var(--font-mono); font-size: 13px; line-height: 18px; letter-spacing: .16em; color: var(--muted);
+  word-break: break-all; padding-top: 12px; border-top: 1px dashed var(--line); }
+.wash { position: absolute; left: 0; top: 150px; width: 100%; height: 220px; overflow: hidden; opacity: .45; pointer-events: none; }
+.wash img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.wash img.b { opacity: .75; }
+
+/* Title slide: the site's hero, copy beside the sample passport. */
+.slide.title { justify-content: center; }
+.title-grid { position: relative; display: grid; grid-template-columns: 1fr 470px; gap: 56px; align-items: center; }
+.title-copy { display: flex; flex-direction: column; gap: 18px; }
+.title-copy h1 { font-size: 50px; }
+
+/* How it works: three columns, the buyer's one a data page. */
+.flow { flex: 1; display: grid; grid-template-columns: 1fr 96px 1fr 96px 1fr; align-items: center; }
+.flow .box, .flow .datapage { height: 100%; max-height: 330px; }
+.flow .box.ledger { background: var(--brand-soft); border-color: var(--brand); }
+.flow .box.ledger h3, .flow .box.ledger li { color: var(--brand-deep); }
+.flow ul { list-style: none; padding: 0; gap: 9px; }
+.flow li { font-size: 16px; line-height: 1.4; }
+.arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.arrow svg { width: 72px; height: 14px; }
+
 .nav-hint {
   position: fixed; right: 18px; bottom: 12px; font-size: 12px; color: #8d95b3;
 }
@@ -158,19 +204,40 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
 <div id="fit"><div id="stage">
 
 <!-- ============================================================ 1 title -->
-<section class="slide active">
-  <div style="flex:1"></div>
-  <img class="title-logo" src="brand/vinpassport-logo-stacked-primary.svg" alt="VINPassport" width="720" height="348">
-  <div class="eyebrow">Midnight Buildathon · Wave 3 · November 2026</div>
-  <h1>Prove a vehicle's history.<br>Never show the record.</h1>
-  <p class="lede">A Digital Circularity Vehicle Passport under Regulation (EU) 2026/1738, built on
-  Midnight's zero-knowledge blockchain. Each audience sees only what it is entitled to, and
-  checks it against the ledger itself.</p>
-  <p style="margin:0">
-    <span class="url">passport.vin</span> &nbsp;·&nbsp;
-    <span class="url">github.com/VINPassport/VINPassport</span>
-  </p>
-  <div style="flex:1"></div>
+<section class="slide title active">
+  <div class="wash" aria-hidden="true"><img src="brand/wave-a.svg" alt="" width="1200" height="200"><img class="b" src="brand/wave-b.svg" alt="" width="1200" height="200"></div>
+  <div class="title-grid">
+    <div class="title-copy">
+      <div class="pill">Vehicle passports · Live on Midnight mainnet</div>
+      <h1>Prove a vehicle's history. Never show the record.</h1>
+      <p class="lede">A Digital Circularity Vehicle Passport under Regulation (EU) 2026/1738, built on
+      Midnight's zero-knowledge blockchain. Each audience sees only what it is entitled to, and
+      checks it against the ledger itself.</p>
+      <p style="margin:0">
+        <span class="url">passport.vin</span> &nbsp;·&nbsp;
+        <span class="url">github.com/VINPassport/VINPassport</span>
+      </p>
+    </div>
+    <div class="datapage">
+      <div class="datapage__head">
+        <div><div class="label">Sample passport · Page 01</div><p class="datapage__title">2027 Strendt EX4, Glacier White</p></div>
+        <img src="brand/vinpassport-icon-primary.svg" alt="" width="52" height="52">
+      </div>
+      <div class="fields">
+        <div><div class="label">Issued by</div><div class="v">Strendt Automotive AG</div></div>
+        <div><div class="label">Date of issue</div><div class="v">14 MAR 2027</div></div>
+        <div><div class="label">Vehicle type</div><div class="v">M1 · EURO 7</div></div>
+        <div><div class="label">VIN ends</div><div class="v">4417</div></div>
+      </div>
+      <ul class="verdicts">
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Never written off</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">No reported accidents</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">One keeper from new</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Under 150,000&nbsp;km</span><span class="s">Verified</span></li>
+      </ul>
+      <div class="mrz" aria-hidden="true">P&lt;VINPASSPORT&lt;&lt;STRENDT&lt;EX4&lt;&lt;4417&lt;270314</div>
+    </div>
+  </div>
   <div class="slide-foot"><img src="brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>1</span></div>
 </section>
 
@@ -227,8 +294,8 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
 
 <!-- ============================================================ 4 what changed -->
 <section class="slide dense">
-  <div class="eyebrow">What changed since Wave 2</div>
-  <h2>The Wave 2 deferral shipped, and the passport moved to ledger 9</h2>
+  <div class="eyebrow">Where it stands</div>
+  <h2>Live on Midnight mainnet, on ledger 9, with the people's side to match</h2>
   <div class="cols">
     <div class="box">
       <h3>On chain</h3>
@@ -244,10 +311,10 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
       <h3>For people</h3>
       <ol start="6">
         <li><strong>One vehicle, three audiences</strong> at <span class="url">passport.vin/disclose/</span>: a buyer, a dealer and an authority each get a bounded view, checked in the browser (slide 8).</li>
-        <li><strong>A new site.</strong> Type or scan a passport code and get four plain answers; a compliance page with every date cited; a pilot request for manufacturers; lifestyle vehicles launch with cars and vans.</li>
+        <li><strong>The site.</strong> Type or scan a passport code and get four plain answers; a compliance page with every date cited; a pilot request for manufacturers; pages for lifestyle vehicles, working machinery and batteries.</li>
+        <li><strong>The app, as a clickable demo</strong> at <span class="url">app.passport.vin</span>: the trade, owner and manufacturer screens, battery passports included, on made-up data.</li>
         <li><strong>Reproducible keys.</strong> CI recompiles with a hash-checked <code>compactc</code> 0.36.0 and fails on any changed byte, verifier keys included.</li>
       </ol>
-      <p><strong>Answered from the Wave 2 review:</strong> the contract address is on the README's first screen; who pays and who answers for a value (slide 12); what dealers gain (slide 8); a pilot partner is still open (slide 13).</p>
     </div>
   </div>
   <div class="slide-foot"><img src="brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>4</span></div>
@@ -288,38 +355,38 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
 <section class="slide">
   <div class="eyebrow">How it works</div>
   <h2>Values stay with the writer. Only proofs travel.</h2>
-  <figure style="margin:0; flex:1; display:flex; align-items:center;">
-  <svg viewBox="0 0 1040 300" role="img" aria-label="Registrar's machine runs the circuits locally; the ledger holds commitments, claims, grants and events; the buyer's phone reads verdicts." style="width:100%; height:auto; font-family:'IBM Plex Sans', system-ui, sans-serif;">
-    <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#4a5470"/></marker></defs>
-    <rect x="10" y="50" width="280" height="200" rx="14" fill="#fbf8f2" stroke="#cbc3b1"/>
-    <text x="150" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#0f1c35">Registrar's machine</text>
-    <text x="150" y="116" text-anchor="middle" font-size="14" fill="#4a5470">intake console → compiled circuits</text>
-    <text x="150" y="141" text-anchor="middle" font-size="14" fill="#4a5470">values and VIN stay here</text>
-    <text x="150" y="166" text-anchor="middle" font-size="14" fill="#a33a1f">a rollback is refused in-circuit</text>
-    <text x="150" y="191" text-anchor="middle" font-size="14" fill="#4a5470">grants a dealer the trade view</text>
-    <text x="150" y="216" text-anchor="middle" font-size="14" fill="#4a5470">fees paid in DUST, no wallet shown</text>
-
-    <rect x="380" y="50" width="280" height="200" rx="14" fill="#e6edf8" stroke="#004bb0"/>
-    <text x="520" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#003a8a">Midnight ledger</text>
-    <text x="520" y="116" text-anchor="middle" font-size="14" fill="#003a8a">commitment per (vehicle, field)</text>
-    <text x="520" y="141" text-anchor="middle" font-size="14" fill="#003a8a">integrity rule, fixed at creation</text>
-    <text x="520" y="166" text-anchor="middle" font-size="14" fill="#003a8a">claims · grants · one event per write</text>
-    <text x="520" y="194" text-anchor="middle" font-size="14" font-weight="600" fill="#003a8a">never a value, never a VIN</text>
-
-    <rect x="750" y="50" width="280" height="200" rx="14" fill="#fbf8f2" stroke="#cbc3b1"/>
-    <text x="890" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#0f1c35">Buyer's phone</text>
-    <text x="890" y="116" text-anchor="middle" font-size="14" fill="#4a5470">scans the code, no app, no login</text>
-    <text x="890" y="143" text-anchor="middle" font-size="14" fill="#1d6b4b">Never written off ✓</text>
-    <text x="890" y="167" text-anchor="middle" font-size="14" fill="#1d6b4b">No reported accidents ✓</text>
-    <text x="890" y="194" text-anchor="middle" font-size="14" fill="#8a5a0b">Mileage claim: not proven,</text>
-    <text x="890" y="213" text-anchor="middle" font-size="14" fill="#8a5a0b">absence of proof, never a false tick</text>
-
-    <line x1="290" y1="130" x2="378" y2="130" stroke="#4a5470" stroke-width="1.6" marker-end="url(#ar)"/>
-    <text x="334" y="118" text-anchor="middle" font-size="13" fill="#4a5470">proofs</text>
-    <line x1="660" y1="150" x2="748" y2="150" stroke="#4a5470" stroke-width="1.6" marker-end="url(#ar)"/>
-    <text x="704" y="138" text-anchor="middle" font-size="13" fill="#4a5470">reads claims</text>
-  </svg>
-  </figure>
+  <div class="flow">
+    <div class="box">
+      <h3>Registrar's machine</h3>
+      <ul>
+        <li>Intake console, then the compiled circuits</li>
+        <li>Values and VIN stay here</li>
+        <li style="color:var(--bad)">A rollback is refused in-circuit</li>
+        <li>Grants a dealer the trade view</li>
+        <li>Fees paid in DUST, no wallet shown</li>
+      </ul>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 72 14" aria-hidden="true"><path d="M0 7h66" stroke="#4a5470" stroke-width="1.6"/><path d="M64 2l7 5-7 5z" fill="#4a5470"/></svg><span>proofs</span></div>
+    <div class="box ledger">
+      <h3>Midnight ledger</h3>
+      <ul>
+        <li>A commitment per (vehicle, field)</li>
+        <li>An integrity rule, fixed at creation</li>
+        <li>Claims, grants, one event per write</li>
+        <li><strong style="color:var(--brand-deep)">Never a value, never a VIN</strong></li>
+      </ul>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 72 14" aria-hidden="true"><path d="M0 7h66" stroke="#4a5470" stroke-width="1.6"/><path d="M64 2l7 5-7 5z" fill="#4a5470"/></svg><span>reads claims</span></div>
+    <div class="datapage">
+      <div><div class="label">Buyer's phone · no app, no login</div><p class="datapage__title" style="font-size:19px;line-height:24px">Scans the code</p></div>
+      <ul class="verdicts">
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Never written off</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">No reported accidents</span><span class="s">Verified</span></li>
+        <li class="verdict np"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"></path></svg></span><span class="q">Mileage claim</span><span class="s">Not proven</span></li>
+      </ul>
+      <p style="margin:0;font-size:14px;line-height:1.4">Not proven is an absence of proof, never a false tick.</p>
+    </div>
+  </div>
   <div class="slide-foot"><img src="brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>6</span></div>
 </section>
 
@@ -352,7 +419,7 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
 
 <!-- ============================================================ 8 tiered disclosure -->
 <section class="slide dense">
-  <div class="eyebrow">The Wave 3 headline: tiered disclosure</div>
+  <div class="eyebrow">Tiered disclosure</div>
   <h2>One vehicle, three audiences. Each sees its tier, and checks it.</h2>
   <table>
     <tr><th style="width:220px">Audience</th><th>The holder hands over</th><th>What the reader's browser checks</th></tr>
@@ -376,7 +443,7 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
       <p><span class="url">passport.vin/disclose/</span> checks all three on demo data, and
       bundles from the recorded mainnet, preprod and Preview runs against contract state read from the
       public indexer.</p>
-      <p><strong>What dealers gain</strong> (the Wave 2 reviewer's question): an honest dealer gets a
+      <p><strong>What dealers gain:</strong> an honest dealer gets a
       clean-history proof it cannot fake today, the seller still chooses what to prove, and the
       trade view keeps the dealer's appraisal role. The dealers who lose are those whose margin
       depends on what the buyer cannot check.</p>
@@ -402,8 +469,9 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
     <div class="box">
       <h3>Where our passport ends: two boundaries</h3>
       <p>An EV's <strong>battery</strong> is a separate regime with its own passport (Reg (EU)
-      2023/1542, from Feb 2027). We carry the <strong>reference</strong>: slot 29,
-      <code>batteryPassportId</code>, and never restate the battery's claims.</p>
+      2023/1542, from Feb 2027). We are adding that passport too, as a record of its own; the car's
+      carries the <strong>reference</strong>, slot 29 <code>batteryPassportId</code>, and never
+      restates the battery's claims.</p>
       <p>The <strong>Euro 7 EVP is also separate</strong>, and we read its parameter table rather
       than assume it. Appendix 1 to Annex V is about twenty type-approval and emissions values,
       fixed at approval. <strong>We hold two, and the odometer is not an EVP parameter at
@@ -506,9 +574,10 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
       Vehicle Passport (Euro 7); the battery passport follows in February 2027, the full passport
       in September 2032. Second-hand dealers are stage 3, inheriting passports rather than
       adopting a new system.</p>
-      <h3 style="margin-top:4px">Lifestyle vehicles launch with cars and vans</h3>
-      <p>Boats, motorbikes, quads and e-bikes need no vehicle passport by law (an e-bike's
-      battery gets its own from Feb 2027, Reg 2023/1542 Art 77), so they buy on resale. A
+      <h3 style="margin-top:4px">Beyond cars and vans</h3>
+      <p><strong>Batteries:</strong> EV, e-bike and industrial batteries over 2 kWh need a
+      passport from 18 Feb 2027 (Reg 2023/1542 Art 77(1)); we will issue it for the maker (Art 77(4)).
+      <strong>Boats, quads and machinery</strong> need none by law, so they buy on resale: a
       verified history makes a vehicle easier to sell (randomised auction trial, Tadelis and
       Zettelmeyer, <em>AER</em> 2015).</p>
       <h3 style="margin-top:4px">Cost, measured on chain</h3>
@@ -524,16 +593,16 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
 <!-- ============================================================ 13 roadmap -->
 <section class="slide dense">
   <div class="eyebrow">Roadmap</div>
-  <h2>Each wave states its delta in advance, and reports it after</h2>
+  <h2>What has shipped, what has not, and what comes next</h2>
   <table style="flex:1">
-    <tr><th style="width:150px">Wave 3<br><span style="font-weight:400;opacity:.7">planned, shipped</span></th>
-        <td><strong>Tiered disclosure, the Wave 2 deferral</strong>: a tier on all 68 fields, bundles a buyer, a dealer and an authority each check against the ledger, live at passport.vin/disclose/; disclosure grants in the contract, granted on mainnet on 29 Nov (block 3666122), on preprod on 27 Nov (block 3603064) and on Preview on 9 Nov (block 29425), all read back from the indexer</td></tr>
-    <tr><th>Wave 3<br><span style="font-weight:400;opacity:.7">beyond the plan</span></th>
-        <td><strong>Ledger 9 and mainnet</strong>, live on mainnet since 29 Nov with events, majority governance and upgrades by a 2-of-3 committee; CI that reproduces the verifier keys; a new site with typed passport codes, every date cited and lifestyle vehicles</td></tr>
-    <tr><th>Wave 3<br><span style="font-weight:400;opacity:.7">not done</span></th>
+    <tr><th style="width:150px" rowspan="2">Shipped</th>
+        <td><strong>Tiered disclosure</strong>: a tier on all 68 fields, bundles a buyer, a dealer and an authority each check against the ledger, live at passport.vin/disclose/; disclosure grants in the contract, granted on mainnet on 29 Nov (block 3666122), on preprod on 27 Nov (block 3603064) and on Preview on 9 Nov (block 29425), all read back from the indexer</td></tr>
+    <tr>
+        <td><strong>Ledger 9 and mainnet</strong>, live on mainnet since 29 Nov with events, majority governance and upgrades by a 2-of-3 committee; CI that reproduces the verifier keys; a site with typed passport codes, every date cited, and pages for lifestyle vehicles, machinery and batteries</td></tr>
+    <tr><th>Not done yet</th>
         <td><strong>A real pilot conversation with a manufacturer</strong>: the outreach is written and passport.vin/manufacturers/ takes pilot requests, but no pilot partner has signed. <strong>Hosted live runs</strong>: the host was cancelled on 10 Oct, so the site shows recorded runs and every chain write runs from a clone</td></tr>
     <tr><th>Next</th>
-        <td><strong>First pilots</strong>: taking partners now, test vehicles first and real VINs after legal review, with a randomised dealer trial already designed: the badge shown on half the stock by coin flip. Then the site reading mainnet live. Deciding who must agree when a removed registrar's vehicles are handed on: the contract already does it by majority</td></tr>
+        <td><strong>First pilots</strong>: taking partners now, test vehicles first and real VINs after legal review, with a randomised dealer trial already designed: the badge shown on half the stock by coin flip. Then the site reading mainnet live. Battery passports for real, once four questions are settled (DECISIONS Q10 to Q13). Deciding who must agree when a removed registrar's vehicles are handed on: the contract already does it by majority</td></tr>
     <tr><th>Horizon</th>
         <td><strong>Closing the trust gap</strong>: a proof inherits the trust of whoever wrote the value, so the open problem is provenance of the writer, not tamper resistance. Authoritative sources (registries, testers, insurers) writing under an accountable identity, and marking that lets a verifier tell an authoritative write from a self-declared one. That distinction becomes the product</td></tr>
   </table>
