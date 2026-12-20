@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="description" content="VINPassport slide deck: vehicle and battery passports on Midnight, each reader shown only what the law allows. Arrow keys to navigate; print to PDF.">
+<meta name="description" content="VINPassport slide deck: vehicle passports on Midnight, each reader shown only what the law allows. Arrow keys to navigate; print to PDF.">
 <style>
 /* Self-contained slide deck. Arrow keys / click to advance; Ctrl+P prints one
    slide per landscape page. It wears the site's design: the same colour tokens as site/assets/vp.css, the same
@@ -311,8 +311,8 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
       <h3>For people</h3>
       <ol start="6">
         <li><strong>One vehicle, three audiences</strong> at <span class="url">passport.vin/disclose/</span>: a buyer, a dealer and an authority each get a bounded view, checked in the browser (slide 8).</li>
-        <li><strong>The site.</strong> Type or scan a passport code and get four plain answers; a compliance page with every date cited; a pilot request for manufacturers; pages for lifestyle vehicles, working machinery and batteries.</li>
-        <li><strong>The app, as a clickable demo</strong> at <span class="url">app.passport.vin</span>: the trade, owner and manufacturer screens, battery passports included, on made-up data.</li>
+        <li><strong>The site.</strong> Type or scan a passport code and get four plain answers; a compliance page with every date cited; a pilot request for manufacturers; pages for lifestyle vehicles and working machinery.</li>
+        <li><strong>The app, as a clickable demo</strong> at <span class="url">app.passport.vin</span>: the trade, owner and manufacturer screens on made-up data.</li>
         <li><strong>Reproducible keys.</strong> CI recompiles with a hash-checked <code>compactc</code> 0.36.0 and fails on any changed byte, verifier keys included.</li>
       </ol>
     </div>
@@ -469,9 +469,8 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
     <div class="box">
       <h3>Where our passport ends: two boundaries</h3>
       <p>An EV's <strong>battery</strong> is a separate regime with its own passport (Reg (EU)
-      2023/1542, from Feb 2027). We are adding that passport too, as a record of its own; the car's
-      carries the <strong>reference</strong>, slot 29 <code>batteryPassportId</code>, and never
-      restates the battery's claims.</p>
+      2023/1542, from Feb 2027). We carry the <strong>reference</strong>: slot 29,
+      <code>batteryPassportId</code>, and never restate the battery's claims.</p>
       <p>The <strong>Euro 7 EVP is also separate</strong>, and we read its parameter table rather
       than assume it. Appendix 1 to Annex V is about twenty type-approval and emissions values,
       fixed at approval. <strong>We hold two, and the odometer is not an EVP parameter at
@@ -575,9 +574,7 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
       in September 2032. Second-hand dealers are stage 3, inheriting passports rather than
       adopting a new system.</p>
       <h3 style="margin-top:4px">Beyond cars and vans</h3>
-      <p><strong>Batteries:</strong> EV, e-bike and industrial batteries over 2 kWh need a
-      passport from 18 Feb 2027 (Reg 2023/1542 Art 77(1)); we will issue it for the maker (Art 77(4)).
-      <strong>Boats, quads and machinery</strong> need none by law, so they buy on resale: a
+      <p><strong>Boats, quads and machinery</strong> need no vehicle passport by law, so they buy on resale: a
       verified history makes a vehicle easier to sell (randomised auction trial, Tadelis and
       Zettelmeyer, <em>AER</em> 2015).</p>
       <h3 style="margin-top:4px">Cost, measured on chain</h3>
@@ -598,11 +595,11 @@ th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-s
     <tr><th style="width:150px" rowspan="2">Shipped</th>
         <td><strong>Tiered disclosure</strong>: a tier on all 68 fields, bundles a buyer, a dealer and an authority each check against the ledger, live at passport.vin/disclose/; disclosure grants in the contract, granted on mainnet on 29 Nov (block 3666122), on preprod on 27 Nov (block 3603064) and on Preview on 9 Nov (block 29425), all read back from the indexer</td></tr>
     <tr>
-        <td><strong>Ledger 9 and mainnet</strong>, live on mainnet since 29 Nov with events, majority governance and upgrades by a 2-of-3 committee; CI that reproduces the verifier keys; a site with typed passport codes, every date cited, and pages for lifestyle vehicles, machinery and batteries</td></tr>
+        <td><strong>Ledger 9 and mainnet</strong>, live on mainnet since 29 Nov with events, majority governance and upgrades by a 2-of-3 committee; CI that reproduces the verifier keys; a site with typed passport codes, every date cited, and pages for lifestyle vehicles and machinery</td></tr>
     <tr><th>Not done yet</th>
         <td><strong>A real pilot conversation with a manufacturer</strong>: the outreach is written and passport.vin/manufacturers/ takes pilot requests, but no pilot partner has signed. <strong>Hosted live runs</strong>: the host was cancelled on 10 Oct, so the site shows recorded runs and every chain write runs from a clone</td></tr>
     <tr><th>Next</th>
-        <td><strong>First pilots</strong>: taking partners now, test vehicles first and real VINs after legal review, with a randomised dealer trial already designed: the badge shown on half the stock by coin flip. Then the site reading mainnet live. Battery passports for real, once four questions are settled (DECISIONS Q10 to Q13). Deciding who must agree when a removed registrar's vehicles are handed on: the contract already does it by majority</td></tr>
+        <td><strong>First pilots</strong>: taking partners now, test vehicles first and real VINs after legal review, with a randomised dealer trial already designed: the badge shown on half the stock by coin flip. Then the site reading mainnet live. Deciding who must agree when a removed registrar's vehicles are handed on: the contract already does it by majority</td></tr>
     <tr><th>Horizon</th>
         <td><strong>Closing the trust gap</strong>: a proof inherits the trust of whoever wrote the value, so the open problem is provenance of the writer, not tamper resistance. Authoritative sources (registries, testers, insurers) writing under an accountable identity, and marking that lets a verifier tell an authoritative write from a self-declared one. That distinction becomes the product</td></tr>
   </table>
