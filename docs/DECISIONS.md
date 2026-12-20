@@ -1099,6 +1099,10 @@ vehicle's three.
 in the consolidated text of 13 August 2026 on EUR-Lex on 20 December 2026; no amendment to
 Article 77(1) was in force then.
 
+**Paused 2026-12-20.** The battery side is on hold. The page keeps its address but nothing on
+the site links to it and it asks search engines not to index it; the demo dashboard's battery
+screens have no way in. Nothing above is withdrawn.
+
 ## Reversed
 
 Recorded so they are not accidentally reinstated.

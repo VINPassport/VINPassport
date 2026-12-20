@@ -33,7 +33,9 @@ const CHECK = process.argv.includes('--check');
  * header marks it. The evidence pages (demo, intake, proofs, disclose)
  * and the verdict page have no item of their own: they are reached
  * from the pages that cite them. 404.html is served from any depth, so its
- * links are root-absolute.
+ * links are root-absolute. A `hidden` page keeps its address, header and
+ * footer, but nothing links to it, it is out of the sitemap and it asks not to
+ * be indexed (batteries, paused 20 Dec 2026).
  */
 export const PAGES = [
     { file: 'index.html', depth: 0, current: 'home', design: 'vp' },
@@ -48,7 +50,7 @@ export const PAGES = [
     { file: 'how-it-works/index.html', depth: 1, current: 'how', design: 'vp' },
     { file: 'lifestyle/index.html', depth: 1, current: 'lifestyle', design: 'vp' },
     { file: 'industrial/index.html', depth: 1, current: 'industrial', design: 'vp' },
-    { file: 'batteries/index.html', depth: 1, current: 'batteries', design: 'vp' },
+    { file: 'batteries/index.html', depth: 1, current: null, design: 'vp', hidden: true },
     { file: 'developers/index.html', depth: 1, current: 'developers', design: 'vp' },
     { file: 'about/index.html', depth: 1, current: 'about', design: 'vp' },
     { file: 'scan/index.html', depth: 1, current: 'scan', design: 'vp' },
@@ -73,15 +75,14 @@ export const MOVED = [
 
 /**
  * Header items, in order. `key` is what a page names as `current`. Items that share a `group` sit
- * together in one menu on the desktop bar (a button that shows and hides them, so seven pages fit a
- * bar with room for one more: measured 20 Dec 2026, six links left 17 px spare at 1,200 px), and in
+ * together in one menu on the desktop bar (a button that shows and hides them, so the bar keeps room
+ * to grow: measured 20 Dec 2026, six links left 17 px spare at 1,200 px), and in
  * the phone menu they are listed like any other item. `hint` is the line under each in that menu.
  */
 export const VP_ITEMS = [
     { key: 'how', label: 'How it works', href: 'how-it-works/' },
     { key: 'compliance', label: 'Compliance', href: 'compliance/' },
     { key: 'manufacturers', label: 'Manufacturers', href: 'manufacturers/' },
-    { key: 'batteries', label: 'Batteries', href: 'batteries/', group: 'passports', hint: 'EV, e-bike and industrial batteries' },
     { key: 'lifestyle', label: 'Lifestyle', href: 'lifestyle/', group: 'passports', hint: 'Boats, quads and motorhomes' },
     { key: 'industrial', label: 'Industrial', href: 'industrial/', group: 'passports', hint: 'Tractors, diggers and forklifts' },
     { key: 'developers', label: 'Developers', href: 'developers/' }
@@ -167,7 +168,7 @@ export function headerMarkup(page) {
 
 /** Footer columns. Anchors name the section on each page; until a page exists they land on its top. */
 const FOOTER = [
-    ['Product', [['How it works', 'how-it-works/'], ['Who sees what', 'how-it-works/#who-sees-what'], ['Trust and limits', 'how-it-works/#trust'], ['Scan a vehicle', 'scan/'], ['EV, e-bike and industrial batteries', 'batteries/'], ['Boats, quads and motorhomes', 'lifestyle/'], ['Tractors, diggers and forklifts', 'industrial/']]],
+    ['Product', [['How it works', 'how-it-works/'], ['Who sees what', 'how-it-works/#who-sees-what'], ['Trust and limits', 'how-it-works/#trust'], ['Scan a vehicle', 'scan/'], ['Boats, quads and motorhomes', 'lifestyle/'], ['Tractors, diggers and forklifts', 'industrial/']]],
     ['Compliance', [['Euro 7 passport', 'compliance/#euro-7'], ['Circularity 2032', 'compliance/#circularity'], ['Standards', 'compliance/#standards']]],
     ['Manufacturers', [['Pilot programme', 'manufacturers/#pilot'], ['Security and data', 'manufacturers/#security'], ['Your brand on the verdict', 'manufacturers/#your-brand']]],
     ['Developers', [['Contract and docs', 'developers/'], ['GitHub', GITHUB], ['Try it live', 'developers/#try'], ['About and contact', 'about/']]]

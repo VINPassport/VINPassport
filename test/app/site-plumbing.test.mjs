@@ -123,8 +123,15 @@ test('nothing on the site links to a moved address', () => {
 test('the sitemap lists every page once, and no moved address', () => {
     const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.equal(new Set(locs).size, locs.length, 'a page is listed twice');
-    const expected = PAGES.filter((p) => p.file !== '404.html').map((p) => urlOf(p.file));
+    const expected = PAGES.filter((p) => p.file !== '404.html' && !p.hidden).map((p) => urlOf(p.file));
     assert.deepEqual([...locs].sort(), [...expected].sort());
+    // A hidden page keeps its address but asks not to be indexed, and no other page links to it.
+    for (const h of PAGES.filter((p) => p.hidden)) {
+        assert.match(read(h.file), /<meta name="robots" content="noindex">/, `${h.file}: a hidden page is not indexed`);
+        const dir = h.file.split('/')[0];
+        const link = new RegExp(`href="(?:\\.\\./|/|https://passport\\.vin/)?${dir}/`);
+        for (const p of PAGES.filter((q) => q.file !== h.file)) assert.doesNotMatch(read(p.file), link, `${p.file} links to the hidden ${dir}/`);
+    }
     assert.match(read('robots.txt'), /^Sitemap: https:\/\/passport\.vin\/sitemap\.xml$/m);
 });
 
