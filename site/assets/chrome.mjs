@@ -15,6 +15,12 @@
  *   band   Euro 7 applies to new types from 29 November 2026. From that moment
  *          the band shows its second text instead of announcing a date that
  *          has passed (Reg (EU) 2024/1257, Art. 21).
+ *   lines  a paragraph never ends on one short word alone on its line. vp.css asks
+ *          for text-wrap: pretty, which Safari has from 26.0
+ *          (https://webkit.org/blog/17333/webkit-features-in-safari-26-0/); an iPhone
+ *          still on iOS 18 or older ignores it. Only in a browser without it,
+ *          the space before the last word becomes a no-break space, so the last two
+ *          words wrap together. Browsers with pretty are left alone.
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -23,6 +29,83 @@
 export function bandIsAfter(now, switchAt) {
     const at = Date.parse(switchAt);
     return Number.isFinite(at) && now >= at;
+}
+
+/** Spaces that HTML collapses into one; a no-break space is not one of them. */
+const isGap = (c) => c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f';
+const NBSP = '\u00a0';
+
+/**
+ * The gap before a paragraph's last word, to be closed with a no-break space.
+ * `parts` are the texts at the end of the paragraph in reading order; `open` means
+ * more text comes before them that was not read. Returns [part, from, to]: replace
+ * parts[part].slice(from, to) with one no-break space. Null when there is no gap,
+ * the last two words are already held together, the last word is longer than
+ * `tail` characters, or the pair would be longer than `pair` and might not fit the
+ * narrowest phone.
+ */
+export function lastGap(parts, { open = false, tail = 18, pair = 26 } = {}) {
+    const text = parts.join('');
+    let end = text.length;
+    while (end > 0 && isGap(text[end - 1])) end--;
+    let b = end;
+    while (b > 0 && !isGap(text[b - 1]) && text[b - 1] !== NBSP) b--;
+    if (b === end || b === 0 || text[b - 1] === NBSP) return null;
+    let a = b;
+    while (a > 0 && isGap(text[a - 1])) a--;
+    let w = a;
+    while (w > 0 && !isGap(text[w - 1])) w--;
+    if (a === w || (w === 0 && open)) return null;
+    if (end - b > tail || (a - w) + 1 + (end - b) > pair) return null;
+    for (let i = 0, start = 0; i < parts.length; start += parts[i].length, i++) {
+        const stop = start + parts[i].length;
+        if (a >= start && b <= stop) return [i, a - start, b - start];
+        if (a < stop) return null;
+    }
+    return null;
+}
+
+/** The blocks vp.css gives text-wrap: pretty. */
+const BLOCKS = 'p,li,dd,blockquote,figcaption,summary';
+/** The walk back from a block's end stops at these: they are not running words. */
+const STOP = 'code,pre,kbd,samp,var,br,wbr,img,svg,math,input,textarea,select,button,video,audio,canvas,iframe,object';
+/** Status text is left exactly as written: a changed text node can be read out again. */
+const QUIET = '[aria-live],[role="status"],[role="alert"],[role="log"],output,[contenteditable]';
+
+function holdLastWords(block) {
+    if (!block.isConnected || block.closest(QUIET)) return;
+    const own = getComputedStyle(block);
+    if (own.whiteSpace !== 'normal' || /none|table/.test(own.display)) return;
+    if (/flex|grid/.test(own.display)) {
+        // A row of boxes, such as a tick and its sentence: the last box wraps on its own,
+        // so its words are the ones to hold. Loose text at the end is left alone.
+        let last = block.lastChild;
+        while (last && last.nodeType !== 1 && !(last.nodeType === 3 && last.data.trim())) last = last.previousSibling;
+        if (last?.nodeType === 1 && !last.matches(BLOCKS) && !last.matches(STOP)) holdLastWords(last);
+        return;
+    }
+    const nodes = [];
+    let open = false;
+    let read = 0;
+    const back = (el) => {
+        for (let n = el.lastChild; n; n = n.previousSibling) {
+            if (n.nodeType === 3) {
+                nodes.unshift(n);
+                read += n.data.length;
+                if (read > 80) { open = true; return false; }
+            } else if (n.nodeType === 1) {
+                const style = getComputedStyle(n);
+                if (n.matches(STOP) || n.matches(QUIET) || style.display !== 'inline' || style.whiteSpace !== 'normal') { open = true; return false; }
+                if (!back(n)) return false;
+            }
+        }
+        return true;
+    };
+    back(block);
+    const at = nodes.length ? lastGap(nodes.map((t) => t.data), { open }) : null;
+    if (!at) return;
+    const [i, from, to] = at;
+    nodes[i].data = nodes[i].data.slice(0, from) + NBSP + nodes[i].data.slice(to);
 }
 
 const BREAKPOINT = '(min-width: 1200px)';
@@ -75,5 +158,33 @@ if (typeof document !== 'undefined') {
     // the script the first shows, which is right until then.
     for (const el of document.querySelectorAll('[data-switch-at]')) {
         if (bandIsAfter(Date.now(), el.dataset.switchAt)) el.classList.add('is-after');
+    }
+    // Last words, where text-wrap: pretty is missing: the page as served, then any text
+    // a page script writes later (the record on /v/, the demo, Intake's checks).
+    if (!globalThis.CSS?.supports?.('text-wrap', 'pretty')) {
+        for (const block of document.querySelectorAll(BLOCKS)) holdLastWords(block);
+        const due = new Set();
+        let queued = false;
+        const watch = new MutationObserver((records) => {
+            for (const r of records) {
+                const at = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+                const own = at?.closest(BLOCKS);
+                if (own) due.add(own);
+                for (const n of r.addedNodes) {
+                    if (n.nodeType !== 1) continue;
+                    if (n.matches(BLOCKS)) due.add(n);
+                    for (const b of n.querySelectorAll(BLOCKS)) due.add(b);
+                }
+            }
+            if (queued || !due.size) return;
+            queued = true;
+            requestAnimationFrame(() => {
+                for (const b of due) holdLastWords(b);
+                due.clear();
+                queued = false;
+                watch.takeRecords();
+            });
+        });
+        watch.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
 }

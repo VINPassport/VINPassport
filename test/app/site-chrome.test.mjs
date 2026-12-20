@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { PAGES, VP_ITEMS, BAND, headerMarkup, footerMarkup } from '../../scripts/build-nav.mjs';
-import { bandIsAfter } from '../../site/assets/chrome.mjs';
+import { bandIsAfter, lastGap } from '../../site/assets/chrome.mjs';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'site');
 const VP_PAGES = PAGES.filter((p) => p.design === 'vp');
@@ -51,6 +51,36 @@ test('the band carries both tenses and switches when Euro 7 applies', () => {
     assert.equal(bandIsAfter(Date.parse('2026-11-28T22:59:59Z'), BAND.switchAt), false);
     assert.equal(bandIsAfter(Date.parse('2026-11-28T23:00:00Z'), BAND.switchAt), true);
     assert.equal(bandIsAfter(Date.now(), 'not a date'), false);
+});
+
+test('where text-wrap: pretty is missing, a paragraph never ends on one short word', () => {
+    const glue = (parts, opts) => {
+        const at = lastGap(parts, opts);
+        if (!at) return null;
+        const out = [...parts];
+        out[at[0]] = out[at[0]].slice(0, at[1]) + '\u00a0' + out[at[0]].slice(at[2]);
+        return out;
+    };
+    // The gap before the last word, not the trailing white space of the source.
+    assert.deepEqual(glue(['Sellers get a way to prove it.\n  ']), ['Sellers get a way to prove\u00a0it.\n  ']);
+    // The last word inside a link, and a link that is the last word.
+    assert.deepEqual(glue(['Read the ', 'privacy notice', '.']), ['Read the ', 'privacy\u00a0notice', '.']);
+    assert.deepEqual(glue(['Scan it at ', 'passport.vin']), ['Scan it at\u00a0', 'passport.vin']);
+    assert.deepEqual(glue(['Swipe to see every reader ', '→']), ['Swipe to see every reader\u00a0', '→']);
+    // Already held, by the page or by an earlier pass: nothing changes, so a second pass is a no-op.
+    assert.equal(lastGap(['It applies from 29\u00a0November.']), null);
+    assert.equal(lastGap(['prove\u00a0it.']), null);
+    // An email address is one word; a longer last word, or a pair too long for a 320 px
+    // phone, keeps its gap.
+    assert.deepEqual(glue(['It goes to info@passport.vin.']), ['It goes to\u00a0info@passport.vin.']);
+    assert.equal(lastGap(['See github.com/VINPassport/VINPassport']), null);
+    assert.equal(lastGap(['Built for an internationally-minded marketplace.']), null);
+    // One word has nothing to hold on to; a first word cut off by the walk is not measured.
+    assert.equal(lastGap(['Done.']), null);
+    assert.equal(lastGap(['  ']), null);
+    assert.equal(lastGap(['ing words'], { open: true }), null);
+    // A gap that runs across two texts is left as it is.
+    assert.equal(lastGap(['ends with ', ' it']), null);
 });
 
 test('no sign-in link anywhere (fix B7), and the footer carries what replaced it', () => {
