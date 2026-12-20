@@ -5,11 +5,13 @@
  * file of the sample passport's QR code, the one /scan/ itself prints, drawn by Brave and written out
  * as a YUV4MPEG2 file. Then, on a 390 px touch screen:
  *
- *   allowed   pressing Scan with your camera asks for the camera (granted here), the code is read,
- *             and the browser lands on /v/ showing "This sample passport checks out"
- *   denied    with the camera refused, nothing is read, the page says why and what to do instead,
- *             and the typed box is still there
- *   at rest   before the press the camera is off and the button is the only way to start it
+ *   allowed   pressing Scan with your camera near the top of the page (the button a phone shows
+ *             under the lead) asks for the camera (granted here), brings the camera card into
+ *             sight, the code is read, and the browser lands on /v/ showing "This sample passport
+ *             checks out"
+ *   denied    with the camera refused, pressing the card's own button reads nothing, the page says
+ *             why and what to do instead, and the typed box is still there
+ *   at rest   before the press the camera is off and the buttons are the only way to start it
  *
  * It names the reader that ran: the browser's BarcodeDetector where it has one, else jsQR from
  * site/assets/vendor/jsqr/. Brave on a desktop has no BarcodeDetector, so this exercises jsQR, the
@@ -125,11 +127,13 @@ try {
     const yes = await brave('allow', [...camera, '--use-fake-ui-for-media-stream']);
     await phone(yes);
     const rest = await yes.ev(`({ shown: !document.querySelector('[data-camera-start]').hidden && getComputedStyle(document.querySelector('[data-camera-start]')).display !== 'none',
+        jump: (() => { const j = document.querySelector('[data-camera-jump]'); return !!j && !j.hidden && getComputedStyle(j).display !== 'none' && j.getBoundingClientRect().bottom <= innerHeight; })(),
         scanning: document.querySelector('[data-camera]').classList.contains('is-scanning'),
         live: !!document.querySelector('[data-camera-video]').srcObject, reader: 'BarcodeDetector' in window ? 'BarcodeDetector' : 'jsQR' })`);
     if (rest.shown) ok('the Scan with your camera button shows on a phone'); else fail('no Scan with your camera button on a 390 px touch screen');
-    if (!rest.scanning && !rest.live) ok('the camera is off until the button is pressed'); else fail('the camera was on before anyone pressed the button');
-    await yes.ev(`document.querySelector('[data-camera-start]').click()`, true);
+    if (rest.jump) ok('a second Scan with your camera button shows near the top, on the first screen'); else fail('no Scan with your camera button on the first screen of a 390 px touch screen');
+    if (!rest.scanning && !rest.live) ok('the camera is off until a button is pressed'); else fail('the camera was on before anyone pressed the button');
+    await yes.ev(`document.querySelector('[data-camera-jump]').click()`, true);
     const landed = await until(yes.ev, `location.pathname === '/v/' && /This sample passport checks out/.test(document.getElementById('v-h1')?.textContent ?? '')`, 20000);
     const where = await yes.ev('location.pathname + location.search').catch(() => '?');
     if (landed) ok(`the camera read the sample QR code with ${rest.reader} and opened ${where}: "This sample passport checks out"`);

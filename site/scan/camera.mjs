@@ -94,6 +94,20 @@ function wire(card) {
     let stream = null, timer = 0, read = null, lastMiss = '';
     const say = (text) => { status.textContent = text; };
 
+    // On a phone the card sits under the typed box, so a second button near the top of the page starts
+    // the same camera: it brings the card into sight, moves focus to the card's own button (which turns
+    // into Stop), and presses it.
+    const jump = document.querySelector('[data-camera-jump]');
+    if (jump) {
+        jump.hidden = false;
+        jump.addEventListener('click', () => {
+            const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            card.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+            button.focus({ preventScroll: true });
+            if (!stream) button.click();
+        });
+    }
+
     const stop = () => {
         clearTimeout(timer);
         timer = 0;

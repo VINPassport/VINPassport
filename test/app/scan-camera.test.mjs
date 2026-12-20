@@ -70,6 +70,7 @@ test('the scan page offers the camera, says so in the privacy notice, and keeps 
     const html = readFileSync(join(SITE, 'scan', 'index.html'), 'utf8');
     assert.match(html, /<script type="module" src="camera\.mjs"><\/script>/);
     assert.match(html, /data-camera-start hidden>Scan with your camera</, 'the button waits for the script to find a camera');
+    assert.match(html, /data-camera-jump hidden>Scan with your camera</, 'on a phone a second button near the top starts the same camera');
     assert.match(html, /role="status" data-camera-status/);
     assert.match(html, /data-scan-form/, 'typing a code still works');
     const privacy = readFileSync(join(SITE, 'privacy', 'index.html'), 'utf8');

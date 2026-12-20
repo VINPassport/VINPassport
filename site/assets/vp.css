@@ -344,6 +344,12 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
 @media (max-width:899px),(pointer:coarse){.scan-cam{display:inline-flex}}
 .scan-cam[hidden]{display:none}
 .scan-cam__status:empty{display:none}
+/* Up to 899 px the camera card sits under the typed box, so its button started a screen or more down
+   the page. A second button under the lead starts the same camera and brings the camera view into
+   sight; the card's own button stays beside the view and turns into Stop while it runs. */
+.scan-jump{display:none;align-self:flex-start}
+@media (max-width:899px){.scan-jump{display:inline-flex}}
+.scan-jump[hidden]{display:none}
 .scan-video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scan-frame i{z-index:1}
 .scan-phone.is-scanning .scan-qr,.scan-phone.is-scanning .scan-qr__note{display:none}
