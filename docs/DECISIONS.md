@@ -233,7 +233,8 @@ mutation-checked, 32 of 32: removing any one of them fails exactly the tests it 
 **Scope note:** this is the VEHICLE's record. An EV's battery is a separate regime with its own
 passport, and [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS) covers that ground. The panel
 carries a reference to a battery passport and does not restate its claims; see the open question on
-slot 17 in [FIELDS.md](FIELDS.md).
+slot 17 in [FIELDS.md](FIELDS.md). *Amended 2026-12-20 by [D39](#settled): VINPassport also issues
+battery passports now; the vehicle's record still links to its battery's and never copies it.*
 
 **Also fixed here:** `.gitignore` excluded prover keys with `managed/**/keys/`, which contains a
 slash and so anchors to the repository root, so it never matched the real path under `contracts/`.
@@ -1056,6 +1057,48 @@ locks the other holders out of that field's opening; withdrawing the writer does
 and `approvePassportChange` is the way back. Approvals of spent epochs stay in
 `registrarBallots`; they count for nothing.
 
+### D39: VINPassport issues battery passports; a vehicle's passport still links to its battery's · 2026-12-20
+
+VINPassport issues the battery passport of
+[Regulation (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj) for the economic
+operator that places the battery on the market, as an operator it authorises in writing
+(Art. 77(4)). It covers the three kinds that need one from 18 February 2027 (Art. 77(1)): LMT
+batteries, industrial batteries over 2 kWh, and electric vehicle batteries. **Amends the scope note
+of [D18](#settled)** and "Where our passport ends" in [FIELDS.md](FIELDS.md), which left the
+battery's passport to [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS).
+
+**What does not change.** A vehicle's passport is the vehicle's record. Slot 29
+`batteryPassportId` stays the link out, and slot 17 `batteryStateOfHealthPct` stays in the reserve:
+an electric vehicle's passport points at its battery's passport and never copies its state of
+health, so the two records cannot disagree. That holds whoever issues the battery passport, and it
+is how we read the vehicle regulation's duty to interoperate with other passports under Union law
+([REGULATION.md](REGULATION.md)). The contract is not changed by this decision. Its scope comment
+still describes the vehicle's record, and any change to it waits for a decision of its own.
+
+**Why.** The battery regulation asks for what the vehicle passport already does, so issuing battery
+passports reuses the design rather than adding a second one:
+
+| Reg (EU) 2023/1542 | What it asks | What VINPassport already has |
+|---|---|---|
+| Art. 77(2), Annex XIII points 1 to 4 | Information for the public, for persons with a legitimate interest, and for notified bodies, market surveillance authorities and the Commission | Openings handed over as a bundle for each audience ([D26](#settled)) |
+| Art. 78(f), (g) | Rights to introduce, modify or update information restricted; data authentication, reliability and integrity ensured | Writers admitted per record by its registrar ([D25](#settled), [D38](#settled)); every change anchored on Midnight |
+| Annex XIII point 4(c), (d) | The battery's status, its number of charge cycles, and negative events such as accidents | The `neverFalls` rule of [D18](#settled): a count that only rises, a status that only moves forward |
+| Art. 14(2)(b) | The state of health serves to evaluate a battery's residual value and remaining lifetime | A claim that reveals a bound and never the value, such as "above 90%" |
+| Art. 77(7) | A re-used, repurposed or remanufactured battery has a new passport linked to the original's | The same link, never a copy, as slot 29 |
+| Art. 77(5) | Open standards, an interoperable format, no vendor lock-in | Apache-2.0 throughout ([D4](#settled)) |
+
+**The access levels do not nest.** The vehicle tiers of D26 do: `authority` sees everything
+`trade` sees. Annex XIII does not. Notified bodies, market surveillance authorities and the
+Commission see points 2 and 3 (Art. 77(2)(b)) besides the public point 1, while one battery's own
+data under point 4 is "accessible only to persons with a legitimate interest". A bundle carries the
+openings its audience is owed, so the mechanism holds; a battery's tier tags are its own, not the
+vehicle's three.
+
+**Where it stands.** Nothing battery-specific is built, and the website's battery page
+(passport.vin/batteries/) says so. Four questions stay open before the first battery passport: [Q10 to Q13](#open). The deadline was read
+in the consolidated text of 13 August 2026 on EUR-Lex on 20 December 2026; no amendment to
+Article 77(1) was in force then.
+
 ## Reversed
 
 Recorded so they are not accidentally reinstated.
@@ -1202,6 +1245,10 @@ to be cached before a 45 MB key is offered.
 | Q7 | **Answered 2026-11-29 by [D31](#settled).** Mainnet DUST source: ODATANO's NIGHTGATE grant on mainnet pays every fee, as on Preview and preprod ([D37](#settled)) | Nothing now | Us, with ODATANO |
 | Q8 | Who holds the three mainnet committee keys of [D28](#settled), on which devices, and with what recovery path. Since the deploy ([D31](#settled)) one person holds all three, each on its own store; the second and third move to separate holders next | Spreading the committee | Us |
 | Q9 | How a removed or ceased registrar's vehicles pass to a successor ([D32](#settled)): approved by the registrars, by the vehicle's keeper, or both; 2026/1738 Art. 13(6)(b)(iii) leaves it to an implementing act not yet adopted. The mechanism exists: a majority of the registrars approves the hand-over ([D38](#settled) 3); who must agree is the open part | A registrar leaving with vehicles registered | Us, with counsel |
+| Q10 | Does a battery passport live in the deployed contract or in a deployment of its own? It is keyed by the battery's unique identifier, not a VIN, and its fields are those of Annex XIII ([D39](#settled)) | Building battery passports | Us |
+| Q11 | Which issuing agency's code the unique identifier carries. Art. 77(3) requires ISO/IEC 15459-1 to -6: the maker's own, or one VINPassport holds | The first battery passport | Us, with each maker |
+| Q12 | What Art. 77(8) asks of a public ledger: a passport "shall cease to exist after the battery has been recycled", while commitments already anchored stay on chain. The openings are off chain and can be deleted; whether that is enough is the question. Art. 78(e) also keeps a passport available after its operator ceases, as [Q9](#open) asks for vehicles | The end-of-life step | Us, with counsel |
+| Q13 | Who has a legitimate interest, and to what extent they may download, share and re-use: the implementing act of Art. 77(9), due by 18 August 2026. Secondary reports on 20 December 2026 describe it as a draft, not yet confirmed in the Official Journal ([eudigitalproductpassport.org](https://eudigitalproductpassport.org/updates/battery-passport-access-rights-implementing-act-delay), [productpasses.com](https://productpasses.com/blog/battery-passport-access-rights-2026)). Also unread: the interface of the registry the identifier is uploaded to (Art. 77(10)) | The battery tier tags | The Commission; we follow it |
 
 ### Resolved
 
@@ -1210,14 +1257,14 @@ Worth recording how late this is, because the delay cost something. Wave 1 was s
 9 September and closed on the 16th while Q3 still sat in the Open table. Nothing was blocked by
 that in practice (the work happened anyway), but two things followed from it. [ROADMAP.md](ROADMAP.md)
 opened by saying dates attach once Q3 is settled, so it never took dates. And with no wave
-boundaries in the plan, nothing was ever sequenced against the [judging rubric](ROADMAP.md#wave-plan),
+boundaries in the plan, nothing was ever sequenced against the judging rubric,
 which weights Engineering and QA at 55% combined. The final eight days of Wave 1 went to
 regulation citations, deck corrections and a README: real work, but almost all of it inside the
 10% Communication band, during the only week left to move the 55%.
 
 The answer now: enter every wave. Each is judged fresh on progress made inside its own window, so
 a weak wave is not a handicap and a strong one is not credit carried forward. Wave 2 runs
-27 September to 17 October; Wave 3 closes 30 November 2026, 15:00 UTC, judged to 15 December (the organiser moved it after this was first written). See [the wave plan](ROADMAP.md#wave-plan).
+27 September to 17 October; Wave 3 closes 30 November 2026, 15:00 UTC, judged to 15 December (the organiser moved it after this was first written). The wave plan left this repository after judging closed on 15 December 2026.
 
 **Q1: "Will ODATANO consider Merkle depth 5 (32 slots)?" YES, shipped 2026-08-22.**
 NIGHTGATE 0.19.0 introduced `attestation-vault-32`, and `@odatano/dpp-sdk@0.2.0` exposes

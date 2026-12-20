@@ -79,8 +79,10 @@ passport below, and note the verb is **interoperate**, not absorb.
 
 VINPassport reads that as a **reference**, not a copy: slot 29 `batteryPassportId` points at an EV's
 battery passport, and the battery's own claims stay in that passport where they are authoritative.
-Restating them here would create two records that can disagree. Whether the panel should also mirror
-`batteryStateOfHealthPct` is an open question: see [FIELDS.md](FIELDS.md).
+Restating them here would create two records that can disagree, so slot 17
+`batteryStateOfHealthPct` stays in the reserve ([FIELDS.md](FIELDS.md)). That holds now that
+VINPassport issues battery passports too ([D39](DECISIONS.md#settled)): the battery's passport is
+a record of its own, and the car's passport links to it.
 
 ---
 
@@ -287,10 +289,29 @@ Scope is the battery, **not** the vehicle: EV batteries (any capacity), LMT batt
 capacity), and industrial batteries above 2 kWh. An OEM is caught because it places a battery on the
 market inside a vehicle, but this regulation gives the *vehicle* no passport.
 
-This matters for VINPassport in two ways. It is the interoperability target named by 2026/1738. And
-it is already implemented on the same stack we are building on: [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS)
-is a battery passport on NIGHTGATE, which makes a composition demo a realistic Phase 3 goal rather
-than an aspiration.
+This matters for VINPassport in three ways. It is the interoperability target named by 2026/1738.
+It is already implemented on the same stack we are building on: [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS)
+is a battery passport on NIGHTGATE. And since [D39](DECISIONS.md#settled) VINPassport issues
+battery passports itself, for the economic operator that places the battery on the market, as an
+operator it authorises in writing (Art. 77(4)).
+
+| Reg (EU) 2023/1542 | What it says | What it means for us |
+|---|---|---|
+| **Art. 77(2)**, Annex XIII | Four sets of information: the model's public facts (point 1); composition, dismantling and safety for persons with a legitimate interest and the Commission (point 2); test results for notified bodies, market surveillance authorities and the Commission (point 3); one battery's performance, state of health, status, charge cycles and negative events, *"accessible only to persons with a legitimate interest"* (point 4) | One record, each audience handed the openings it is owed ([D26](DECISIONS.md#settled)). Unlike the vehicle tiers these do not nest: authorities do not see point 4 |
+| **Art. 77(3)** | A QR code links to a unique identifier the economic operator attributes, under ISO/IEC 15459-1 to -6 | Which issuing agency's code we use is open ([Q11](DECISIONS.md#open)) |
+| **Art. 77(4)** | The operator keeps the information accurate, complete and up to date, and *"may give written authorisation to any other operator to act on its behalf"* | The basis on which we issue |
+| **Art. 77(5)** | Open standards, an interoperable format, *"without vendor lock-in"*, machine-readable, structured and searchable | Apache-2.0 throughout |
+| **Art. 77(7)** | A battery prepared for re-use or repurposing, repurposed or remanufactured gets a new passport *"linked to the battery passport or passports of the original battery or batteries"*; responsibility passes to whoever places it on the market again | A link to the first passport, never a copy |
+| **Art. 77(8)** | *"A battery passport shall cease to exist after the battery has been recycled"* | What this asks of commitments on a public ledger is open ([Q12](DECISIONS.md#open)) |
+| **Art. 77(9)** | An implementing act names the persons with a legitimate interest, due by 18 August 2026 | Reported as a draft on 20 December 2026, not confirmed in the Official Journal ([Q13](DECISIONS.md#open)) |
+| **Art. 78(b), (c), (d)** | Access free of charge; data stored by the operator or one it authorises, who may not sell, re-use or process it beyond the service | Reading costs nothing; we hold a maker's battery data only to run its passports |
+| **Art. 78(e)** | The passport stays available after the operator ceases | The anchors stay on Midnight; who serves the openings then is part of [Q12](DECISIONS.md#open) |
+| **Art. 78(f), (g)** | Rights to introduce, modify or update information restricted; data authentication, reliability and integrity ensured | Writers admitted per record ([D25](DECISIONS.md#settled)), every change anchored |
+| **Art. 14(2)** | Read-only access to the state-of-health data in the battery management system for whoever legally purchased an LMT or electric vehicle battery, including to evaluate residual value | The holder can show a buyer a bound, never the value |
+
+Read in the consolidated text of 13 August 2026 on EUR-Lex on 20 December 2026. Of Articles 77
+and 78, only Art. 77(10) changed since the original: Reg (EU) 2024/1781 added it, and the operator
+uploads the unique identifier to the registry of Art. 13(1) of that regulation.
 
 ---
 
@@ -313,7 +334,7 @@ carve-out. Recreational craft are not among the vehicles it names; see
 [Other vehicle classes](#other-vehicle-classes-read-31-october-2026).
 
 **Do not cite ESPR as the basis for a vehicle passport.** It is a factual error, and an easy one for
-a regulator, investor or hackathon judge to catch. Regulation 2026/1738 is the correct and only
+a regulator or an investor to catch. Regulation 2026/1738 is the correct and only
 citation for a vehicle-level passport obligation. This is recorded as a standing warning in
 [DECISIONS.md D3](DECISIONS.md#settled).
 
@@ -358,9 +379,10 @@ so a passport for them is sold on what it does at resale, not on a duty.
 | | 2013/53/EU **Annex I, Part A, point 2.1** | Each watercraft carries an identification number: manufacturer's country and code, serial number, month and year of production, model year |
 | | Reg (EU) 2024/1781 **Art. 1(2)(h)** | ESPR's vehicle carve-out names vehicles under 167/2013, 168/2013 and 2018/858 only; recreational craft are not among them |
 
-Two consequences for the product. The battery passport's access split (2023/1542 Art. 77(2)) is the
-same three-way split as our tiers ([D26](DECISIONS.md#settled)), so an e-bike passport can point at
-a battery passport rather than repeat it, as the car panel's `batteryPassportId` does. And "no EU
+Two consequences for the product. The battery passport's access split (2023/1542 Art. 77(2)) has
+three audiences, as our tiers do ([D26](DECISIONS.md#settled)), though its levels do not nest, so an
+e-bike passport can point at a battery passport rather than repeat it, as the car panel's
+`batteryPassportId` does. And "no EU
 law we have read requires a passport" for a boat is a statement about these texts, not a search of
 all Union law: an ecodesign delegated act could reach recreational craft, and none was looked for.
 
@@ -401,7 +423,7 @@ the classes above, a passport for them is sold on what it does at resale, not on
 | Implementing Reg (EU) 2015/504 **Annex IV, point 3** | A tractor's VIN complies with ISO 10261:2002 or ISO 3779:2009 |
 | Reg (EU) 2023/1230 **Art. 10(5)** | Machinery bears *"any batch or serial number or other element allowing identification"*; the regulation applies from 20 January 2027 (Art. 54). The 17-character product identification number of ISO 10261 is industry practice for earth-moving machines, not a legal duty |
 | ESPR working plan, COM(2025) 187 | The 2025 to 2030 plan lists steel, aluminium, textiles, furniture, tyres and other products; no machinery and no tractors |
-| Reg (EU) 2023/1542 **Art. 77(1)** | Industrial batteries over 2 kWh, like LMT and electric vehicle batteries, carry a battery passport from 18 February 2027. Our passport links to it, never copies it |
+| Reg (EU) 2023/1542 **Art. 77(1)** | Industrial batteries over 2 kWh, like LMT and electric vehicle batteries, carry a battery passport from 18 February 2027. The machine's passport links to it, never copies it, and VINPassport can issue that battery passport too ([D39](DECISIONS.md#settled)) |
 | Lifting Operations and Lifting Equipment Regulations 1998 (Great Britain) **reg. 2(1)** | *"'lifting equipment' means work equipment for lifting or lowering loads"*, and *"'load' includes a person"*: telehandlers, cranes, work platforms and forklifts all qualify (read 19 December) |
 | LOLER **reg. 9(3)(a)** | Lifting equipment exposed to deterioration is thoroughly examined at least every 6 months if it lifts people, at least every 12 months otherwise, or under an examination scheme (current text read 19 December; later amendments touch other paragraphs) |
 | LOLER **reg. 9(4)** | No lifting equipment leaves an employer's undertaking, or is used after coming from another's, *"unless it is accompanied by physical evidence that the last thorough examination required to be carried out under this regulation has been carried out"* |

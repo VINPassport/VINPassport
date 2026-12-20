@@ -12,7 +12,13 @@
  *          link, Tab and Shift+Tab stay inside the menu and its button while it
  *          is open, Escape closes it and returns focus to the button, and
  *          growing past the breakpoint closes it (spec section 5).
- *   band   Euro 7 applies to new types from 29 November 2026. From that moment
+ *   group  from 1,200 px some pages sit behind one button on the bar (Passports:
+ *          Batteries, Lifestyle, Industrial). It is a disclosure, not an ARIA
+ *          menu: the button reports aria-expanded, Tab moves from it into the
+ *          links, and Escape, a click outside or focus leaving the group closes
+ *          it. Without this module it never opens, and the same pages are in the
+ *          footer.
+ *   band  Euro 7 applies to new types from 29 November 2026. From that moment
  *          the band shows its second text instead of announcing a date that
  *          has passed (Reg (EU) 2024/1257, Art. 21).
  *   lines  a paragraph never ends on one short word alone on its line. vp.css asks
@@ -150,9 +156,31 @@ function wireMenu(header) {
     matchMedia(BREAKPOINT).addEventListener('change', (e) => { if (e.matches && isOpen()) set(false); });
 }
 
+function wireGroups(header) {
+    for (const group of header.querySelectorAll('.vp-drop')) {
+        const button = group.querySelector('.vp-drop__btn');
+        if (!button || !group.querySelector('.vp-drop__panel')) continue;
+        const isOpen = () => group.classList.contains('is-open');
+        const set = (open, { returnFocus = false } = {}) => {
+            group.classList.toggle('is-open', open);
+            button.setAttribute('aria-expanded', String(open));
+            if (!open && returnFocus) button.focus();
+        };
+        button.addEventListener('click', () => set(!isOpen()));
+        group.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isOpen()) { e.preventDefault(); set(false, { returnFocus: true }); }
+        });
+        // Keyboard focus moving out of the group closes it. A pointer elsewhere is the click
+        // handler's: focus going to nothing (relatedTarget null) is a click, not a Tab.
+        group.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !group.contains(e.relatedTarget)) set(false); });
+        document.addEventListener('click', (e) => { if (isOpen() && !group.contains(e.target)) set(false); });
+        matchMedia(BREAKPOINT).addEventListener('change', (e) => { if (!e.matches && isOpen()) set(false); });
+    }
+}
+
 if (typeof document !== 'undefined') {
     const header = document.querySelector('.vp-header');
-    if (header) wireMenu(header);
+    if (header) { wireMenu(header); wireGroups(header); }
     // The band and any sentence written in two tenses (a .vp-when-before and a .vp-when-after
     // inside an element carrying data-switch-at) show the second from the switch time. Without
     // the script the first shows, which is right until then.

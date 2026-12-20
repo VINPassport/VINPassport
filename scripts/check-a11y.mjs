@@ -100,6 +100,13 @@ const press = async (key, code) => {
     await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, code: key, windowsVirtualKeyCode: code });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: code });
 };
+// Enter as a keyboard sends it: a key-down that carries text, so a keypress follows. A raw
+// key-down is enough for a link, which Chromium follows on key-down, but a button only acts
+// on the keypress, so without the text a working button looks dead.
+const pressEnter = async () => {
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+};
 await send('Page.enable'); await send('Runtime.enable');
 await send('Network.setCacheDisabled', { cacheDisabled: true });
 await send('Emulation.setFocusEmulationEnabled', { enabled: true });
@@ -202,7 +209,39 @@ for (const page of CHECKED) {
         await press('Tab', 9); await sleep(250); await press('Enter', 13); await sleep(500); await press('Tab', 9); await sleep(250);
         if (!(await ev('!!document.activeElement.closest("main")'))) fail(f, `at ${w} px the skip link does not lead into main`);
     }
-    await width(1440);
+    // The bar's group menu (Passports): its links are hidden until it opens, so the walk above
+    // never meets them and would pass without checking them. Open it from the keyboard, Tab
+    // through every link, leave it by Tab (it closes), then open it again and close it with Escape.
+    await width(1440); await open(f);
+    const GROUP = `(() => { const b = document.querySelector('.vp-drop__btn'); if (!b) return null;
+      const p = document.getElementById(b.getAttribute('aria-controls')); const r = p.getBoundingClientRect();
+      return { expanded: b.getAttribute('aria-expanded'), shown: getComputedStyle(p).display !== 'none' && r.height > 0,
+        links: p.querySelectorAll('a[href]').length, inView: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
+        short: [...p.querySelectorAll('a[href]')].filter((a) => a.getBoundingClientRect().height < 44).map((a) => a.textContent.trim().slice(0, 20)),
+        onButton: document.activeElement === b, inPanel: !!document.activeElement?.closest('.vp-drop__panel') }; })()`;
+    if (await ev(`(() => { const b = document.querySelector('.vp-drop__btn'); if (b) b.focus(); return !!b; })()`)) {
+        await pressEnter(); await sleep(250);
+        const g = await ev(GROUP);
+        if (g.expanded !== 'true' || !g.shown) fail(f, `Enter on the Passports button does not open its menu at 1440 px (aria-expanded ${g.expanded})`);
+        else {
+            if (!g.inView) fail(f, 'the Passports menu opens partly off screen at 1440 px');
+            if (g.short.length) fail(f, `Passports menu rows under 44 px: ${g.short.join(', ')}`);
+            for (let i = 0; i < g.links; i++) {
+                await press('Tab', 9); await sleep(40);
+                const st = await ev(FOCUSED);
+                if (!(await ev(GROUP)).inPanel) { fail(f, `Tab from the Passports button reaches ${i} of its ${g.links} links`); break; }
+                if (!st.ring) fail(f, `no visible focus in the Passports menu on ${st.name}`);
+                if (st.under) fail(f, `focus hidden in the Passports menu on ${st.name}`);
+            }
+            await press('Tab', 9); await sleep(150);
+            if ((await ev(GROUP)).expanded !== 'false') fail(f, 'the Passports menu stays open after Tab leaves it');
+            await ev(`document.querySelector('.vp-drop__btn').focus()`);
+            await pressEnter(); await sleep(200); await press('Tab', 9); await sleep(40); await press('Escape', 27); await sleep(150);
+            const e = await ev(GROUP);
+            if (e.expanded !== 'false' || e.shown) fail(f, 'Escape does not close the Passports menu');
+            if (!e.onButton) fail(f, 'Escape in the Passports menu does not return focus to its button');
+        }
+    } else fail(f, 'no Passports button on the bar at 1440 px');
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await open(f, 600);
     const moving = await ev('[...new Set(document.getAnimations().filter((a) => a.playState === "running").map((a) => a.animationName || "animation"))]');
@@ -218,5 +257,5 @@ if (fails.length) {
     for (const x of fails) console.error(`  ${x}`);
     finish(1);
 }
-console.log(`\ncheck:a11y: ${CHECKED.length} page(s); no sideways scroll from 320 to 1920 px; the header bar one row, and stuck to the top from 1200 px; every control reached by Tab with a visible ring; skip links work; no target under 24 px; nothing moves with reduced motion`);
+console.log(`\ncheck:a11y: ${CHECKED.length} page(s); no sideways scroll from 320 to 1920 px; the header bar one row, and stuck to the top from 1200 px; every control reached by Tab with a visible ring, the Passports menu included; skip links work; no target under 24 px; nothing moves with reduced motion`);
 finish(0);

@@ -48,6 +48,7 @@ export const PAGES = [
     { file: 'how-it-works/index.html', depth: 1, current: 'how', design: 'vp' },
     { file: 'lifestyle/index.html', depth: 1, current: 'lifestyle', design: 'vp' },
     { file: 'industrial/index.html', depth: 1, current: 'industrial', design: 'vp' },
+    { file: 'batteries/index.html', depth: 1, current: 'batteries', design: 'vp' },
     { file: 'developers/index.html', depth: 1, current: 'developers', design: 'vp' },
     { file: 'about/index.html', depth: 1, current: 'about', design: 'vp' },
     { file: 'scan/index.html', depth: 1, current: 'scan', design: 'vp' },
@@ -70,15 +71,24 @@ export const MOVED = [
 
 // ---- The redesign's header and footer (design handoff, Header.dc.html and Footer.dc.html) ----
 
-/** Header items, in order. `key` is what a page names as `current`. */
+/**
+ * Header items, in order. `key` is what a page names as `current`. Items that share a `group` sit
+ * together in one menu on the desktop bar (a button that shows and hides them, so seven pages fit a
+ * bar with room for one more: measured 20 Dec 2026, six links left 17 px spare at 1,200 px), and in
+ * the phone menu they are listed like any other item. `hint` is the line under each in that menu.
+ */
 export const VP_ITEMS = [
     { key: 'how', label: 'How it works', href: 'how-it-works/' },
     { key: 'compliance', label: 'Compliance', href: 'compliance/' },
     { key: 'manufacturers', label: 'Manufacturers', href: 'manufacturers/' },
-    { key: 'lifestyle', label: 'Lifestyle', href: 'lifestyle/' },
-    { key: 'industrial', label: 'Industrial', href: 'industrial/' },
+    { key: 'batteries', label: 'Batteries', href: 'batteries/', group: 'passports', hint: 'EV, e-bike and industrial batteries' },
+    { key: 'lifestyle', label: 'Lifestyle', href: 'lifestyle/', group: 'passports', hint: 'Boats, quads and motorhomes' },
+    { key: 'industrial', label: 'Industrial', href: 'industrial/', group: 'passports', hint: 'Tractors, diggers and forklifts' },
     { key: 'developers', label: 'Developers', href: 'developers/' }
 ];
+
+/** The name of each group's menu button. */
+export const VP_GROUPS = { passports: 'Passports' };
 
 /**
  * The notice band's two tenses. Euro 7 applies to new M1 and N1 types from 29 November 2026
@@ -94,6 +104,8 @@ const QR_ICON = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 24
     + 'stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect>'
     + '<rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>'
     + '<path d="M14 14h3v3M21 14v7h-7"></path></svg>';
+const CHEVRON = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" '
+    + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"></path></svg>';
 const NEW_TAB = '<span class="vp-sr"> (opens in a new tab)</span>';
 const GITHUB = 'https://github.com/VINPassport/VINPassport';
 
@@ -108,7 +120,19 @@ const logo = (page) => `<a class="vp-logo" href="${homeOf(page)}" aria-label="VI
 export function headerMarkup(page) {
     const r = rootOf(page);
     const here = (key) => (page.current === key ? ' aria-current="page"' : '');
-    const desk = VP_ITEMS.map((i) => `<a href="${r}${i.href}"${here(i.key)}>${i.label}</a>`).join('');
+    // A group becomes one menu where its first item stands: a disclosure button (aria-expanded,
+    // aria-controls) and the links it shows, not an ARIA menu, so Tab and Enter work as on any link.
+    const desk = VP_ITEMS.map((i, n) => {
+        if (!i.group) return `<a href="${r}${i.href}"${here(i.key)}>${i.label}</a>`;
+        if (VP_ITEMS[n - 1]?.group === i.group) return '';
+        const members = VP_ITEMS.filter((x) => x.group === i.group);
+        const inside = members.some((x) => x.key === page.current);
+        return `<div class="vp-drop${inside ? ' is-current' : ''}">`
+            + `<button class="vp-drop__btn" type="button" aria-expanded="false" aria-controls="vp-drop-${i.group}">${VP_GROUPS[i.group]}${CHEVRON}</button>`
+            + `<div class="vp-drop__panel" id="vp-drop-${i.group}">`
+            + members.map((x) => `<a href="${r}${x.href}"${here(x.key)}>${x.label}<span class="vp-drop__hint">${x.hint}</span></a>`).join('')
+            + '</div></div>';
+    }).join('');
     const phone = [
         `<a href="${homeOf(page)}"${page.current === 'home' ? ' aria-current="page"' : ''}>Home</a>`,
         ...VP_ITEMS.map((i) => `<a href="${r}${i.href}"${here(i.key)}>${i.label}</a>`),
@@ -143,7 +167,7 @@ export function headerMarkup(page) {
 
 /** Footer columns. Anchors name the section on each page; until a page exists they land on its top. */
 const FOOTER = [
-    ['Product', [['How it works', 'how-it-works/'], ['Who sees what', 'how-it-works/#who-sees-what'], ['Trust and limits', 'how-it-works/#trust'], ['Scan a vehicle', 'scan/'], ['Boats, quads and motorhomes', 'lifestyle/'], ['Tractors, diggers and forklifts', 'industrial/']]],
+    ['Product', [['How it works', 'how-it-works/'], ['Who sees what', 'how-it-works/#who-sees-what'], ['Trust and limits', 'how-it-works/#trust'], ['Scan a vehicle', 'scan/'], ['EV, e-bike and industrial batteries', 'batteries/'], ['Boats, quads and motorhomes', 'lifestyle/'], ['Tractors, diggers and forklifts', 'industrial/']]],
     ['Compliance', [['Euro 7 passport', 'compliance/#euro-7'], ['Circularity 2032', 'compliance/#circularity'], ['Standards', 'compliance/#standards']]],
     ['Manufacturers', [['Pilot programme', 'manufacturers/#pilot'], ['Security and data', 'manufacturers/#security'], ['Your brand on the verdict', 'manufacturers/#your-brand']]],
     ['Developers', [['Contract and docs', 'developers/'], ['GitHub', GITHUB], ['Try it live', 'developers/#try'], ['About and contact', 'about/']]]

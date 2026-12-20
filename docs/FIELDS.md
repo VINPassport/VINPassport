@@ -99,12 +99,15 @@ Six reserved slots is roughly 19% headroom, split by type so either kind of fiel
 without reordering. Anything beyond that needs a genuine re-anchor round, which the SDK's own
 guidance says to do **in one batch, never field by field**.
 
-## Where our passport ends: SETTLED (2026-08-27)
+## Where our passport ends: SETTLED (2026-08-27), AMENDED 2026-12-20
 
-VINPassport covers the **vehicle's** record. An EV's battery is a separate regime with its own
-passport, mandatory from February 2027 under
-[Reg (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), and
-[NIGHTPASS](https://github.com/ODATANO/NIGHTPASS) covers that ground.
+This panel is the **vehicle's** record. An EV's battery is a separate regime with its own
+passport, mandatory from 18 February 2027 under
+[Reg (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj) Art. 77(1). When this was
+settled, [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS) covered that ground alone. Since
+[D39](DECISIONS.md#settled) VINPassport issues battery passports too, as a record of their own and
+not as fields of this panel. Everything below still holds: the vehicle's passport links to the
+battery's and never copies it, whoever issues the battery's.
 
 **Slot 29 `batteryPassportId` is clearly ours to hold**: it is the reference out, populated only
 when the vehicle is electric. That reference *is* the regulation's interoperability clause made
