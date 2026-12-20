@@ -135,6 +135,9 @@ a:hover{color:var(--passport-blue-deep)}
 .h2{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.14;letter-spacing:-.015em}
 .h3{margin:0;font-size:20px;line-height:28px;font-weight:600}
 .lead{margin:0;font-size:18px;line-height:28px;color:var(--ink-muted);max-width:660px}
+/* On a 320 px phone the hero's heading, top space and lead step down a size, so the hero's buttons
+   reach the first screen. The h1 stays larger than every h2 (30 px at this width). */
+@media (max-width:359px){.h1{font-size:32px}.hero .sec{padding-top:40px}.hero .lead{font-size:17px;line-height:26px}}
 .copy{margin:0;color:var(--ink-muted)}
 .small{margin:0;font-size:14px;line-height:22px;color:var(--ink-muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
@@ -324,6 +327,7 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
 .scan-frame i:nth-of-type(4){right:calc(50% - 85px);bottom:25px;border-left:0;border-top:0;border-bottom-right-radius:10px}
 .scan-demo__ids{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:4px 0 8px}
 .scan-demo__ids dd{margin:0;overflow-wrap:anywhere}
+.scan-demo .link{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:899px){.scan-qr,.scan-qr__note{display:none}.scan-frame{display:block}}
 /* The camera scan (scan/camera.mjs). The button shows where the camera view does, on a phone or any
    touch screen, and only once the browser offers a camera; while it runs, the frame holds the live
@@ -346,9 +350,9 @@ textarea.input{padding:10px 12px;min-height:110px;resize:vertical}
    not jump when the verdict lands
    (it moved 0.7 of the screen before, a layout shift score of 0.71). */
 main[data-verdict] [data-v-body]{min-height:100vh}
-/* Source links: 6 px of padding above and below, taken back by margin, so each is a 32 px target and
-   nothing moves; the 12 px list gap keeps neighbouring targets apart. */
-.src-links a{display:inline-block;padding:6px 0;margin:-6px 0}
+/* Source links: each is at least a 44 px target. The list has no gap, so neighbouring targets touch
+   without overlapping, and 4 px of padding keeps a link that wraps to two lines off its neighbours. */
+.src-links a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px}
 .v-head{padding-top:40px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
 .v-crumb{color:var(--ink-muted)}
 .v-title{font-size:clamp(32px,4vw,44px)}
@@ -484,8 +488,10 @@ a.vp-verdict:hover .vp-verdict__state{text-decoration:underline}
 .ev-step--running .ev-step__label{font-weight:600}
 .ev-step__detail{margin-top:3px;font-family:var(--font-mono);font-size:12px;line-height:18px;color:var(--ink-muted);overflow-wrap:anywhere}
 .ev-step__detail a,.ev-tx a{color:var(--passport-blue)}
-/* A step's explorer link is a tap target on its own line at phone width: 18 px of text plus 3 px above and below reaches 24 px (WCAG 2.5.8). */
-.ev-step__detail a{display:inline-block;padding-block:3px}
+/* A step's explorer link is a tap target on its own line at phone width: 18 px of text plus 13 px above
+   and below reaches 44 px. The margin takes 10 px of each back, so the step keeps its height, and the
+   lines the larger target reaches into hold no other link. */
+.ev-step__detail a{display:inline-block;padding-block:13px;margin-block:-10px}
 .ev-tx{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 18px;border-top:1px solid var(--rule);font-size:14px;line-height:21px}
 .ev-tx__label{flex:1 1 200px;min-width:0}
 .ev-tx__hash,.ev-tx__block{flex:none;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)}

@@ -64,7 +64,7 @@
     <div class="stack" style="flex: 1 1 480px; gap: 22px;">
       <span class="vp-pill">Working machinery · Alongside cars and vans</span>
       <h1 id="in-h1" class="h1">Tractors, diggers and forklifts deserve a passport too.</h1>
-      <p class="lead">Working machines change hands between farms, contractors, hire fleets and auctions, often with a folder of service sheets and an hour meter nobody can vouch for. A passport started by the maker gives every buyer the same quick, honest check, and every seller a way to prove what they say.</p>
+      <p class="lead">Machines change hands between farms, contractors and auctions, often with an hour meter nobody can vouch for. A passport from the maker gives buyers an honest check and sellers a way to prove it.</p>
       <div class="btns"><a class="vp-btn vp-btn--primary" href="#interest">Get started</a><a class="vp-btn vp-btn--secondary" href="../v/">See how a check works</a></div>
       <p class="small">Machinery launches with cars and vans: the same passport and the same rules, covering different machines.</p>
     </div>
@@ -183,8 +183,8 @@
       </ul>
     </div>
     <div class="card" style="flex: 1 1 400px; max-width: 540px; padding: 32px; gap: 16px; box-shadow: var(--shadow-doc);">
-      <form data-mail-form data-contact="info@passport.vin" data-title="VINPassport machinery enquiry" data-subject="VINPassport machinery enquiry" data-subject-field="Name" action="" method="POST" novalidate style="display: flex; flex-direction: column; gap: 16px;">
-        <h3 class="vp-label" style="margin: 0;">Get started</h3>
+      <form data-mail-form aria-labelledby="in-form-title" data-contact="info@passport.vin" data-title="VINPassport machinery enquiry" data-subject="VINPassport machinery enquiry" data-subject-field="Name" action="" method="POST" novalidate style="display: flex; flex-direction: column; gap: 16px;">
+        <p class="vp-label" id="in-form-title" style="margin: 0;">Get started</p>
         <div class="field"><label for="mn">Your name</label><input id="mn" name="Name" class="input" autocomplete="name" required data-error="Enter your name, so we know who to write to."><p class="field__error" id="mn-err" hidden></p></div>
         <div class="field"><label for="me">Email</label><input id="me" name="email" class="input" type="email" autocomplete="email" required data-error="Enter your email, so we can reply." data-error-format="That email address looks incomplete. Check it has an @ and a domain."><p class="field__error" id="me-err" hidden></p></div>
         <div class="field"><label for="mr">I am a</label><select id="mr" name="I am a" class="input"><option>Maker or manufacturer</option><option>Dealer or auction</option><option>Hire or rental fleet</option><option>Workshop or examiner</option><option>Insurer or lender</option><option>Owner or operator</option><option>Something else</option></select><p class="field__error" id="mr-err" hidden></p></div>

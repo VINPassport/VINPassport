@@ -142,8 +142,8 @@
       <p class="small">Terms are agreed on the first call.</p>
     </div>
     <div class="card" style="max-width: 540px; padding: 32px; gap: 16px; box-shadow: var(--shadow-doc);">
-      <form data-mail-form data-contact="info@passport.vin" data-title="VINPassport pilot request" data-subject="VINPassport pilot request" data-subject-field="Company" action="" method="POST" novalidate style="display: flex; flex-direction: column; gap: 16px;">
-        <h3 class="vp-label" style="margin: 0;">Request a pilot call</h3>
+      <form data-mail-form aria-labelledby="mf-form-title" data-contact="info@passport.vin" data-title="VINPassport pilot request" data-subject="VINPassport pilot request" data-subject-field="Company" action="" method="POST" novalidate style="display: flex; flex-direction: column; gap: 16px;">
+        <p class="vp-label" id="mf-form-title" style="margin: 0;">Request a pilot call</p>
         <div class="field"><label for="pc">Company</label><input id="pc" name="Company" class="input" autocomplete="organization" required data-error="Enter your company's name."><p class="field__error" id="pc-err" hidden></p></div>
         <div class="field"><label for="pn">Your name and role</label><input id="pn" name="Name and role" class="input" autocomplete="name" required data-error="Enter your name and role, so we know who to reply to."><p class="field__error" id="pn-err" hidden></p></div>
         <div class="field"><label for="pe">Work email</label><input id="pe" name="email" class="input" type="email" autocomplete="email" required data-error="Enter your work email, so we can reply." data-error-format="That email address looks incomplete. Check it has an @ and a domain."><p class="field__error" id="pe-err" hidden></p></div>

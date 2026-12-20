@@ -307,8 +307,8 @@ ${b ? `<div class="v-oem"><div class="wrap v-oem__bar"><span class="v-oem__name"
       <div class="card v-share">
         <h2 class="h3">Share this verdict</h2>
         <p class="copy">Send a link to a lender, insurer or partner. It always opens the current answers.</p>
-        <label class="vp-sr" for="share-url">Link to this verdict</label>
-        <input id="share-url" class="input v-share__url" readonly value="${esc(share)}">
+        <div class="field"><label for="share-url">Link to this verdict</label>
+          <input id="share-url" class="input v-share__url" readonly value="${esc(share)}"></div>
         <button type="button" class="vp-btn vp-btn--secondary" style="justify-content: center;" data-copy-link>Copy link</button>
         <p class="small" data-copy-status aria-live="polite"></p>
         <details class="v-qr"><summary>Show the QR code</summary><div class="v-qr__body" data-qr></div></details>
