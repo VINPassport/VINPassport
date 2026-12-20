@@ -135,9 +135,10 @@ a:hover{color:var(--passport-blue-deep)}
 .h2{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.14;letter-spacing:-.015em}
 .h3{margin:0;font-size:20px;line-height:28px;font-weight:600}
 .lead{margin:0;font-size:18px;line-height:28px;color:var(--ink-muted);max-width:660px}
-/* On a 320 px phone the hero's heading, top space and lead step down a size, so the hero's buttons
-   reach the first screen. The h1 stays larger than every h2 (30 px at this width). */
-@media (max-width:359px){.h1{font-size:32px}.hero .sec{padding-top:40px}.hero .lead{font-size:17px;line-height:26px}}
+/* On a phone narrower than 380 px (320 px, and 375 px such as the iPhone SE, whose screen is
+   only 667 px tall) the hero's heading, top space and lead step down a size, so the hero's buttons
+   reach the first screen. The h1 stays larger than every h2 (30 px at these widths). */
+@media (max-width:379px){.h1{font-size:32px}.hero .sec{padding-top:40px}.hero .lead{font-size:17px;line-height:26px}}
 .copy{margin:0;color:var(--ink-muted)}
 .small{margin:0;font-size:14px;line-height:22px;color:var(--ink-muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
