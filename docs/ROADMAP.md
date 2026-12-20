@@ -1,142 +1,11 @@
 # Roadmap
 
-Two orderings, both binding.
+The work is ordered in **phases**, by dependency: what has to exist before what. They are the
+product, and they do not care about deadlines. What comes next is first.
 
-**Phases** order the work by dependency: what has to exist before what. They are the product, and
-they do not care about deadlines.
+## Next: pilots on mainnet
 
-**The [wave plan](#wave-plan)** orders the same work by what the Buildathon rubric pays for. Inside
-a wave window it wins, because a phase that is half finished on the deadline scores as half
-finished. Between windows the phases win.
-
-[Q3](DECISIONS.md#resolved) settled 2026-09-18: enter every wave, starting at Wave 1. The
-[Midnight Buildathon](https://midnight.network/hackathon/buildathon) runs three separately judged
-waves. **Wave 1** closed 16 Sep (we submitted on the 9th). **Wave 2** opened 29 Sep and closed
-**19 Oct, 15:00 UTC**; judging ran to 26 Oct. **Wave 3** closes **30 Nov 2026, 15:00 UTC**, and
-judging runs to 15 Dec. Each wave is scored fresh on progress made inside its own window, so a weak
-wave is not a handicap and a strong one is not credit carried forward.
-
-Dates here are the organiser's, read from the AKINDO API
-(`api.akindo.io/public/wave-hacks/jaMZjqPOBsLXvjdG/waves`) on 10 Oct, and again for Wave 3, not
-transcribed from the announcement. An earlier revision of this file said Wave 2 opened on the 27th and closed on the
-17th; both were wrong by two days, in the direction that costs you time.
-
----
-
-## Wave plan
-
-### What the rubric pays for
-
-| Weight | Criterion | What moves it here |
-|---:|---|---|
-| **40%** | Engineering & implementation | Circuits that close a named weakness; a contract deployed to a network a judge can query; private state handled properly |
-| **15%** | Quality assurance & reliability | Tests against compiled circuits, not mocks. Every guard has a test that asserts its refusal. Mutation coverage stated as *N of N* |
-| **15%** | Product & vision | A realistic scope and roadmap, and a privacy claim the contract actually enforces |
-| **15%** | User experience & design | A stranger can reach a verdict from the live site without help |
-| **10%** | Communication | Deck and video that describe the deployed contract, not an earlier plan |
-| **5%** | Business development | Named buyer, named adoption path |
-
-Gate, checked before any of the above is scored: a Compact contract that compiles, the
-`midnightntwrk` GitHub label, a public repo under Apache-2.0, a slide deck, a demo video.
-
-**The rule this plan exists to enforce:** work the 55% first and the 10% last. Wave 1 did the
-reverse in its final week. Readiness is not "is the gate met" (the gate was met in Wave 1), it is
-"where is the next point, and which band is it in."
-
-### Wave 1: submitted, judged to 26 Sep
-
-Shipped: 5 circuits, preprod deploy `72e52488…d553a`, 141 tests, three live surfaces, the
-[D23](DECISIONS.md#settled) limits published before a judge could find them. D23 is the part to
-keep doing: stating your own gaps is what separates the strongest submissions in this field from
-the rest.
-
-What Wave 2 adds is listed below. The reasoning about what Wave 1 left open is tracked locally in
-`SECURITY-NOTES.local.md`, not here. In this repo we state the rule, not the gap it guards.
-[D23](DECISIONS.md#settled) remains the deliberate, curated statement of the contract's limits.
-
-### 18 to 26 Sep: between waves
-
-Wave 2 requires functionality *newly developed or materially extended inside its window*, so
-contract changes wait for the 27th. This week takes the work that is not contract functionality.
-
-- [x] **Toolchain drift closed.** The tree had artifacts built at 0.34.0 / language 0.26.0 /
-      runtime 0.19.0 while the committed set, the deployed contract and the Wave 1 text all say
-      0.31.1 / 0.23.0 / 0.16.0, and ledger 9 output will not deploy to preprod, which runs
-      ledger 8. Restored, recompiled at 0.31.1, and the output is identical to the committed
-      artifacts including all ten `zkir` files. `.gitattributes` now pins the generated output to
-      LF so a Windows checkout and a Linux checkout hold the same bytes
-- [x] **Measure `proveFieldAtMost` / `proveFieldAtLeast`.** DONE 13 Oct: median 29.4s and
-      27.1s in wasm, n=3 each, against the deployed contract. **Re-measured 14 Oct against
-      the contract deployed that day: 27.6s and 27.0s**, within noise, so the writer
-      circuits cost these two nothing. The blocker had been that
-      both assert `fieldCommitment.member(slot)`, so they need a field initialised on
-      chain whose opening is still held; a guided run produced one. These are the times
-      to ISSUE a claim, not to read one
-- [x] **Close the DUST number.** DONE 14 Oct, by a better route than decoding
-      `DustSpendProcessed`: ask the ledger directly with `Transaction.fees(params)` on a
-      proven transaction, which sidesteps the balance-diff problem written up under
-      Phase 0 below. The finding that matters is that a fee is cost times PRICE, and
-      preprod cannot supply the price: its fee market has decayed to the floor, so every
-      transaction there costs 1 SPECK. Figures are therefore quoted at the protocol
-      reference price, and one block of mainnet parameters closes the rest
-- [x] **Build the mutation harness.** DONE: `scripts/mutate-guards.mjs` reverts each guard
-      in turn and records which tests die. 37 of 37 are load-bearing, and the kill table
-      is published in the README, so Wave 2 reports *N of N* rather than a worked example
-      on two
-
-### Wave 2: 29 Sep to 19 Oct
-
-Engineering first, communication last.
-
-| Days | Band | Work |
-|---|---|---|
-| 27 Sep to 8 Oct | **Eng 40%** | Registrar identity derived in-circuit from a witness secret, never `ownPublicKey()`, with an allowlist pinned at deploy ([D23](DECISIONS.md#settled) item 1, shares its mechanism with Phase 2) · bind field commitments to the content root · widen from 5 wired fields toward 16 · redeploy to preprod, keeping the Wave 1 address quotable so the delta is demonstrable |
-| 6 to 13 Oct | **QA 15%** | Run the mutation harness across every guard and publish the kill table · every new guard gets a test that asserts the circuit refuses, with the refusal checked by message so it cannot pass by accident |
-| 10 to 15 Oct | **UX 15%** | Submission from the page beyond the current 5-runs-a-day path · the what-the-chain-sees panel |
-| 15 to 19 Oct | **Comms 10%, Product 15%, BD 5%** | Deck brought up to the v2 contract: it was rebuilt chip-free on 9 Sep, but still carries Wave 1's counts and promises a live preprod transaction the cancelled host can no longer serve · new video · submission text with an explicit *what changed since Wave 1* section, which is a stated requirement |
-
-**On widening the fields.** "One predicate working beats six wired up" (below) was written when
-nothing worked end to end yet, and it was right then. The path now works, so widening is no longer
-scaffolding. It is the difference between a demo and a lifecycle. The principle still holds for
-anything *new*: do not wire a field whose predicate has never run.
-
-### Wave 3: from 31 Oct
-
-Submission closes **30 Nov 2026, 15:00 UTC**, and judging runs to 15 Dec. The 27 Oct to 16 Nov
-estimate written here earlier was a guess. **The headline is [Phase 1](#phase-1-tiered-disclosure-and-a-real-audience),
-tiered disclosure**, as settled in [D26](DECISIONS.md#settled): the one promise on the home page
-("reveal only what the asker is entitled to see") that Wave 2 openly deferred.
-
-1. Field tiers in the registry, and disclosure bundles that are provably bounded (builder refuses,
-   verifier reports)
-2. A browser check: one vehicle, three audiences, each view checked against the ledger. **Live at
-   [`/disclose/`](https://passport.vin/disclose/) on demo data**, linked from `/verify/`
-3. `grantDisclosure` and `revokeDisclosure` in the contract (**done 31 Oct**, compiled and tested;
-   the guided preprod run grants the dealership the trade view), then one redeploy and a fresh run,
-   so the sample bundles on the site come from real chain data. Redeployed 1 November; the current
-   build, where revoking is also open to any current registrar once the vehicle's registrar was
-   removed ([D38](DECISIONS.md#settled)), is live on mainnet as our contract `4055bcab…` since
-   29 November 2026, after preprod (`ae25d201…`, 27 November)
-
-Also shipped in Wave 3:
-
-- [x] Fees paid by a NIGHTGATE sponsor under our grant, our own wallet as fallback, for calls,
-      deploy steps and committee updates ([D37](DECISIONS.md#settled)). **Live on mainnet**
-- [x] Rights after a registrar leaves, field rules fixed by the vehicle's registrar, passport
-      changes and majority governance ([D38](DECISIONS.md#settled)). **Live on mainnet**
-- [x] Our own preprod deployment, 27 November 2026: `ae25d201…`, deployed with our own keys in two
-      steps, handed to our 2-of-3 committee, every fee paid by a NIGHTGATE sponsor. All 20 on-chain
-      verifier keys match this build, and it was exercised with a full guided run
-      ([`deploy/preprod.json`](../deploy/preprod.json))
-- [x] **Mainnet, 29 November 2026** ([D31](DECISIONS.md#settled)): `4055bcab…`, deployed with keys
-      made for mainnet alone and held outside any synced folder, handed to our 2-of-3 committee,
-      exercised with a full guided run on a demo vehicle and read back 13 of 13, every fee paid by
-      ODATANO's NIGHTGATE sponsor. The procedure was rehearsed on preprod the day before from a clean
-      clone with throwaway keys ([`deploy/mainnet.json`](../deploy/mainnet.json))
-
-### After judging (from 15 Dec 2026): pilots, on mainnet
-
-From then on new builds are tried on preprod first and then go to mainnet; Preview is retired once
+Since 15 December 2026 new builds are tried on preprod first and then go to mainnet; Preview is retired once
 the next build is live on preprod.
 
 - [ ] The next build carries contract changes agreed with ODATANO: refuse a root a vehicle has used
@@ -150,11 +19,6 @@ the next build is live on preprod.
 - [ ] The committee's second and third keys move to separate holders ([Q8](DECISIONS.md#open))
 - [ ] An owner identity with consent, and a public directory naming who stands behind each
       registrar and writer identity
-
-### Standing check
-
-Every Friday, score the current state against the six weights above and name where the next point
-is. That scorecard replaces "are we good to submit?" as the pre-deadline check.
 
 ---
 
@@ -269,7 +133,7 @@ one, and the difference is visible to a verifier.
 > design against ledger 9. On-device chip proving is out of scope with no timeline, so those items
 > are removed rather than deferred. What remains is the half that was never about hardware.
 
-- [x] Writer identity in-circuit: DONE in Wave 2. `registrarIdOf(registrarSecret())` derives
+- [x] Writer identity in-circuit: DONE 10 Oct 2026. `registrarIdOf(registrarSecret())` derives
       the identity from a witness secret and compares it against `allowedRegistrars`,
       set at deployment and changed since only by a majority of the current registrars
       ([D32](DECISIONS.md#settled), [D38](DECISIONS.md#settled)). Never `ownPublicKey()`, which a caller controls. Closes
@@ -304,4 +168,4 @@ anchoring, proving, submission and verification. Breadth without that is scaffol
 **Do not claim fraud prevention.** Not in Phase 0, not in Phase 1, and not as something a later
 phase delivers: no phase on this roadmap prevents fraud. What they do is make it *attributable* and
 make rollbacks *detectable*. That is a real and defensible claim. Prevention is not, and overclaiming
-to a judge or a partner is how credibility is lost.
+to a buyer or a partner is how credibility is lost.

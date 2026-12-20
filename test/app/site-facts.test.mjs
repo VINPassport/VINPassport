@@ -61,8 +61,8 @@ const visible = (raw) => {
     return `${raw.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')} . ${said}`;
 };
 
-/** Every page the site serves and scripts as written, plus the deck in deck/, which judges were
- *  given and which states the same figures (off the website since 20 Dec 2026). */
+/** Every page the site serves and scripts as written, plus the deck in deck/, which
+ *  states the same figures (off the website since 20 Dec 2026). */
 const texts = (() => {
     const out = [];
     (function walk(d) {

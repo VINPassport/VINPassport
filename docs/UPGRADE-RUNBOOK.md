@@ -8,7 +8,7 @@ with our own keys ([`deploy/preprod.json`](../deploy/preprod.json)), and on 29 N
 the same way, with keys made for mainnet alone ([`deploy/mainnet.json`](../deploy/mainnet.json), [D31](DECISIONS.md#settled)).
 
 Every step that writes to a chain needs the owner's approval, each time. Preview first, always,
-while Preview runs. After judging (15 December 2026) Preview is retired and this runbook targets
+while Preview runs. From 15 December 2026 Preview is retired and this runbook targets
 preprod, then mainnet: read `--network preprod`, and once a change has passed there
 `--network mainnet`, wherever a command below says `preview`.
 

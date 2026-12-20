@@ -5,7 +5,7 @@
  *   npm run build:engine -- --check   rebuild to a temp dir and compare
  *
  * WHY THE OUTPUT IS COMMITTED. The rest of site/ is plain ES modules served
- * exactly as they are written, so a judge clones and serves the directory
+ * exactly as they are written, so anyone clones and serves the directory
  * with no toolchain. The engine cannot be: it carries 1.4 MB of runtime wasm
  * that only a bundler can wire up. Committing the built artifact keeps the
  * zero-build promise for the site while letting one page do something a

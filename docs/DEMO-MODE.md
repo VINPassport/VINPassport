@@ -196,8 +196,8 @@ VINPASSPORT_DEMO_CAP=20                        # optional
 node scripts/app-server.mjs
 ```
 
-Without `VINPASSPORT_PREPROD=1` the server is exactly what judges clone and
-run: in-process circuits, in-memory ledger, no wallet, no chain, no secrets.
+Without `VINPASSPORT_PREPROD=1` the server is exactly what a fresh clone
+runs: in-process circuits, in-memory ledger, no wallet, no chain, no secrets.
 
 Three things a deployment needs that a clone does not:
 

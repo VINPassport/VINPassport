@@ -10,7 +10,7 @@
  * that the code is right, and not that a guard is load-bearing. The only way to
  * know a guard is doing work is to remove it and watch something fail. A guard
  * that can be deleted with every test still green is a guard nothing depends
- * on, and that is worth knowing before a reviewer finds it.
+ * on, and that is worth knowing before anyone else finds it.
  *
  * HOW. Each `assert(...)` is located by balancing parentheses from `assert(`
  * to its closing `);`, so a guard spanning several lines is removed whole. The

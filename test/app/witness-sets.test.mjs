@@ -17,7 +17,7 @@
  *   first (witnesses) argument to Contract constructor does not contain a
  *   function-valued field named otherValue
  *
- * It cost a wasted run on a submission deadline. A grep would not have found
+ * It cost a wasted run against a deadline. A grep would not have found
  * it, because nothing was wrong with any single file.
  *
  * The contract source is the authority here, not a list repeated in this file.

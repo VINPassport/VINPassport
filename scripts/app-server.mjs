@@ -29,7 +29,7 @@
  * unless VINPASSPORT_HOST says otherwise, and believes X-Forwarded-For only
  * from a proxy VINPASSPORT_TRUST_PROXY names.
  *
- * Zero dependencies beyond Node itself, by design (D11's spirit): a judge
+ * Zero dependencies beyond Node itself, by design (D11's spirit): anyone
  * clones, installs, and has the full flow running in one command. The ledger
  * lives in memory, seeded with the two demo vehicles; restarting resets it.
  * Values submitted through the console exist only inside this process - the
@@ -65,7 +65,7 @@ const salt = saltStream();
 const demo = await buildDemoVehicles(sim, salt);
 
 // ------------------------------------------------------------ chain demo
-// Off by default: `npm run app` stays the dependency-light judge path. With
+// Off by default: `npm run app` stays the dependency-light path for a fresh clone. With
 // VINPASSPORT_CHAIN=1 (`npm run app:chain` sets it), /api/demo/* runs REAL
 // transactions against the contract deployed on VINPASSPORT_NETWORK_ID
 // (default preprod; ledger 9 runner, scripts/lib/runner9.mjs) - capped per UTC

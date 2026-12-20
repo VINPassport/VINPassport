@@ -284,8 +284,7 @@ exactly how this fails in the wild and why reading the markup is not enough.
 
 This does not shrink the existing history. Removing what is already in there
 means rewriting every commit that touched it, which breaks every clone and
-every commit link a judge might hold, so it is not done during a submission
-window. The point of the rule is that the next cut does not add to the pile.
+every commit link anyone holds, so it is not done. The point of the rule is that the next cut does not add to the pile.
 
 ## Before you commit
 

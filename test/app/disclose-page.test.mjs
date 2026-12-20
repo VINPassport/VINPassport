@@ -7,7 +7,7 @@
  *  1. The three committed bundles check against the committed ledger, each
  *     opening exactly what its tier allows and nothing above it. They are
  *     written by the same run as demo-data.json, so a regenerated ledger with
- *     stale bundles fails here before it fails in front of a judge.
+ *     stale bundles fails here before it fails in front of a visitor.
  *  2. A bundle carries nothing that opens a field above its tier: no salt,
  *     no name, and the VIN only at authority.
  *  3. The two controls on the page demonstrate what they say: a changed value

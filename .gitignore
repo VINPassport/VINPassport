@@ -27,7 +27,7 @@ zk-artifacts/
 *.db
 
 # Compiled Compact output: contract/, compiler/ and zkir/ ARE committed, so
-# judges and consumers can inspect the build without a Compact toolchain,
+# anyone can inspect the build without a Compact toolchain,
 # NIGHTGATE's own convention. PLONK prover keys are large (hundreds of MB) and
 # fully regenerable, so they stay out. Verifier keys are committed: about 2 KB
 # each, public by definition (every one is on chain), and what the deploy

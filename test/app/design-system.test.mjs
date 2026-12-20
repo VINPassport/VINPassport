@@ -102,7 +102,7 @@ test('the Developers preview carries the build\'s and README\'s numbers', () => 
     const tests = readme.match(/\*\*(\d+) contract tests, \d+ app tests/)?.[1];
     assert.ok(tests, 'README states the contract test count');
     assert.equal(stat('Contract tests'), tests, 'contract tests');
-    // The current state, not the wave histories (Wave 2's table says 32 of 32, true then).
+    // The current state, under "Where this actually stands".
     const now = readme.slice(readme.indexOf('## Where this actually stands'));
     const guards = now.match(/Contract test suite \| \*\*Done\.\*\* \d+ tests; every guard mutation-checked, (\d+) of (\d+)/);
     assert.ok(guards, 'README states the guard count under "Where this actually stands"');
