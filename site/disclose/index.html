@@ -69,7 +69,7 @@
 .ds-try{margin-top:24px;padding:16px 18px;border-radius:var(--radius-md);background:var(--paper-deep)}
 .ds-try label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
 .ds-tryrow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
-.ds-input{flex:0 1 200px;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);font:15px/1.35 var(--font-mono)}
+.ds-input{flex:0 1 200px;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);font:16px/1.35 var(--font-mono)}
 .ds-btn{min-height:44px;padding:0 20px;border:1px solid var(--passport-blue);border-radius:var(--radius-md);background:var(--passport-blue);color:var(--on-action);cursor:pointer;font:600 15px/1 var(--font-sans)}
 .ds-btn:hover{background:var(--passport-blue-deep)}
 .ds-btn.ghost{background:var(--paper-raised);color:var(--ink);border-color:var(--rule-strong)}
@@ -182,13 +182,13 @@
   <div class="wrap ev-sec">
     <div class="ev-sec__head"><div class="vp-label">04 · Check it yourself</div><h2 id="yourself" class="h2">The same answer from the command line</h2></div>
     <p class="ev-copy">Clone the <a class="link" href="https://github.com/VINPassport/VINPassport">repository</a>, install, and check any of the three files against the same ledger:</p>
-    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the sample file">node scripts/disclose.mjs --verify site/disclose/bundles/trade.json --against site/verify/demo-data.json</code>
-    <p class="ev-copy">The chain files check the same way. The snapshot they check against is public chain state. For Preview, <code>node scripts/export-bundles.mjs --network preview</code> reads it again from the indexer, with no key, so you can compare:</p>
-    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the Preview file">node scripts/disclose.mjs --verify site/disclose/bundles/preview/trade.json --against site/disclose/preview/ledger.json</code>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the sample file">node scripts/disclose.mjs <span class="ev-opt">--verify</span> site/disclose/bundles/trade.json <span class="ev-opt">--against</span> site/verify/demo-data.json</code>
+    <p class="ev-copy">The chain files check the same way. The snapshot they check against is public chain state. For Preview, <code>node scripts/export-bundles.mjs <span class="ev-opt">--network</span> preview</code> reads it again from the indexer, with no key, so you can compare:</p>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the Preview file">node scripts/disclose.mjs <span class="ev-opt">--verify</span> site/disclose/bundles/preview/trade.json <span class="ev-opt">--against</span> site/disclose/preview/ledger.json</code>
     <p class="ev-copy">The preprod files check the same way. Reading their snapshot again needs only a free Blockfrost project id: run <code>node scripts/export-preprod-bundles.mjs</code> and compare.</p>
-    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the preprod file">node scripts/disclose.mjs --verify site/disclose/bundles/preprod/trade.json --against site/disclose/preprod/ledger.json</code>
-    <p class="ev-copy">The mainnet files too. Reading their snapshot again needs a free Blockfrost project id for mainnet: run <code>node scripts/export-preprod-bundles.mjs --network mainnet</code> and compare.</p>
-    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the mainnet file">node scripts/disclose.mjs --verify site/disclose/bundles/mainnet/trade.json --against site/disclose/mainnet/ledger.json</code>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the preprod file">node scripts/disclose.mjs <span class="ev-opt">--verify</span> site/disclose/bundles/preprod/trade.json <span class="ev-opt">--against</span> site/disclose/preprod/ledger.json</code>
+    <p class="ev-copy">The mainnet files too. Reading their snapshot again needs a free Blockfrost project id for mainnet: run <code>node scripts/export-preprod-bundles.mjs <span class="ev-opt">--network</span> mainnet</code> and compare.</p>
+    <code class="ev-code ev-code--line" tabindex="0" role="region" aria-label="Command to check the mainnet file">node scripts/disclose.mjs <span class="ev-opt">--verify</span> site/disclose/bundles/mainnet/trade.json <span class="ev-opt">--against</span> site/disclose/mainnet/ledger.json</code>
     <p class="ev-note">The policy is <code>scripts/lib/tiers.mjs</code>, one tier for each of the 68 fields, and the reasoning is decision D26 in <a class="link" href="https://github.com/VINPassport/VINPassport/blob/main/docs/DECISIONS.md">docs/DECISIONS.md</a>.</p>
   </div>
 </section>

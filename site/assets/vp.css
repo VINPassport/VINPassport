@@ -466,6 +466,11 @@ a.vp-verdict:hover .vp-verdict__state{text-decoration:underline}
 .ev-actions .vp-btn[disabled]{opacity:.5;cursor:not-allowed}
 .ev-code{display:block;margin:0;overflow-x:auto;padding:14px 16px;border-radius:var(--radius-md);background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:12.5px;line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ev-code--line{white-space:pre;overflow-wrap:normal}
+/* On a phone a one-line command wraps instead of scrolling sideways: Safari on an iPhone shows no
+   scrollbar until the box is scrolled, so a long line looked cut off at the edge. An option such as
+   --against never breaks after its dashes, where it would read as "-- against". */
+@media (max-width:599px){.ev-code--line{white-space:pre-wrap;overflow-wrap:anywhere}}
+.ev-opt{white-space:nowrap}
 .ev-panel{background:var(--paper-raised);border:1px solid var(--rule);border-radius:var(--radius-doc);overflow:hidden}
 .ev-panel+.ev-panel{margin-top:20px}
 .ev-panel__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:14px 18px;border-bottom:1px solid var(--rule)}
@@ -531,7 +536,8 @@ a.vp-verdict:hover .vp-verdict__state{text-decoration:underline}
 .ev-check__bound{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 /* The mileage claim's label sits beside its number field; its tap area is 44 px tall at the same place. */
 .ev-check__bound label{padding-block:12px;margin-block:-12px;cursor:pointer}
-.ev-check__bound .input{width:96px;min-height:44px;font-family:var(--font-mono);font-size:14px}
+/* 16 px, not smaller: Safari on an iPhone zooms the whole page into any text field under 16 px when it is tapped. */
+.ev-check__bound .input{width:96px;min-height:44px;font-family:var(--font-mono);font-size:16px}
 .ev-inline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .ev-inline .input{width:auto;min-width:200px}
 .ev-tick{display:inline-flex;align-items:center;gap:8px;font-size:14px}
