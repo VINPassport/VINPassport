@@ -80,9 +80,9 @@ passport below, and note the verb is **interoperate**, not absorb.
 VINPassport reads that as a **reference**, not a copy: slot 29 `batteryPassportId` points at an EV's
 battery passport, and the battery's own claims stay in that passport where they are authoritative.
 Restating them here would create two records that can disagree, so slot 17
-`batteryStateOfHealthPct` stays in the reserve ([FIELDS.md](FIELDS.md)). That holds now that
-VINPassport issues battery passports too ([D39](DECISIONS.md#settled)): the battery's passport is
-a record of its own, and the car's passport links to it.
+`batteryStateOfHealthPct` stays in the reserve ([FIELDS.md](FIELDS.md)). That holds whoever
+issues the battery's passport, VINPassport included ([D39](DECISIONS.md#settled), paused since
+2026-12-20): the battery's passport is a record of its own, and the car's passport links to it.
 
 ---
 
@@ -291,15 +291,15 @@ market inside a vehicle, but this regulation gives the *vehicle* no passport.
 
 This matters for VINPassport in three ways. It is the interoperability target named by 2026/1738.
 It is already implemented on the same stack we are building on: [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS)
-is a battery passport on NIGHTGATE. And since [D39](DECISIONS.md#settled) VINPassport issues
-battery passports itself, for the economic operator that places the battery on the market, as an
-operator it authorises in writing (Art. 77(4)).
+is a battery passport on NIGHTGATE. And [D39](DECISIONS.md#settled) settled that VINPassport
+would issue battery passports itself, for the economic operator that places the battery on the
+market, as an operator it authorises in writing (Art. 77(4)); that work is paused since 2026-12-20.
 
 | Reg (EU) 2023/1542 | What it says | What it means for us |
 |---|---|---|
 | **Art. 77(2)**, Annex XIII | Four sets of information: the model's public facts (point 1); composition, dismantling and safety for persons with a legitimate interest and the Commission (point 2); test results for notified bodies, market surveillance authorities and the Commission (point 3); one battery's performance, state of health, status, charge cycles and negative events, *"accessible only to persons with a legitimate interest"* (point 4) | One record, each audience handed the openings it is owed ([D26](DECISIONS.md#settled)). Unlike the vehicle tiers these do not nest: authorities do not see point 4 |
 | **Art. 77(3)** | A QR code links to a unique identifier the economic operator attributes, under ISO/IEC 15459-1 to -6 | Which issuing agency's code we use is open ([Q11](DECISIONS.md#open)) |
-| **Art. 77(4)** | The operator keeps the information accurate, complete and up to date, and *"may give written authorisation to any other operator to act on its behalf"* | The basis on which we issue |
+| **Art. 77(4)** | The operator keeps the information accurate, complete and up to date, and *"may give written authorisation to any other operator to act on its behalf"* | The basis on which we would issue |
 | **Art. 77(5)** | Open standards, an interoperable format, *"without vendor lock-in"*, machine-readable, structured and searchable | Apache-2.0 throughout |
 | **Art. 77(7)** | A battery prepared for re-use or repurposing, repurposed or remanufactured gets a new passport *"linked to the battery passport or passports of the original battery or batteries"*; responsibility passes to whoever places it on the market again | A link to the first passport, never a copy |
 | **Art. 77(8)** | *"A battery passport shall cease to exist after the battery has been recycled"* | What this asks of commitments on a public ledger is open ([Q12](DECISIONS.md#open)) |
@@ -423,7 +423,7 @@ the classes above, a passport for them is sold on what it does at resale, not on
 | Implementing Reg (EU) 2015/504 **Annex IV, point 3** | A tractor's VIN complies with ISO 10261:2002 or ISO 3779:2009 |
 | Reg (EU) 2023/1230 **Art. 10(5)** | Machinery bears *"any batch or serial number or other element allowing identification"*; the regulation applies from 20 January 2027 (Art. 54). The 17-character product identification number of ISO 10261 is industry practice for earth-moving machines, not a legal duty |
 | ESPR working plan, COM(2025) 187 | The 2025 to 2030 plan lists steel, aluminium, textiles, furniture, tyres and other products; no machinery and no tractors |
-| Reg (EU) 2023/1542 **Art. 77(1)** | Industrial batteries over 2 kWh, like LMT and electric vehicle batteries, carry a battery passport from 18 February 2027. The machine's passport links to it, never copies it, and VINPassport can issue that battery passport too ([D39](DECISIONS.md#settled)) |
+| Reg (EU) 2023/1542 **Art. 77(1)** | Industrial batteries over 2 kWh, like LMT and electric vehicle batteries, carry a battery passport from 18 February 2027. The machine's passport links to it, never copies it, and VINPassport may issue that battery passport too ([D39](DECISIONS.md#settled), paused since 2026-12-20) |
 | Lifting Operations and Lifting Equipment Regulations 1998 (Great Britain) **reg. 2(1)** | *"'lifting equipment' means work equipment for lifting or lowering loads"*, and *"'load' includes a person"*: telehandlers, cranes, work platforms and forklifts all qualify (read 19 December) |
 | LOLER **reg. 9(3)(a)** | Lifting equipment exposed to deterioration is thoroughly examined at least every 6 months if it lifts people, at least every 12 months otherwise, or under an examination scheme (current text read 19 December; later amendments touch other paragraphs) |
 | LOLER **reg. 9(4)** | No lifting equipment leaves an employer's undertaking, or is used after coming from another's, *"unless it is accompanied by physical evidence that the last thorough examination required to be carried out under this regulation has been carried out"* |

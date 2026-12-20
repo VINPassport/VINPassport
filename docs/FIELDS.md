@@ -104,9 +104,10 @@ guidance says to do **in one batch, never field by field**.
 This panel is the **vehicle's** record. An EV's battery is a separate regime with its own
 passport, mandatory from 18 February 2027 under
 [Reg (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj) Art. 77(1). When this was
-settled, [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS) covered that ground alone. Since
-[D39](DECISIONS.md#settled) VINPassport issues battery passports too, as a record of their own and
-not as fields of this panel. Everything below still holds: the vehicle's passport links to the
+settled, [NIGHTPASS](https://github.com/ODATANO/NIGHTPASS) covered that ground alone.
+[D39](DECISIONS.md#settled) settled that VINPassport would issue battery passports too, as a record
+of their own and not as fields of this panel; that work is paused since 2026-12-20. Everything
+below still holds: the vehicle's passport links to the
 battery's and never copies it, whoever issues the battery's.
 
 **Slot 29 `batteryPassportId` is clearly ours to hold**: it is the reference out, populated only
