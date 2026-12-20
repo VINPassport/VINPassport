@@ -5,8 +5,7 @@
   <p><em>Euro 7 binds new M1 and N1 types on <strong>29 November 2026</strong>. The circularity passport follows in 2032.</em></p>
   <p>
     <a href="https://passport.vin/"><b>Website (Live Demo)</b></a> ·
-    <a href="https://passport.vin/how-it-works/#explained"><b>Explainer video</b></a> ·
-    <a href="https://passport.vin/deck/"><b>Slide deck</b></a>
+    <a href="https://passport.vin/how-it-works/#explained"><b>Explainer video</b></a>
   </p>
   <p>
     <a href="https://github.com/VINPassport/VINPassport/actions/workflows/ci.yml"><img src="https://github.com/VINPassport/VINPassport/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
@@ -886,7 +885,7 @@ that implements this panel end-to-end on Midnight preprod.
 |---|---|
 | [Explainer video](https://passport.vin/how-it-works/#explained) | Watch it first: the shortest route to what this does, embedded on How it works |
 | [DEMO.md](docs/DEMO.md) | The ninety-second walkthrough: the script behind the video, and a guided run you can do yourself |
-| [deck/](deck/index.html) | The Wave 3 slide deck: [present it live](https://passport.vin/deck/), arrow keys to advance, Ctrl+P for the PDF |
+| [deck/](deck/index.html) | The Wave 3 slide deck, kept here and no longer on the website: run `npx serve deck` in a clone and open the address it prints, arrow keys to advance, Ctrl+P for the PDF |
 | [REGULATION.md](docs/REGULATION.md) | Primary legal sources, with direct EUR-Lex links |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, the trust model, and its honest limits |
 | [BUILD-SCOPE.md](docs/BUILD-SCOPE.md) | Structure, stack, sponsoring and billing models |

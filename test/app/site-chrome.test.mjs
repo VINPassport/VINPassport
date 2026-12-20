@@ -87,9 +87,11 @@ test('no sign-in link anywhere (fix B7), and the footer carries what replaced it
     const html = headerMarkup({ depth: 1, current: null }) + footerMarkup({ depth: 1, current: null });
     assert.doesNotMatch(html, /sign-in|Sign-in|signin/);
     const footer = footerMarkup({ depth: 1, current: null });
-    for (const [label, href] of [['Try it live', '../developers/#try'], ['Pitch deck', '../deck/'], ['Privacy', '../privacy/']]) {
+    for (const [label, href] of [['Try it live', '../developers/#try'], ['Privacy', '../privacy/']]) {
         assert.ok(footer.includes(`<a href="${href}">${label}</a>`), label);
     }
+    // The pitch deck is off the website since 20 Dec 2026; it stays in the repository at deck/.
+    assert.doesNotMatch(footer, /deck/i);
 });
 
 test('external links open in a new tab, safely, and say so', () => {

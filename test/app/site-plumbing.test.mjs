@@ -123,7 +123,7 @@ test('nothing on the site links to a moved address', () => {
 test('the sitemap lists every page once, and no moved address', () => {
     const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.equal(new Set(locs).size, locs.length, 'a page is listed twice');
-    const expected = PAGES.filter((p) => p.file !== '404.html').map((p) => urlOf(p.file)).concat(`${ORIGIN}deck/`);
+    const expected = PAGES.filter((p) => p.file !== '404.html').map((p) => urlOf(p.file));
     assert.deepEqual([...locs].sort(), [...expected].sort());
     assert.match(read('robots.txt'), /^Sitemap: https:\/\/passport\.vin\/sitemap\.xml$/m);
 });

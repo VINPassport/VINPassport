@@ -20,7 +20,8 @@ import { withCspMeta } from './lib/app-http.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 
-/** Every page the Pages job publishes: site/ as the root, deck/ as /deck/. */
+/** Every page the Pages job publishes (site/ as the root), plus the deck in deck/, which is off
+ *  the website since 20 Dec 2026 but keeps the same policy for whoever serves it from a clone. */
 export function publishedPages(root = ROOT) {
     const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
     return [...walk(join(root, 'site')), ...walk(join(root, 'deck'))].filter((f) => f.endsWith('.html')).sort();
