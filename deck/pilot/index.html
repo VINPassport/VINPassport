@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-a3a59tXfxcPFE79V/VkqRE53gscsKFuy/QXVufk4xlM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; form-action 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VINPassport pilot programme</title>
+<link rel="icon" type="image/svg+xml" href="../brand/vinpassport-icon-primary.svg">
+<meta name="description" content="VINPassport pilot programme for marketplaces, dealers, rental and fleet sellers, and brokers: checked history on second-hand listings. Arrow keys to navigate; print to PDF.">
+<!-- The pilot deck wears the same design as the main deck: the first stylesheet is that
+     deck's, and the style block after it holds only what this deck adds. -->
+<style>
+/* Self-contained slide deck. Arrow keys / click to advance; Ctrl+P prints one
+   slide per landscape page. It wears the site's design: the same colour tokens as site/assets/vp.css, the same
+   four families, and the brand kit's logo. Fonts and logos are served from
+   deck/fonts/ and deck/brand/ (SOURCES.md there), so the deck makes no
+   request to anyone else, as the site's privacy notice says of every font. */
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/montserrat-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/montserrat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(../fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(../fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* The site's tokens (site/assets/vp.css), under the names this deck uses. */
+:root {
+  --bg: #f5f0e6; --card: #fbf8f2; --ink: #0f1c35; --ink-2: #4a5470;
+  --muted: #55607a; --line: #cbc3b1; --brand: #004bb0; --brand-deep: #003a8a; --brand-soft: #e6edf8;
+  --ok: #1d6b4b; --ok-bg: #dcebe2; --warn: #8a5a0b; --warn-bg: #f3e6cc;
+  --bad: #a33a1f;
+  --font-display: "Montserrat", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --shadow-doc: 0 1px 0 rgba(15,28,53,0.06), 0 14px 36px rgba(15,28,53,0.10);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #0f1c35; color: var(--ink);
+  font: 18px/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  width: 1280px; height: 720px; flex: none;
+  margin: 24px auto; padding: 52px 72px 60px;
+  background: var(--bg); border-radius: 6px;
+  display: none; flex-direction: column; gap: 16px;
+  position: relative; overflow: hidden;
+}
+.slide.active { display: flex; }
+
+.eyebrow {
+  font-family: var(--font-label); font-size: 15px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--brand);
+}
+h1, h2 { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+h1 { font-size: 54px; line-height: 1.08; margin: 0; letter-spacing: -.02em; }
+h2 { font-size: 36px; line-height: 1.16; margin: 0 0 4px; letter-spacing: -.015em; }
+h3 { font-size: 20px; margin: 0; }
+p, li { font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+.lede { font-size: 22px; line-height: 1.45; color: var(--ink-2); max-width: 62ch; margin: 0; }
+strong { color: var(--ink); font-weight: 600; }
+ul, ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px; }
+code { font-family: var(--font-mono); font-size: .9em; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; flex: 1; min-height: 0; }
+.box {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow-doc);
+}
+.box h3 {
+  font-family: var(--font-label); font-weight: 600; color: var(--brand);
+  font-size: 16px; text-transform: uppercase; letter-spacing: .1em;
+}
+
+/* A box is a flex column with its own `gap`, but its paragraphs still carried
+   the browser's default ~1em top AND bottom margin, which does not collapse in
+   a flex container. On a slide fixed at 720px with overflow:hidden that pushed
+   boxes into the footer and, on the densest slides, past the bottom edge, so
+   text shipped that was not on screen. scripts/check-deck.mjs now measures it. */
+.box > p, .box > ul, .box > ol, .box > h3 { margin: 0; }
+
+/* Slides that are dense even after that. */
+.slide.dense p, .slide.dense li { font-size: 15.5px; line-height: 1.45; }
+.slide.dense .box { padding: 15px 18px; gap: 8px; }
+.slide.dense .cols { gap: 24px; }
+.slide.dense ul, .slide.dense ol { gap: 5px; padding-left: 20px; }
+.slide.dense h2 { font-size: 32px; }
+
+.slide-foot {
+  position: absolute; left: 72px; right: 72px; bottom: 22px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-label); font-weight: 600; letter-spacing: .1em;
+  font-size: 13px; color: var(--muted);
+}
+.slide-foot img { height: 22px; width: auto; display: block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+th { color: var(--ink); font-family: var(--font-label); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; }
+
+.big-num { font-family: var(--font-display); font-size: 44px; font-weight: 600; color: var(--brand); letter-spacing: -.02em; line-height: 1; }
+.stats { display: flex; gap: 28px; align-items: flex-start; margin-bottom: 4px; }
+.stats > div { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; }
+.stats > div:first-child { flex: 1.6 1 0; }
+.stats > div > span:last-child { font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.chip { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 2px 12px; }
+.chip.ok { background: var(--ok-bg); color: var(--ok); }
+.chip.warn { background: var(--warn-bg); color: var(--warn); }
+.chip.brand { background: var(--brand-soft); color: var(--brand); }
+
+.term {
+  font-family: var(--font-mono); font-size: 15px; line-height: 1.7;
+  background: #0f1c35; color: #dce0f2; border-radius: 14px; padding: 18px 22px;
+}
+.term .ok { color: #7cc489; }
+.term .no { color: #e0a45c; }
+.term .dim { color: #8d97b8; }
+
+.title-logo { width: 300px; height: auto; display: block; margin: 0 0 8px -14px; }
+.url { font-family: var(--font-mono); font-size: 15px; color: var(--brand); }
+
+/* The site's own components (site/assets/vp.css), at deck scale: the pill, the
+   passport data page with its verdict rows and machine-readable line, and the
+   wave lines behind the hero. Weights stay within the faces deck/fonts/ holds. */
+.pill { align-self: flex-start; display: inline-flex; background: var(--brand-soft); color: var(--brand);
+  border-radius: 999px; padding: 7px 16px; font-family: var(--font-label); font-weight: 600; font-size: 15px;
+  letter-spacing: .12em; text-transform: uppercase; }
+.label { font-family: var(--font-label); font-weight: 600; font-size: 13px; line-height: 16px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.datapage { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow-doc); padding: 24px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.datapage__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.datapage__head img { width: 52px; height: 52px; flex: none; }
+.datapage__title { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 27px; color: var(--ink); margin: 3px 0 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.fields .v { font-family: var(--font-mono); font-size: 15px; line-height: 20px; color: var(--ink); margin-top: 3px; }
+.verdicts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.verdict { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 8px; }
+.verdict .q { font-weight: 600; font-size: 15px; line-height: 20px; color: var(--ink); }
+.verdict .s { font-family: var(--font-label); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.verdict .i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; box-sizing: border-box; }
+.verdict .i svg { width: 15px; height: 15px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.verdict.ok { background: var(--ok-bg); } .verdict.ok .s { color: var(--ok); }
+.verdict.ok .i { background: var(--ok); } .verdict.ok .i svg { stroke: var(--card); }
+.verdict.np { background: var(--warn-bg); } .verdict.np .s { color: var(--warn); }
+.verdict.np .i { border: 2px solid var(--warn); } .verdict.np .i svg { stroke: var(--warn); }
+.mrz { font-family: var(--font-mono); font-size: 13px; line-height: 18px; letter-spacing: .16em; color: var(--muted);
+  word-break: break-all; padding-top: 12px; border-top: 1px dashed var(--line); }
+.wash { position: absolute; left: 0; top: 150px; width: 100%; height: 220px; overflow: hidden; opacity: .45; pointer-events: none; }
+.wash img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.wash img.b { opacity: .75; }
+
+/* Title slide: the site's hero, copy beside the sample passport. */
+.slide.title { justify-content: center; }
+.title-grid { position: relative; display: grid; grid-template-columns: 1fr 470px; gap: 56px; align-items: center; }
+.title-copy { display: flex; flex-direction: column; gap: 18px; }
+.title-copy h1 { font-size: 50px; }
+
+/* How it works: three columns, the buyer's one a data page. */
+.flow { flex: 1; display: grid; grid-template-columns: 1fr 96px 1fr 96px 1fr; align-items: center; }
+.flow .box, .flow .datapage { height: 100%; max-height: 330px; }
+.flow .box.ledger { background: var(--brand-soft); border-color: var(--brand); }
+.flow .box.ledger h3, .flow .box.ledger li { color: var(--brand-deep); }
+.flow ul { list-style: none; padding: 0; gap: 9px; }
+.flow li { font-size: 16px; line-height: 1.4; }
+.arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.arrow svg { width: 72px; height: 14px; }
+
+.nav-hint {
+  position: fixed; right: 18px; bottom: 12px; font-size: 12px; color: #8d95b3;
+}
+
+
+/* The deck is designed at exactly 1280x720 and scaled to fit, rather than
+   letting the box shrink while the type stays put. Scaling the whole surface
+   means the layout never reflows: what fits at the design size fits at every
+   size, and there is one width to verify. */
+#fit { overflow: hidden; display: flex; justify-content: center; }
+#stage { width: 1280px; flex: none; transform-origin: top center; }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { background: #fff; }
+  #fit { display: block; overflow: visible; height: auto !important; }
+  #stage { width: auto; transform: none !important; }
+  .slide { display: flex !important; page-break-after: always; margin: 0; border-radius: 0; }
+  .nav-hint { display: none; }
+}
+</style>
+<style>
+a { color: var(--brand); text-decoration: none; border-bottom: 1px solid rgba(0,75,176,.35); }
+.src { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 0; }
+.src a { color: var(--muted); border-bottom-color: rgba(85,96,122,.4); }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-doc); }
+.tile p { margin: 0; font-size: 15.5px; line-height: 1.42; }
+.eg { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.eg b { color: var(--ink); font-weight: 600; }
+table.when td, table.when th { font-size: 15.5px; padding: 7px 12px; }
+table.when td:first-child { width: 190px; color: var(--ink); font-weight: 600; }
+.tile .who { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+.cols.fit { flex: none; }
+/* Roomy: a slide with little text gets larger type and boxes that end with their content,
+   so no box is left half empty. */
+.slide.roomy { gap: 20px; }
+.slide.roomy .cols { flex: none; }
+.slide.roomy .box { padding: 24px 26px; gap: 14px; }
+.slide.roomy li, .slide.roomy .box p { font-size: 18px; line-height: 1.45; }
+.slide.roomy ul { gap: 12px; }
+.slide.roomy .tile p { font-size: 17px; line-height: 1.45; }
+.slide.roomy .tile .who { font-size: 13.5px; }
+.slide.roomy .tile { padding: 22px 24px; gap: 10px; }
+.slide.roomy .big-num { font-size: 52px; }
+
+.listing { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-doc);
+  padding: 18px 24px; display: grid; grid-template-columns: 1fr auto 1.15fr; gap: 30px; align-items: center; }
+.listing__title { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 27px; color: var(--ink); margin: 4px 0 2px; }
+.listing__meta { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.badge { display: inline-flex; align-items: center; gap: 12px; background: var(--ok-bg); border-radius: 999px; padding: 9px 22px 9px 10px; }
+.badge .i { width: 30px; height: 30px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; flex: none; }
+.badge .i svg { width: 17px; height: 17px; fill: none; stroke: var(--card); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.badge b { display: block; color: var(--ok); font-weight: 600; font-size: 16px; line-height: 20px; }
+.badge span.t { display: block; font-size: 12.5px; line-height: 16px; color: var(--ink-2); }
+.listing .verdicts { gap: 6px; }
+.listing .verdict { padding: 6px 12px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cols3 .box p { font-size: 15.5px; line-height: 1.45; }
+.grade { align-self: flex-start; font-family: var(--font-label); font-weight: 600; font-size: 15px;
+  letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 4px 14px; }
+.grade.g1 { background: var(--warn-bg); color: var(--warn); }
+.grade.g2 { background: var(--brand-soft); color: var(--brand); }
+.grade.g3 { background: var(--ok-bg); color: var(--ok); }
+
+.slide ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px 20px; counter-reset: step; }
+.slide ol.steps li { counter-increment: step; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 11px 16px 11px 56px; position: relative; font-size: 15.5px; line-height: 1.42;
+  box-shadow: var(--shadow-doc); }
+.slide ol.steps li::before { content: counter(step); position: absolute; left: 16px; top: 11px; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--brand); color: #fff; font-family: var(--font-label); font-weight: 600;
+  font-size: 16px; display: grid; place-items: center; }
+
+table.cmp td, table.cmp th { font-size: 15.5px; line-height: 1.4; padding: 9px 12px; }
+table.cmp th { font-size: 14px; }
+table.cmp td:first-child { color: var(--ink); font-weight: 600; width: 170px; }
+table.cmp .ours { background: var(--brand-soft); }
+p.note { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.sources { columns: 2; column-gap: 36px; padding: 0; list-style: none; display: block; }
+.sources li { font-size: 12.5px; line-height: 1.4; margin: 0 0 6px; break-inside: avoid; color: var(--ink-2); }
+.sources a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+
+<!-- ============================================================ 1 title -->
+<section class="slide title active">
+  <div class="wash" aria-hidden="true"><img src="../brand/wave-a.svg" alt="" width="1200" height="200"><img class="b" src="../brand/wave-b.svg" alt="" width="1200" height="200"></div>
+  <div class="title-grid">
+    <div class="title-copy">
+      <div class="pill">Pilot programme · Second-hand vehicles and machines</div>
+      <h1>Checked history on every second-hand listing.</h1>
+      <p class="lede">VINPassport gives a used car, bike, boat or machine a history any buyer can
+      check in seconds, while the paperwork stays with the seller. We are taking our first pilot
+      partners: marketplaces, dealers, rental and fleet sellers, and brokers. A&nbsp;manufacturer or
+      importer can open the same passport when the vehicle is new.</p>
+      <p style="margin:0">
+        <span class="url">passport.vin</span> &nbsp;·&nbsp;
+        <span class="url">app.passport.vin</span>
+      </p>
+    </div>
+    <div class="datapage">
+      <div class="datapage__head">
+        <div><div class="label">Sample passport · Made-up data</div><p class="datapage__title">2021 Strendt EX4, Glacier White</p></div>
+        <img src="../brand/vinpassport-icon-primary.svg" alt="" width="52" height="52">
+      </div>
+      <div class="fields">
+        <div><div class="label">Recorded by</div><div class="v">Brightmere Motors</div></div>
+        <div><div class="label">Taken into stock</div><div class="v">02 OCT 2026</div></div>
+        <div><div class="label">Evidence</div><div class="v">INSPECTED · TRADE</div></div>
+        <div><div class="label">VIN ends</div><div class="v">4417</div></div>
+      </div>
+      <ul class="verdicts">
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Never written off</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">No odometer anomaly ever recorded</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Serviced within the last 12 months</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Under 60,000&nbsp;km</span><span class="s">Verified</span></li>
+      </ul>
+      <div class="mrz" aria-hidden="true">P&lt;VINPASSPORT&lt;&lt;STRENDT&lt;EX4&lt;&lt;4417&lt;261002</div>
+    </div>
+  </div>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>1</span></div>
+</section>
+
+<!-- ============================================================ 2 problem -->
+<section class="slide roomy">
+  <div class="eyebrow">The problem</div>
+  <h2>Buyers cannot tell a good listing from a bad one</h2>
+  <!-- TILES-PROBLEM: each figure re-read at its source on 20 Dec 2026 (see slide 14). -->
+  <div class="tiles" id="problem-tiles">
+    <div class="tile">
+      <span class="big-num">+14%</span>
+      <p><strong>Used-car disputes are rising.</strong> 18,570 reached the UK's Motor Ombudsman
+      in 2025, two in five of all the cases it opened.</p>
+      <p class="who">The Motor Ombudsman, February 2026</p>
+    </div>
+    <div class="tile">
+      <span class="big-num">+65%</span>
+      <p><strong>Some listings are for nothing at all.</strong> UK losses to advance-fee scams
+      reached £58.4 million in 2025. The banks point to deposits taken for vehicles that do not exist.</p>
+      <p class="who">UK Finance, Annual Fraud Report 2026</p>
+    </div>
+    <div class="tile">
+      <span class="big-num">1 in 4</span>
+      <p><strong>The largest complaint category.</strong> Motor vehicles drew 1,458 of the 5,944
+      complaints filed with South Africa's National Consumer Commission in 2024/25.</p>
+      <p class="who">National Consumer Commission, Annual Report 2024/25</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="box">
+      <h3>What a buyer has today</h3>
+      <p>A listing, some photos and the seller's word. For a car, a paid history report helps
+      where databases exist. For a boat, a quad or a digger there is usually little or nothing
+      to look up: only a folder of receipts, if it was kept.</p>
+    </div>
+    <div class="box">
+      <h3>What that costs the seller and the marketplace</h3>
+      <p>Doubt is why good listings sit, why every buyer asks for a discount, and why a fake
+      listing can pass for a real one. The honest seller pays for the dishonest one, and the
+      marketplace carries the complaints.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>2</span></div>
+</section>
+
+<!-- ============================================================ 3 evidence -->
+<section class="slide roomy">
+  <div class="eyebrow">What the evidence says</div>
+  <h2>When buyers can check, more of them buy, and sooner</h2>
+  <div class="tiles">
+    <div class="tile">
+      <span class="big-num">+16%</span>
+      <p><strong>More likely to sell.</strong> Cars whose condition report bidders could see, in a
+      randomised trial on 8,096 cars at a US wholesale auction. Revenue per car rose 19%.</p>
+      <p class="who">Tadelis and Zettelmeyer, <em>American Economic Review</em>, 2015</p>
+    </div>
+    <div class="tile">
+      <span class="big-num">5.5 days</span>
+      <p><strong>Sooner.</strong> Dealers who gave buyers a free history report sold 14% faster,
+      and their buyers were less likely to resell within a year.</p>
+      <p class="who">Huang, Liu and Luo, working paper</p>
+    </div>
+    <div class="tile">
+      <span class="big-num">+8%</span>
+      <p><strong>More listings sold</strong> when the seller carried a quality badge, across 16.3
+      million eBay UK listings. The effect was largest where badges were rare.</p>
+      <p class="who">Elfenbein, Fisman and McManus, NBER working paper, 2014</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>What we do not claim</h3>
+    <p><strong>A higher price.</strong> In the randomised trial the price itself rose by about 2%.
+    The measured gain is in how many sell and how fast, which is stock turn for a dealer and
+    listings that convert for a marketplace. Nobody has yet measured it for a passport: that is
+    what a pilot is for.</p>
+  </div>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>3</span></div>
+</section>
+
+<!-- ============================================================ 4 how it works -->
+<section class="slide">
+  <div class="eyebrow">How it works</div>
+  <h2>The seller records it once. Any buyer checks it in seconds.</h2>
+  <div class="flow">
+    <div class="box">
+      <h3>Seller, dealer or workshop</h3>
+      <ul>
+        <li>Records mileage or hours, service, damage and status</li>
+        <li>Every entry carries the name of who recorded it</li>
+        <li>Documents and readings stay with them</li>
+        <li style="color:var(--bad)">A reading lower than the last one is refused</li>
+      </ul>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 72 14" aria-hidden="true"><path d="M0 7h66" stroke="#4a5470" stroke-width="1.6"/><path d="M64 2l7 5-7 5z" fill="#4a5470"/></svg><span>sealed entries</span></div>
+    <div class="box ledger">
+      <h3>Public ledger</h3>
+      <ul>
+        <li>Holds a sealed fingerprint of each entry</li>
+        <li>Holds the rule each entry must obey</li>
+        <li>Nobody can quietly change it, including us</li>
+        <li><strong style="color:var(--brand-deep)">Never a reading, never a name</strong></li>
+      </ul>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 72 14" aria-hidden="true"><path d="M0 7h66" stroke="#4a5470" stroke-width="1.6"/><path d="M64 2l7 5-7 5z" fill="#4a5470"/></svg><span>checks answers</span></div>
+    <div class="datapage">
+      <div><div class="label">Buyer's phone · no app, no account</div><p class="datapage__title" style="font-size:19px;line-height:24px">Taps the badge or scans the code</p></div>
+      <ul class="verdicts">
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Never written off</span><span class="s">Verified</span></li>
+        <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Under 60,000&nbsp;km</span><span class="s">Verified</span></li>
+        <li class="verdict np"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"></path></svg></span><span class="q">One keeper from new</span><span class="s">Not proven</span></li>
+      </ul>
+      <p style="margin:0;font-size:14px;line-height:1.4">Not proven means no proof was given. It is never shown as a tick.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>4</span></div>
+</section>
+
+<!-- ============================================================ 5 versus a history report -->
+<section class="slide dense">
+  <div class="eyebrow">Where it fits</div>
+  <h2>It works beside a history report, and goes where a report cannot</h2>
+  <table class="cmp" style="flex:1">
+    <tr><th></th><th>A history report</th><th class="ours">A passport</th></tr>
+    <tr><td>What it knows</td>
+        <td>What databases already hold about a vehicle: test results, insurance write-offs, finance</td>
+        <td class="ours">What the seller, the dealer and the workshop record from now on, entry by entry, each under a name. It can also carry the result of a report</td></tr>
+    <tr><td>Which assets</td>
+        <td>Cars, vans and motorcycles, in the countries that keep the data</td>
+        <td class="ours">Anything with a serial number: motorcycles, boats, caravans, farm and construction machinery</td></tr>
+    <tr><td>What a buyer sees</td>
+        <td>The whole report, in most countries once someone pays for it</td>
+        <td class="ours">Answers to the questions that matter: "never written off", "under 60,000 km". The documents, readings and names stay private</td></tr>
+    <tr><td>After the sale</td>
+        <td>The next buyer orders a new report</td>
+        <td class="ours">The passport goes with the asset to its next owner and its next listing, on any marketplace</td></tr>
+    <tr><td>Checking</td>
+        <td>A lookup with one company or one national register</td>
+        <td class="ours">Free, in the buyer's own browser, against a public ledger</td></tr>
+  </table>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>5</span></div>
+</section>
+
+<!-- ============================================================ 6 grades -->
+<section class="slide">
+  <div class="eyebrow">Who stands behind it</div>
+  <h2>Every answer says where it came from</h2>
+  <p class="lede" style="font-size:20px;max-width:none">Nobody can prove the whole past of a used asset. What can be done on the day it
+  is listed is to check what can be checked, name who stands behind the rest, and stop quiet
+  changes from then on.</p>
+  <div class="cols3">
+    <div class="box">
+      <span class="grade g1">Declared</span>
+      <p><strong>Entered by the owner</strong>, with a dated photo of the plate and the meter.</p>
+      <p>The starting point for a private seller.</p>
+      <p class="eg">A buyer sees: <b>Under 60,000 km</b>, declared by the owner, 14 Dec 2026</p>
+    </div>
+    <div class="box">
+      <span class="grade g2">Checked</span>
+      <p><strong>Matched to an independent record</strong>, which is named: an official test
+      history, a register, an invoice from the workshop that did the work.</p>
+      <p class="eg">A buyer sees: <b>Under 60,000 km</b>, checked against the official test history</p>
+    </div>
+    <div class="box">
+      <span class="grade g3">Inspected</span>
+      <p><strong>Examined and signed by a verified business</strong>, which is named: a dealer at
+      intake, a workshop at service, a surveyor before a sale.</p>
+      <p class="eg">A buyer sees: <b>Under 60,000 km</b>, inspected by Brightmere Motors, 2 Oct 2026</p>
+    </div>
+  </div>
+  <p class="note" style="font-size:17px">The grade belongs to each entry, and it can rise: a declared mileage becomes
+  inspected at the next service. A passport does not decide whether a value is true. It shows
+  who said it and when, and it refuses a change that should never happen.</p>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>6</span></div>
+</section>
+
+<!-- ============================================================ 7 on your site -->
+<section class="slide dense">
+  <div class="eyebrow">What it looks like for you</div>
+  <h2>A service on top of yours, under your name or ours</h2>
+  <div class="cols fit">
+    <div class="box">
+      <h3>If you run a marketplace</h3>
+      <ul>
+        <li>A <strong>"history checked" badge</strong> on the listing. The buyer taps it and sees the answers, with no account and no app</li>
+        <li>A private seller adds the passport while writing the advert. A dealer's stock arrives with it</li>
+        <li>You choose how it is offered: a paid upgrade beside your other listing options, part of a dealer package, or free in a category you want to grow</li>
+        <li>It sits beside a history check you already show, and covers what those checks leave out: boats, caravans, plant, and anything recorded after the last test</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>If you sell stock: dealers, rental fleets, brokers, auctions</h3>
+      <ul>
+        <li>The appraisal you already do at intake, <strong>recorded once</strong>, under your name</li>
+        <li>A code for the windscreen and for every advert, wherever you list</li>
+        <li><strong>Two views of one record:</strong> another trader sees the exact history you grant them; a retail buyer sees the answers</li>
+        <li>The buyer keeps the passport, and your name stays on the entries you made</li>
+        <li><strong>Selling your own rental or lease cars?</strong> The service record you already hold becomes history a buyer can check</li>
+      </ul>
+    </div>
+  </div>
+  <div class="listing">
+    <div>
+      <div class="label">On a listing · mock-up, made-up data</div>
+      <p class="listing__title">2021 Strendt EX4 2.0 Automatic</p>
+      <p class="listing__meta">Glacier White · Petrol · Trade seller: Brightmere Motors</p>
+    </div>
+    <div class="badge"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span><b>History checked</b><span class="t">4 answers verified · tap to see</span></span></div>
+    <ul class="verdicts">
+      <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Never written off</span><span class="s">Verified</span></li>
+      <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Under 60,000&nbsp;km</span><span class="s">Verified</span></li>
+      <li class="verdict ok"><span class="i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span><span class="q">Serviced within the last 12 months</span><span class="s">Verified</span></li>
+    </ul>
+  </div>
+  <p class="note">Every payment is in ordinary money, by invoice or card. Nobody on your side or
+  the buyer's handles anything else.</p>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>7</span></div>
+</section>
+
+<!-- ============================================================ 8 assets -->
+<section class="slide dense">
+  <div class="eyebrow">Beyond the car</div>
+  <h2>Most second-hand machines have no history record at all</h2>
+  <!-- TABLE-ASSETS: last column refined from the 20 Dec research (E). -->
+  <table class="cmp" style="flex:1" id="asset-table">
+    <tr><th>Asset</th><th>Its identifier</th><th>Its meter</th><th>What a buyer can look up today</th></tr>
+    <tr><td>Cars and vans</td><td>VIN</td><td>Kilometres or miles</td><td>Official test history in some countries, and paid history reports</td></tr>
+    <tr><td>Motorcycles and quads</td><td>VIN on the frame</td><td>Kilometres or miles</td><td>Paid checks where bikes are tested and registered, as in the UK. Off-road machines are in none of those records</td></tr>
+    <tr><td>Caravans and motorhomes</td><td>VIN</td><td>None for a caravan</td><td>In the UK, a register check for keeper, theft, finance and write-off. Nothing on damp, repairs or servicing</td></tr>
+    <tr><td>Boats and personal watercraft</td><td>Hull number, engine serial</td><td>Engine hours</td><td>No EU-wide register found. A US report covers accidents and title, not engine hours. A paid survey is the usual check</td></tr>
+    <tr><td>Tractors and construction machinery</td><td>Machine serial number</td><td>Hours</td><td>Theft registers, such as CESAR in the UK. Hours and service history sit with the owner</td></tr>
+  </table>
+  <p class="src">Identifiers and test rules read in the legal texts: Directive 2014/45/EU (roadworthiness tests), Directive 2013/53/EU Annex I (watercraft identification), Regulation (EU) 167/2013 (tractors), Regulation (EU) 2023/1230 Art 10(5) (machinery). Look-ups read at their own sites on 20 December 2026: see the last slide.</p>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>8</span></div>
+</section>
+
+<!-- ============================================================ 9 what is live -->
+<section class="slide roomy">
+  <div class="eyebrow">Where we are</div>
+  <h2>What exists today, and what a pilot adds</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Live today</h3>
+      <ul>
+        <li><strong>The ledger contract</strong> has been live on a public network, Midnight, since 29 November 2026. A full run on a demo vehicle was read back from it</li>
+        <li><strong>The buyer's side:</strong> scan a code and get a verdict at <span class="url">passport.vin/scan/</span>; one vehicle shown to a buyer, a dealer and an authority at <span class="url">passport.vin/disclose/</span></li>
+        <li><strong>The dashboard:</strong> trade, owner and manufacturer screens you can click through at <span class="url">app.passport.vin</span>, on made-up data</li>
+        <li><strong>Open source</strong> under Apache-2.0, with its tests, so your engineers can check every claim on this page</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>What a pilot adds, with you</h3>
+      <ul>
+        <li><strong>Real stock.</strong> Everything above runs on demo vehicles. Real identifiers start after a data-protection review, done with you</li>
+        <li><strong>The hosted service</strong> behind the dashboard, so your staff and sellers record from a browser</li>
+        <li><strong>The badge on your listings</strong> and the link to your stock or listing system</li>
+        <li><strong>Record checks</strong> where official data is open, starting with test history</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>9</span></div>
+</section>
+
+<!-- ============================================================ 10 the pilot -->
+<section class="slide dense">
+  <div class="eyebrow">The pilot</div>
+  <h2>A measurement on your own stock or listings</h2>
+  <ol class="steps">
+    <li><strong>Agree the terms and the question</strong> in writing, before anything is recorded</li>
+    <li><strong>Data-protection review</strong> together; test vehicles first</li>
+    <li><strong>Every vehicle or listing in the pilot gets a passport</strong> as it comes in</li>
+    <li><strong>A coin flip decides which half show the badge.</strong> Chance picks the groups, so the result can be trusted</li>
+    <li><strong>You sell exactly as you do today.</strong> We compare the two halves</li>
+    <li><strong>You get the report first</strong>, for your stock or your listings</li>
+  </ol>
+  <div class="cols fit">
+    <div class="box">
+      <h3>With dealers, fleet sellers and brokers</h3>
+      <p>We measure the share sold within 60 days, days to sale and price against guide. To see a
+      rise from 50% to 60% sold takes about <strong>390 vehicles in each half</strong>, so three
+      or four dealers run it together. A rental or fleet seller with that much stock can run it
+      alone.</p>
+    </div>
+    <div class="box">
+      <h3>With a marketplace</h3>
+      <p>We measure views, enquiries and time to sale for listings with and without the badge, in
+      one category or region you choose. A listing test needs about <strong>14,000 to 21,000
+      views in each half</strong>, and measures interest; sales take longer to show.</p>
+    </div>
+  </div>
+  <table class="when">
+    <tr><td>Weeks 0 to 2</td><td>Set-up, the review, and the way we will analyse the result written down and fixed before the first listing</td></tr>
+    <tr><td>From week 2</td><td>Vehicles or listings enter as they come in; each is followed for 60 days</td></tr>
+    <tr><td>Two weeks after the end</td><td>The report, to every partner who took part</td></tr>
+  </table>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>10</span></div>
+</section>
+
+<!-- ============================================================ 11 give and get -->
+<section class="slide roomy">
+  <div class="eyebrow">The pilot</div>
+  <h2>What you get, and what we ask</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>You get</h3>
+      <ul>
+        <li><strong>The result for your own stock or listings</strong>, before anyone else has it</li>
+        <li><strong>A listing feature buyers can check themselves</strong>, in place of a claim they have to trust</li>
+        <li><strong>A say in the product:</strong> what a passport records for your category, how the badge reads on your pages, which records it checks</li>
+        <li><strong>No charge for the pilot.</strong> The paid service comes after it, and pilot partners are offered it first</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>We ask</h3>
+      <ul>
+        <li><strong>A named contact</strong>, and an hour of a decision-maker's time every two weeks</li>
+        <li><strong>Dealers and fleet sellers:</strong> your intake details per vehicle, and four to six weeks of past sales (dates, list price, sale price, guide value; no customer information)</li>
+        <li><strong>Marketplaces:</strong> a category or region to test in, and a place for the badge on those listings</li>
+        <li><strong>Plain feedback</strong>, including "this is not worth it, because"</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>11</span></div>
+</section>
+
+<!-- ============================================================ 12 limits -->
+<section class="slide dense">
+  <div class="eyebrow">Plain about the limits</div>
+  <h2>What we will not tell you</h2>
+  <table class="cmp" style="flex:1">
+    <tr><td style="width:260px">That it raises the price</td>
+        <td>The evidence is for selling sooner and to more buyers. Measured price effects are small. A pilot measures it for your stock</td></tr>
+    <tr><td>That it proves the past</td>
+        <td>A passport cannot see what happened before it was opened. It checks what can be checked, names who stands behind each entry, keeps the evidence, and stops quiet changes from that day on</td></tr>
+    <tr><td>That an entry is true because it is on a ledger</td>
+        <td>An entry is as good as whoever wrote it. That is why every entry carries a name and a grade, and why a business can lose the right to record</td></tr>
+    <tr><td>That it is ready for real vehicles today</td>
+        <td>It runs on demo vehicles. A vehicle identifier can be personal data, so the first real one waits for a data-protection review</td></tr>
+    <tr><td>That it replaces a history report or an inspection</td>
+        <td>It carries their results forward and makes them checkable. For assets with neither, it is the first record there is</td></tr>
+  </table>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>12</span></div>
+</section>
+
+<!-- ============================================================ 13 close -->
+<section class="slide">
+  <div style="flex:1"></div>
+  <div class="eyebrow">Next step</div>
+  <h2>Try it in two minutes, then give us thirty</h2>
+  <p class="lede">Type <span class="url" style="font-size:20px">VP-74EE-0J74</span> at
+  <span class="url" style="font-size:20px">passport.vin/scan/</span> to see what a buyer sees.
+  Click through the dealer's and the owner's screens at
+  <span class="url" style="font-size:20px">app.passport.vin</span>.</p>
+  <p class="lede">For a thirty-minute call about a pilot, write to
+  <span class="url" style="font-size:20px">info@passport.vin</span>.</p>
+  <div style="flex:1"></div>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>13</span></div>
+</section>
+
+<!-- ============================================================ 14 sources -->
+<section class="slide dense">
+  <div class="eyebrow">Sources</div>
+  <h2>Where every figure comes from</h2>
+  <!-- SOURCES: completed from the 20 Dec research. -->
+  <ul class="sources" id="sources">
+    <li><strong>Slide 2, +14%:</strong> The Motor Ombudsman, "TMO reports 14% rise in used car disputes in 2025", 17 February 2026 (18,570 against 16,317 in 2024; 40% of cases opened by consumers): <a href="https://www.themotorombudsman.org/?p=82184">themotorombudsman.org/?p=82184</a></li>
+    <li><strong>Slide 2, +65%:</strong> UK Finance, <em>Annual Fraud Report 2026</em>, page 40: advance fee scams, £58.4m and 24,080 cases in 2025, all goods. The report says the rise is driven by deposits for high-value goods "such as motor vehicles and holiday rentals which do not actually exist": <a href="https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf">ukfinance.org.uk, report PDF</a></li>
+    <li><strong>Slide 2, 1 in 4:</strong> National Consumer Commission (South Africa), <em>Annual Report 2024/25</em>, Figure 5: motor vehicles 1,458 of 5,944 complaints (25%), year to 31 March 2025. A share of complaints, most of them about defects: <a href="https://thencc.org.za/wp-content/uploads/2025/10/2024-2025-NCC-Annual-Report.pdf">thencc.org.za, report PDF</a></li>
+    <li><strong>Slide 3, +16% and 19%:</strong> Tadelis and Zettelmeyer, "Information Disclosure as a Matching Mechanism", <em>American Economic Review</em> 105(2), 2015. Working paper: <a href="https://capcp.la.psu.edu/wp-content/uploads/sites/11/conferences-and-seminars/2010/tadelispaper.pdf">capcp.la.psu.edu, paper PDF</a></li>
+    <li><strong>Slide 3, 5.5 days:</strong> Huang, Liu and Luo, "Can You Judge a Car by Its History?", working paper: <a href="https://www.bschool.cuhk.edu.hk/events/can-you-judge-a-car-by-its-history-vehicle-history-reports-and-the-efficiency-of-the-used-car-retail-market">bschool.cuhk.edu.hk, seminar page</a></li>
+    <li><strong>Slide 3, +8%:</strong> Elfenbein, Fisman and McManus, "Market Structure, Reputation, and the Value of Quality Certification", NBER working paper 20074, 2014: <a href="https://www.nber.org/system/files/working_papers/w20074/w20074.pdf">nber.org, paper w20074</a></li>
+    <li><strong>Slide 8, what a buyer can look up:</strong> caravans, CRiS: <a href="https://www.cris.co.uk/blog/what-is-cris/">cris.co.uk</a>; boats, Boat History Report: <a href="https://www.boathistoryreport.com">boathistoryreport.com</a>; machinery, the CESAR scheme: <a href="https://thecea.org.uk/cesar-scheme">thecea.org.uk/cesar-scheme</a>; motorcycles, a UK bike check: <a href="https://www.home.hpicheck.com/bike-check/">hpicheck.com</a></li>
+    <li><strong>Slide 10, sample sizes:</strong> our calculation: two-proportion test, 80% power, 5% two-sided.</li>
+    <li><strong>Slide 12, identifiers as personal data:</strong> Court of Justice of the EU, case C-319/22 (Scania): <a href="https://curia.europa.eu/juris/liste.jsf?num=C-319/22">curia.europa.eu/juris/liste.jsf?num=C-319/22</a></li>
+  </ul>
+  <div class="slide-foot"><img src="../brand/vinpassport-logo-horizontal-primary.svg" alt="VINPassport" width="1204" height="248"><span>14</span></div>
+</section>
+
+</div></div>
+
+<div class="nav-hint">← → to navigate · Ctrl+P for PDF</div>
+
+<script>
+// The same behaviour as the public deck: the slide surface is designed at 1280x720 and scaled
+// to fit; arrow keys or a click on either half of the screen move between slides.
+const fitEl = document.getElementById('fit');
+const stage = document.getElementById('stage');
+// 1280 design width + the slide's 24px margins on each side.
+function fit() {
+  const k = Math.min(1, (document.documentElement.clientWidth - 32) / 1280);
+  stage.style.transform = 'scale(' + k + ')';
+  fitEl.style.height = Math.ceil(768 * k) + 'px';
+}
+addEventListener('resize', fit);
+fit();
+
+const slides = [...document.querySelectorAll('.slide')];
+let i = 0;
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, j) => s.classList.toggle('active', j === i));
+}
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+addEventListener('click', (e) => {
+  if (e.target.closest('a')) return;
+  show(i + (e.clientX > innerWidth / 2 ? 1 : -1));
+});
+</script>
+</body>
+</html>

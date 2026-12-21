@@ -112,7 +112,7 @@ test('the Developers preview carries the build\'s and README\'s numbers', () => 
 test('no page the site serves asks Google for fonts, the deck included', () => {
     // The privacy notice says every font is served from this site; a font service sees each
     // visitor's IP address before they have read a word (site/privacy/, "No cookies").
-    const pages = [join(SITE, '..', 'deck', 'index.html')];
+    const pages = [join(SITE, '..', 'deck', 'index.html'), join(SITE, '..', 'deck', 'pilot', 'index.html')];
     const walk = (d) => { for (const n of readdirSync(d, { withFileTypes: true })) { const p = join(d, n.name); if (n.isDirectory()) { if (!/engine|zk|fonts|brand|og/.test(n.name)) walk(p); } else if (n.name.endsWith('.html')) pages.push(p); } };
     walk(SITE);
     for (const p of pages) {

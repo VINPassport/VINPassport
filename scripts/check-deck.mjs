@@ -26,7 +26,7 @@
  */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, extname, normalize, sep } from 'node:path';
 
@@ -107,84 +107,95 @@ await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', {
     width: 1400, height: 900, deviceScaleFactor: 1, mobile: false
 });
-await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
-await sleep(3500);
+// Every deck in deck/: the main one at its root, and each folder below it that holds a page
+// (deck/pilot/). They share deck/fonts/ and deck/brand/, and each is measured the same way.
+const DECKS = ['', ...readdirSync(DECK, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(DECK, d.name, 'index.html')))
+    .map((d) => `${d.name}/`).sort()];
 
-// The deck's fonts come from deck/fonts/. If that path breaks, the deck still renders, in a
-// fallback font with different widths, so the slides measured here would not be the slides shown.
-// A face loads only once a visible slide uses it, and the slides below are measured one after
-// another with no wait, so every face is loaded up front: each slide is measured in its real font.
-const FAMILIES = ['Montserrat', 'IBM Plex Sans', 'IBM Plex Mono', 'Barlow Condensed'];
-const missing = await evaluate(`Promise.allSettled([...document.fonts].map((f) => f.load()))
-    .then(() => ${JSON.stringify(FAMILIES)}.filter((fam) => ![...document.fonts]
-        .some((f) => f.family.replace(/['"]/g, '') === fam && f.status === 'loaded')))`);
-if (missing.length) {
-    console.error(`check:deck FAILED - ${missing.join(', ')} did not load from deck/fonts/, so the deck is in a fallback font.`);
-    quit(1);
-}
-// The logos come from deck/brand/. A broken path leaves an empty box on every slide.
-const brokenImages = await evaluate(`Promise.all([...document.images].map((im) => im.decode().catch(() => null)))
-    .then(() => [...new Set([...document.images].filter((im) => !im.naturalWidth).map((im) => im.getAttribute('src')))])`);
-if (brokenImages.length) {
-    console.error(`check:deck FAILED - these images did not load: ${brokenImages.join(', ')}`);
-    quit(1);
-}
+let failed = 0;
+for (const path of DECKS) {
+    const name = `deck/${path}`;
+    await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/${path}` });
+    await sleep(3500);
 
-/* Each slide is display:none until it carries `active`, so each has to be
-   switched on before anything can be measured. The original classes go back
-   afterwards so the deck is left as it was found. */
-const report = await evaluate(`(() => {
-    const slides = [...document.querySelectorAll('.slide')];
-    if (!slides.length) return JSON.stringify({ error: 'no .slide elements found' });
-    const was = slides.map((s) => s.className);
-    const out = [];
-    for (let i = 0; i < slides.length; i++) {
-        slides.forEach((s) => s.classList.remove('active'));
-        slides[i].classList.add('active');
-        const s = slides[i];
-        s.getBoundingClientRect();
-        const h2 = s.querySelector('h2');
-        const label = (h2 ? h2.textContent : '(title slide)').replace(/\\s+/g, ' ').trim().slice(0, 56);
-        const issues = [];
-
-        if (s.scrollHeight > s.clientHeight + 1)
-            issues.push('slide clips ' + (s.scrollHeight - s.clientHeight) + 'px of content');
-
-        for (const el of s.querySelectorAll('.box, ul')) {
-            if (el.scrollHeight > el.clientHeight + 1)
-                issues.push((el.className || el.tagName).toString().slice(0, 18)
-                    + ' clips ' + (el.scrollHeight - el.clientHeight) + 'px');
-        }
-
-        const foot = s.querySelector('.slide-foot');
-        const footTop = foot ? foot.getBoundingClientRect().top : s.getBoundingClientRect().bottom;
-        for (const el of s.querySelectorAll('.box, .lede, table, svg')) {
-            const r = el.getBoundingClientRect();
-            if (r.height && r.bottom > footTop - 4)
-                issues.push(el.tagName.toLowerCase() + ' overlaps the footer by '
-                    + Math.round(r.bottom - footTop + 4) + 'px');
-        }
-        out.push({ n: i + 1, label, issues });
+    // The deck's fonts come from deck/fonts/. If that path breaks, the deck still renders, in a
+    // fallback font with different widths, so the slides measured here would not be the slides shown.
+    // A face loads only once a visible slide uses it, and the slides below are measured one after
+    // another with no wait, so every face is loaded up front: each slide is measured in its real font.
+    const FAMILIES = ['Montserrat', 'IBM Plex Sans', 'IBM Plex Mono', 'Barlow Condensed'];
+    const missing = await evaluate(`Promise.allSettled([...document.fonts].map((f) => f.load()))
+        .then(() => ${JSON.stringify(FAMILIES)}.filter((fam) => ![...document.fonts]
+            .some((f) => f.family.replace(/['"]/g, '') === fam && f.status === 'loaded')))`);
+    if (missing.length) {
+        console.error(`check:deck FAILED - ${name}: ${missing.join(', ')} did not load from deck/fonts/, so the deck is in a fallback font.`);
+        quit(1);
     }
-    slides.forEach((s, i) => { s.className = was[i]; });
-    return JSON.stringify({ slides: out });
-})()`);
+    // The logos come from deck/brand/. A broken path leaves an empty box on every slide.
+    const brokenImages = await evaluate(`Promise.all([...document.images].map((im) => im.decode().catch(() => null)))
+        .then(() => [...new Set([...document.images].filter((im) => !im.naturalWidth).map((im) => im.getAttribute('src')))])`);
+    if (brokenImages.length) {
+        console.error(`check:deck FAILED - ${name}: these images did not load: ${brokenImages.join(', ')}`);
+        quit(1);
+    }
 
-const parsed = JSON.parse(report);
-if (parsed.error) { console.error('check:deck -', parsed.error); quit(2); }
+    /* Each slide is display:none until it carries `active`, so each has to be
+       switched on before anything can be measured. The original classes go back
+       afterwards so the deck is left as it was found. */
+    const report = await evaluate(`(() => {
+        const slides = [...document.querySelectorAll('.slide')];
+        if (!slides.length) return JSON.stringify({ error: 'no .slide elements found' });
+        const was = slides.map((s) => s.className);
+        const out = [];
+        for (let i = 0; i < slides.length; i++) {
+            slides.forEach((s) => s.classList.remove('active'));
+            slides[i].classList.add('active');
+            const s = slides[i];
+            s.getBoundingClientRect();
+            const h2 = s.querySelector('h2');
+            const label = (h2 ? h2.textContent : '(title slide)').replace(/\\s+/g, ' ').trim().slice(0, 56);
+            const issues = [];
 
-let bad = 0;
-for (const slide of parsed.slides) {
-    if (!slide.issues.length) continue;
-    bad++;
-    console.error(`  slide ${String(slide.n).padStart(2)}  ${slide.label}`);
-    for (const issue of slide.issues) console.error(`            ${issue}`);
+            if (s.scrollHeight > s.clientHeight + 1)
+                issues.push('slide clips ' + (s.scrollHeight - s.clientHeight) + 'px of content');
+
+            for (const el of s.querySelectorAll('.box, ul')) {
+                if (el.scrollHeight > el.clientHeight + 1)
+                    issues.push((el.className || el.tagName).toString().slice(0, 18)
+                        + ' clips ' + (el.scrollHeight - el.clientHeight) + 'px');
+            }
+
+            const foot = s.querySelector('.slide-foot');
+            const footTop = foot ? foot.getBoundingClientRect().top : s.getBoundingClientRect().bottom;
+            for (const el of s.querySelectorAll('.box, .lede, table, svg')) {
+                const r = el.getBoundingClientRect();
+                if (r.height && r.bottom > footTop - 4)
+                    issues.push(el.tagName.toLowerCase() + ' overlaps the footer by '
+                        + Math.round(r.bottom - footTop + 4) + 'px');
+            }
+            out.push({ n: i + 1, label, issues });
+        }
+        slides.forEach((s, i) => { s.className = was[i]; });
+        return JSON.stringify({ slides: out });
+    })()`);
+
+    const parsed = JSON.parse(report);
+    if (parsed.error) { console.error(`check:deck - ${name}:`, parsed.error); quit(2); }
+
+    let bad = 0;
+    for (const slide of parsed.slides) {
+        if (!slide.issues.length) continue;
+        bad++;
+        console.error(`  ${name} slide ${String(slide.n).padStart(2)}  ${slide.label}`);
+        for (const issue of slide.issues) console.error(`            ${issue}`);
+    }
+
+    if (bad) {
+        failed++;
+        console.error(`\ncheck:deck FAILED - ${name}: ${bad} of ${parsed.slides.length} slides hide content.`);
+        console.error('Trim the copy, or add `dense` to the slide\'s class for about 90px more room.');
+    } else {
+        console.log(`check:deck: ${name} ${parsed.slides.length} slides, none clipped or overlapping`);
+    }
 }
-
-if (bad) {
-    console.error(`\ncheck:deck FAILED - ${bad} of ${parsed.slides.length} slides hide content.`);
-    console.error('Trim the copy, or add `dense` to the slide\'s class for about 90px more room.');
-    quit(1);
-}
-console.log(`check:deck: ${parsed.slides.length} slides, none clipped or overlapping`);
-quit(0);
+quit(failed ? 1 : 0);

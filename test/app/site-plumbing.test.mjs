@@ -198,6 +198,19 @@ test('the deck serves the site\'s own fonts and logos, hashed and licensed', () 
     for (const [, logo] of deck.matchAll(/src="(brand\/[\w-]+\.svg)"/g)) {
         assert.deepEqual(readFileSync(join(ROOT, 'deck', logo)), readFileSync(join(SITE, 'assets', logo)), `deck/${logo} is not the brand kit's file`);
     }
+
+    // The pilot deck, deck/pilot/, wears the same design and holds no files of its own.
+    // It says in its own head that its first stylesheet is the main deck's. It sits one
+    // folder down, so only the font paths may differ; a restyle of one deck has to reach the other.
+    const sheet = (html) => html.match(/<style>([\s\S]*?)<\/style>/)[1].trim();
+    const pilot = readFileSync(join(ROOT, 'deck', 'pilot', 'index.html'), 'utf8');
+    assert.equal(sheet(pilot).replaceAll('url(../fonts/', 'url(fonts/'), sheet(deck));
+    assert.doesNotMatch(pilot, /fonts\.(googleapis|gstatic)\.com|<link rel="stylesheet"/);
+    const shared = [...pilot.matchAll(/(?:url\(|(?:src|href)=")(\.\.\/(?:fonts|brand)\/[\w-]+\.\w+)/g)].map((m) => m[1]);
+    assert.ok(shared.length >= 12, 'the pilot deck declares its fonts and logos');
+    for (const file of shared) assert.ok(existsSync(join(ROOT, 'deck', 'pilot', file)), `deck/pilot asks for ${file}, which deck/ does not hold`);
+    // Nothing of its own beside the page: every other file is the main deck's.
+    assert.doesNotMatch(pilot.replace(/<style>[\s\S]*?<\/style>/g, ''), /(?:src|href)="(?!\.\.\/|https:|mailto:|#)[^"]*"/);
 });
 
 test('the old stylesheet and menu script are gone, and nothing asks for them', () => {

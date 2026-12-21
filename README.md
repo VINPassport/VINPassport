@@ -317,7 +317,7 @@ that implements this panel end-to-end on Midnight preprod.
 | [DEPLOYMENTS.md](docs/DEPLOYMENTS.md) | Every deployment, what each run exercised, and the operator commands |
 | [CONTRACT.md](docs/CONTRACT.md) | The contract: ledger, private state, circuits, and how privacy is achieved |
 | [DEMO.md](docs/DEMO.md) | The ninety-second walkthrough: the script behind the video, and a guided run you can do yourself |
-| [deck/](deck/index.html) | The Wave 3 slide deck, kept here and no longer on the website: run `npx serve deck` in a clone and open the address it prints, arrow keys to advance, Ctrl+P for the PDF |
+| [deck/](deck/index.html) | The Wave 3 slide deck, kept here and no longer on the website: run `npx serve deck` in a clone and open the address it prints, arrow keys to advance, Ctrl+P for the PDF. The pilot programme deck, for marketplaces, dealers and fleet sellers, sits beside it in [deck/pilot/](deck/pilot/index.html): the same command, then add `/pilot/` to the address |
 | [REGULATION.md](docs/REGULATION.md) | Primary legal sources, with direct EUR-Lex links |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, the trust model, and its honest limits |
 | [BUILD-SCOPE.md](docs/BUILD-SCOPE.md) | Structure, stack, sponsoring and billing models |

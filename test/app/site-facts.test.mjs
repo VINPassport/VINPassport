@@ -61,8 +61,8 @@ const visible = (raw) => {
     return `${raw.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')} . ${said}`;
 };
 
-/** Every page the site serves and scripts as written, plus the deck in deck/, which
- *  states the same figures (off the website since 20 Dec 2026). */
+/** Every page the site serves and scripts as written, plus the decks in deck/, which
+ *  state the same figures (off the website since 20 Dec 2026). */
 const texts = (() => {
     const out = [];
     (function walk(d) {
@@ -75,7 +75,9 @@ const texts = (() => {
             out.push({ file: relative(SITE, p).split(/[\\/]/).join('/'), text: text.replace(/\s+/g, ' ') });
         }
     })(SITE);
-    out.push({ file: 'deck/index.html', text: visible(readFileSync(join(ROOT, 'deck', 'index.html'), 'utf8')).replace(/\s+/g, ' ') });
+    for (const file of ['deck/index.html', 'deck/pilot/index.html']) {
+        out.push({ file, text: visible(readFileSync(join(ROOT, file), 'utf8')).replace(/\s+/g, ' ') });
+    }
     return out;
 })();
 const every = (re) => texts.flatMap(({ file, text }) => [...text.matchAll(re)].map((m) => ({ file, m })));
