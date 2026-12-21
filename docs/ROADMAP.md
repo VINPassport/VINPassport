@@ -14,6 +14,8 @@ the next build is live on preprod.
       the VIN
 - [ ] Deploy it on preprod with our own keys, then retire Preview
 - [ ] First pilot partners, on test vehicles; real VINs only after legal advice
+- [ ] Seller workflow for those pilots: the second-hand trade first (rental fleets selling their
+      own cars, and dealers), manufacturer dealerships beside it
 - [ ] Before anyone checks a real car: the site reads the live chain and matches a typed VIN
       against its keyed vehicle key, through a small service of ours
 - [ ] The committee's second and third keys move to separate holders ([Q8](DECISIONS.md#open))
@@ -152,8 +154,6 @@ a source willing to write, not a circuit that checks a signature.
 - [ ] Battery passport join via slots 17 and 29: the regulation's interoperability clause, working
 - [ ] NIGHTPASS composition demo
 - [ ] EU DPP Registry enrolment path
-- [ ] Dealer workflow: manufacturer dealerships and the second-hand trade, stages two and three
-      of the cascade ([R6](DECISIONS.md#reversed))
 
 ---
 
